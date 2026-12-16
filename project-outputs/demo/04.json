@@ -1,0 +1,64 @@
+{
+  "summary": "SIMULATION ONLY. Lead with the directly testable solo occasion.",
+  "open_questions": [],
+  "personas": [
+    {
+      "id": "P-solo",
+      "sources": [
+        "F-cook",
+        "F-slot"
+      ],
+      "rationale": "Prioritize direct demonstrability over audience guesses.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "name": "Solo baker",
+      "demographics": "Unknown",
+      "psychographics": "May value Find next line",
+      "lifestyle": "Possible home cooking routine",
+      "behavior": "Tools cover card",
+      "situation": "Solo baker",
+      "problem": "Tools cover card",
+      "desire_text": "Find next line",
+      "job": "Find next line",
+      "motivation": "Find next line",
+      "trigger": "Tools cover card",
+      "criteria": "Card fit",
+      "uses": "Paper recipes",
+      "barriers": "Card fit",
+      "relevance": "Upright support",
+      "potential": "Unknown, check willingness to pay",
+      "accessibility": "Test recipe-context placement",
+      "insight": "I-solo",
+      "priority": 1
+    },
+    {
+      "id": "P-pair",
+      "sources": [
+        "F-share",
+        "F-slot"
+      ],
+      "rationale": "Prioritize direct demonstrability over audience guesses.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "name": "Cooking partners",
+      "demographics": "Unknown",
+      "psychographics": "May value Share reference",
+      "lifestyle": "Possible home cooking routine",
+      "behavior": "Passing card",
+      "situation": "Cooking partners",
+      "problem": "Passing card",
+      "desire_text": "Share reference",
+      "job": "Share reference",
+      "motivation": "Share reference",
+      "trigger": "Passing card",
+      "criteria": "Side visibility",
+      "uses": "Paper recipes",
+      "barriers": "Side visibility",
+      "relevance": "Upright support",
+      "potential": "Unknown, check willingness to pay",
+      "accessibility": "Test recipe-context placement",
+      "insight": "I-pair",
+      "priority": 2
+    }
+  ]
+}

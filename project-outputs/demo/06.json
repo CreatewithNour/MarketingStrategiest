@@ -1,0 +1,70 @@
+{
+  "summary": "SIMULATION ONLY. No observed repetition. Use a mechanism demonstration as a hedge.",
+  "open_questions": [],
+  "markets": [
+    {
+      "id": "S-solo",
+      "sources": [
+        "F-direct",
+        "F-sub",
+        "F-cook"
+      ],
+      "rationale": "One imagined promise cannot establish maturity.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "segment": "solo",
+      "stage": "uncertain",
+      "competitors": [
+        "CO-clip",
+        "CO-jar"
+      ],
+      "promises": "Clear view hypothesis",
+      "repeats": "Unknown",
+      "mechanisms": "Clips possible",
+      "familiarity": "Unknown",
+      "saturation": "Unknown",
+      "skepticism": "Unknown",
+      "categories": "Recipe supports",
+      "differentiation": "Handling candidate",
+      "fatigue": "No trend data",
+      "strategy": "Show slot plainly",
+      "avoid": "Best or easiest",
+      "opportunity": "Show fit",
+      "approach": "Collect independent creatives and buyer interviews",
+      "alternative_stage": "1 if promise novel, 3 if promise repeated and mechanisms new"
+    },
+    {
+      "id": "S-pair",
+      "sources": [
+        "F-direct",
+        "F-sub",
+        "F-share"
+      ],
+      "rationale": "One imagined promise cannot establish maturity.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-pair",
+      "segment": "pair",
+      "stage": "uncertain",
+      "competitors": [
+        "CO-clip",
+        "CO-jar"
+      ],
+      "promises": "Clear view hypothesis",
+      "repeats": "Unknown",
+      "mechanisms": "Clips possible",
+      "familiarity": "Unknown",
+      "saturation": "Unknown",
+      "skepticism": "Unknown",
+      "categories": "Recipe supports",
+      "differentiation": "Handling candidate",
+      "fatigue": "No trend data",
+      "strategy": "Show slot plainly",
+      "avoid": "Best or easiest",
+      "opportunity": "Show fit",
+      "approach": "Collect independent creatives and buyer interviews",
+      "alternative_stage": "1 if promise novel, 3 if promise repeated and mechanisms new"
+    }
+  ]
+}

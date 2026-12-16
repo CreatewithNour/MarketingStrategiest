@@ -1,0 +1,37 @@
+"""Compute descriptive metrics for one arm. Never infers a winner."""
+
+import json
+import sys
+from pathlib import Path
+
+from workflow import ROOT, read, require, validate
+
+
+def metrics(row):
+    validate(ROOT / "shared-schemas/performance.json", row)
+    require(row["retained"] <= row["hooks"] <= row["starts"], "use nested video counts")
+
+    def ratio(a, b):
+        return a / b if b else None
+
+    revenue = row["net_revenue"]
+    spend = row["spend"]
+    contribution = revenue - row["variable_cost"] - spend
+    return {
+        "test": row["test"],
+        "variant": row["variant"],
+        "hook_rate": ratio(row["hooks"], row["starts"]),
+        "retention": ratio(row["retained"], row["starts"]),
+        "ctr": ratio(row["clicks"], row["impressions"]),
+        "cpc": ratio(spend, row["clicks"]),
+        "conversion": ratio(row["orders"], row["sessions"]),
+        "cpa": ratio(spend, row["orders"]),
+        "roas": ratio(revenue, spend),
+        "aov": ratio(revenue, row["orders"]),
+        "contribution": contribution,
+        "margin": ratio(contribution, revenue) if revenue > 0 else None,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(metrics(read(Path(sys.argv[1]))), indent=2))

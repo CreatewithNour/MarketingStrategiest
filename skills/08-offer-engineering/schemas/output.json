@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^O-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "terms": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pricing": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "discount": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "bundle": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "upsell": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "cross_sell": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "bonus": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "guarantee": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reversal": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "stack": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "shipping": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "urgency": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scarcity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "incentive": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "outcome": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "likelihood": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "delay": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "effort": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "attractiveness": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "difference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "profitability": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "feasibility": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "trust": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sustainability": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^POS-[A-Za-z0-9_-]+$"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "approved",
+              "rejected"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "terms",
+          "pricing",
+          "discount",
+          "bundle",
+          "quantity",
+          "upsell",
+          "cross_sell",
+          "bonus",
+          "guarantee",
+          "reversal",
+          "stack",
+          "shipping",
+          "urgency",
+          "scarcity",
+          "incentive",
+          "outcome",
+          "likelihood",
+          "delay",
+          "effort",
+          "attractiveness",
+          "value",
+          "difference",
+          "profitability",
+          "feasibility",
+          "trust",
+          "sustainability",
+          "position",
+          "status",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "offers"
+  ],
+  "additionalProperties": false
+}

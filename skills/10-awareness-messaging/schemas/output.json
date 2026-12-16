@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^M-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "current": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "desired": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "objective": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "core": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "promise": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "arguments": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "benefits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "objections": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "cta": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "constraints": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "angle": {
+            "type": "string",
+            "pattern": "^A-[A-Za-z0-9_-]+$"
+          },
+          "awareness": {
+            "enum": [
+              "unaware",
+              "problem",
+              "solution",
+              "product",
+              "most"
+            ]
+          },
+          "mechanism": {
+            "type": "string",
+            "pattern": "^ME-[A-Za-z0-9_-]+$"
+          },
+          "market": {
+            "type": "string",
+            "pattern": "^S-[A-Za-z0-9_-]+$"
+          },
+          "offer": {
+            "type": "string",
+            "pattern": "^O-[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "current",
+          "desired",
+          "objective",
+          "core",
+          "promise",
+          "arguments",
+          "benefits",
+          "proof",
+          "objections",
+          "cta",
+          "constraints",
+          "persona",
+          "angle",
+          "awareness",
+          "mechanism",
+          "market",
+          "offer"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "messages"
+  ],
+  "additionalProperties": false
+}

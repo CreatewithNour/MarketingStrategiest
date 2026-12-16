@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^T-[A-Za-z0-9_-]+$"
+    },
+    "mode": {
+      "enum": [
+        "isolated",
+        "exploratory"
+      ]
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "variations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "hypothesis": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "audience": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "control": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "response": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "metrics": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "success": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "next": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "id",
+    "mode",
+    "variables",
+    "variations",
+    "hypothesis",
+    "audience",
+    "control",
+    "response",
+    "metrics",
+    "success",
+    "next"
+  ],
+  "additionalProperties": false
+}

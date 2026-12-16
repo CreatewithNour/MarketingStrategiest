@@ -1,0 +1,71 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "products": [
+    {
+      "id": "^PR-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "features": "<supply or explain gap>",
+      "capabilities": "<supply or explain gap>",
+      "product_limits": "<supply or explain gap>",
+      "problems": "<supply or explain gap>",
+      "uses": "<supply or explain gap>",
+      "advantages": "<supply or explain gap>",
+      "disadvantages": "<supply or explain gap>",
+      "barriers": "<supply or explain gap>",
+      "perceived_value": "<supply or explain gap>",
+      "differentiators": "<supply or explain gap>",
+      "usp": "<supply or explain gap>"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "^ME-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "how": "<supply or explain gap>",
+      "condition": "<supply or explain gap>"
+    }
+  ],
+  "benefits": [
+    {
+      "id": "^B-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "functional": "<supply or explain gap>",
+      "emotional": "<supply or explain gap>",
+      "social": "<supply or explain gap>",
+      "mechanism": "^ME-[A-Za-z0-9_-]+$"
+    }
+  ],
+  "claims": [
+    {
+      "id": "^CL-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "wording": "<supply or explain gap>",
+      "proof_scope": "<supply or explain gap>",
+      "benefit": "^B-[A-Za-z0-9_-]+$",
+      "status": "candidate / approved / rejected"
+    }
+  ]
+}

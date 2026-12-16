@@ -1,0 +1,153 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "hooks": [
+    {
+      "id": "^H-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "type": "<supply or explain gap>",
+      "copy": "<supply or explain gap>",
+      "visual": "<supply or explain gap>",
+      "text": "<supply or explain gap>",
+      "audio": "<supply or explain gap>",
+      "hypothesis": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "angle": "^A-[A-Za-z0-9_-]+$",
+      "awareness": "unaware / problem / solution / product / most",
+      "message": "^M-[A-Za-z0-9_-]+$",
+      "concept": "^C-[A-Za-z0-9_-]+$"
+    }
+  ],
+  "videos": [
+    {
+      "id": "^V-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "format": "<supply or explain gap>",
+      "selection": "<supply or explain gap>",
+      "demo": "<supply or explain gap>",
+      "terms": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "angle": "^A-[A-Za-z0-9_-]+$",
+      "awareness": "unaware / problem / solution / product / most",
+      "message": "^M-[A-Za-z0-9_-]+$",
+      "concept": "^C-[A-Za-z0-9_-]+$",
+      "offer": "^O-[A-Za-z0-9_-]+$",
+      "stage": "1 / 2 / 3 / 4 / 5 / uncertain",
+      "platform": "<supply or explain gap>",
+      "ratio": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "cta": "<supply or explain gap>",
+      "production": "<supply or explain gap>",
+      "hypothesis": "<supply or explain gap>",
+      "claims": [
+        "^CL-[A-Za-z0-9_-]+$"
+      ],
+      "hook": "^H-[A-Za-z0-9_-]+$",
+      "framework": "<supply or explain gap>",
+      "duration": "<number>",
+      "scenes": [
+        {
+          "start": "<number>",
+          "end": "<number>",
+          "objective": "<supply or explain gap>",
+          "voice": "<supply or explain gap>",
+          "visual": "<supply or explain gap>",
+          "text": "<supply or explain gap>",
+          "camera": "<supply or explain gap>",
+          "audio": "<supply or explain gap>",
+          "transition": "<supply or explain gap>"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "^IMG-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "visual_hook": "<supply or explain gap>",
+      "headline": "<supply or explain gap>",
+      "supporting": "<supply or explain gap>",
+      "placement": "<supply or explain gap>",
+      "background": "<supply or explain gap>",
+      "composition": "<supply or explain gap>",
+      "offer_placement": "<supply or explain gap>",
+      "design": "<supply or explain gap>",
+      "brand": "<supply or explain gap>",
+      "primary": "<supply or explain gap>",
+      "secondary": "<supply or explain gap>",
+      "headline_position": "<supply or explain gap>",
+      "supporting_position": "<supply or explain gap>",
+      "proof_position": "<supply or explain gap>",
+      "cta_position": "<supply or explain gap>",
+      "hierarchy": "<supply or explain gap>",
+      "space": "<supply or explain gap>",
+      "readability": "<supply or explain gap>",
+      "safe_areas": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "angle": "^A-[A-Za-z0-9_-]+$",
+      "awareness": "unaware / problem / solution / product / most",
+      "message": "^M-[A-Za-z0-9_-]+$",
+      "concept": "^C-[A-Za-z0-9_-]+$",
+      "offer": "^O-[A-Za-z0-9_-]+$",
+      "stage": "1 / 2 / 3 / 4 / 5 / uncertain",
+      "platform": "<supply or explain gap>",
+      "ratio": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "cta": "<supply or explain gap>",
+      "production": "<supply or explain gap>",
+      "hypothesis": "<supply or explain gap>",
+      "claims": [
+        "^CL-[A-Za-z0-9_-]+$"
+      ],
+      "hook": "^H-[A-Za-z0-9_-]+$"
+    }
+  ],
+  "copy": [
+    {
+      "id": "^COPY-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "voice": "<supply or explain gap>",
+      "asset": "^(V|IMG)-[A-Za-z0-9_-]+$",
+      "short": [
+        "<supply or explain gap>"
+      ],
+      "medium": [
+        "<supply or explain gap>"
+      ],
+      "long": [
+        "<supply or explain gap>"
+      ],
+      "headlines": [
+        "<supply or explain gap>"
+      ],
+      "descriptions": [
+        "<supply or explain gap>"
+      ],
+      "ctas": [
+        "<supply or explain gap>"
+      ]
+    }
+  ]
+}

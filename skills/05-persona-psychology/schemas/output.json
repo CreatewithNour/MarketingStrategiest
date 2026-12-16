@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "psychology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PS-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "deeper": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "functional": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotional": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "social": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "identity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fears": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "frustrations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "beliefs": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "aspirations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "objections": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "risks": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "triggers": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rational": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "biases": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "trust": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "transformation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "principle": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "safeguard": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "pain": {
+            "type": "string",
+            "pattern": "^PA-[A-Za-z0-9_-]+$"
+          },
+          "desire": {
+            "type": "string",
+            "pattern": "^D-[A-Za-z0-9_-]+$"
+          },
+          "objection": {
+            "type": "string",
+            "pattern": "^OB-[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "surface",
+          "deeper",
+          "functional",
+          "emotional",
+          "social",
+          "identity",
+          "fears",
+          "frustrations",
+          "beliefs",
+          "aspirations",
+          "objections",
+          "risks",
+          "triggers",
+          "rational",
+          "biases",
+          "trust",
+          "proof",
+          "transformation",
+          "principle",
+          "safeguard",
+          "persona",
+          "pain",
+          "desire",
+          "objection"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "psychology"
+  ],
+  "additionalProperties": false
+}

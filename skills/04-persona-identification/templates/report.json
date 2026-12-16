@@ -1,0 +1,36 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "personas": [
+    {
+      "id": "^P-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "name": "<supply or explain gap>",
+      "demographics": "<supply or explain gap>",
+      "psychographics": "<supply or explain gap>",
+      "lifestyle": "<supply or explain gap>",
+      "behavior": "<supply or explain gap>",
+      "situation": "<supply or explain gap>",
+      "problem": "<supply or explain gap>",
+      "desire_text": "<supply or explain gap>",
+      "job": "<supply or explain gap>",
+      "motivation": "<supply or explain gap>",
+      "trigger": "<supply or explain gap>",
+      "criteria": "<supply or explain gap>",
+      "uses": "<supply or explain gap>",
+      "barriers": "<supply or explain gap>",
+      "relevance": "<supply or explain gap>",
+      "potential": "<supply or explain gap>",
+      "accessibility": "<supply or explain gap>",
+      "insight": "^I-[A-Za-z0-9_-]+$",
+      "priority": "<number>"
+    }
+  ]
+}

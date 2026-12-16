@@ -1,0 +1,51 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "concepts": [
+    {
+      "id": "^C-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "name": "<supply or explain gap>",
+      "format": "<supply or explain gap>",
+      "idea": "<supply or explain gap>",
+      "narrative": "<supply or explain gap>",
+      "visual": "<supply or explain gap>",
+      "emotion": "<supply or explain gap>",
+      "demo": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "hooks": "<supply or explain gap>",
+      "suitability": "<supply or explain gap>",
+      "production": "<supply or explain gap>",
+      "evaluation": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "angle": "^A-[A-Za-z0-9_-]+$",
+      "awareness": "unaware / problem / solution / product / most",
+      "message": "^M-[A-Za-z0-9_-]+$",
+      "priority": "<number>",
+      "test": {
+        "id": "^T-[A-Za-z0-9_-]+$",
+        "mode": "isolated / exploratory",
+        "variables": [
+          "<supply or explain gap>"
+        ],
+        "variations": [
+          "<supply or explain gap>"
+        ],
+        "hypothesis": "<supply or explain gap>",
+        "audience": "<supply or explain gap>",
+        "control": "<supply or explain gap>",
+        "response": "<supply or explain gap>",
+        "metrics": "<supply or explain gap>",
+        "success": "<supply or explain gap>",
+        "next": "<supply or explain gap>"
+      }
+    }
+  ]
+}

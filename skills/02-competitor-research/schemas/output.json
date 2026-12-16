@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CO-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "product": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pricing": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "offer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "bundle": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "positioning": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "usp": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "message": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "angle": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "format": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "hook": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "strengths": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "weaknesses": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "direct",
+              "indirect",
+              "alternative"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "name",
+          "product",
+          "pricing",
+          "offer",
+          "bundle",
+          "positioning",
+          "usp",
+          "message",
+          "angle",
+          "format",
+          "hook",
+          "proof",
+          "strengths",
+          "weaknesses",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "gap": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "difference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "counterexample": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "validation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^CO-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "gap",
+          "difference",
+          "counterexample",
+          "validation",
+          "alternatives"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "competitors",
+    "opportunities"
+  ],
+  "additionalProperties": false
+}

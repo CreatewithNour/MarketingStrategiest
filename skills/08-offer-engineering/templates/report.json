@@ -1,0 +1,46 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "offers": [
+    {
+      "id": "^O-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "terms": "<supply or explain gap>",
+      "pricing": "<supply or explain gap>",
+      "discount": "<supply or explain gap>",
+      "bundle": "<supply or explain gap>",
+      "quantity": "<supply or explain gap>",
+      "upsell": "<supply or explain gap>",
+      "cross_sell": "<supply or explain gap>",
+      "bonus": "<supply or explain gap>",
+      "guarantee": "<supply or explain gap>",
+      "reversal": "<supply or explain gap>",
+      "stack": "<supply or explain gap>",
+      "shipping": "<supply or explain gap>",
+      "urgency": "<supply or explain gap>",
+      "scarcity": "<supply or explain gap>",
+      "incentive": "<supply or explain gap>",
+      "outcome": "<supply or explain gap>",
+      "likelihood": "<supply or explain gap>",
+      "delay": "<supply or explain gap>",
+      "effort": "<supply or explain gap>",
+      "attractiveness": "<supply or explain gap>",
+      "value": "<supply or explain gap>",
+      "difference": "<supply or explain gap>",
+      "profitability": "<supply or explain gap>",
+      "feasibility": "<supply or explain gap>",
+      "trust": "<supply or explain gap>",
+      "sustainability": "<supply or explain gap>",
+      "position": "^POS-[A-Za-z0-9_-]+$",
+      "status": "proposed / approved / rejected",
+      "priority": "<number>"
+    }
+  ]
+}

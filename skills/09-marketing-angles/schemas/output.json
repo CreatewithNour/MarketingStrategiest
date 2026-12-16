@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "angles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^A-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "motivation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "supporting": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "differentiation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "hypothesis": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "pain": {
+            "type": "string",
+            "pattern": "^PA-[A-Za-z0-9_-]+$"
+          },
+          "desire": {
+            "type": "string",
+            "pattern": "^D-[A-Za-z0-9_-]+$"
+          },
+          "objection": {
+            "type": "string",
+            "pattern": "^OB-[A-Za-z0-9_-]+$"
+          },
+          "benefit": {
+            "type": "string",
+            "pattern": "^B-[A-Za-z0-9_-]+$"
+          },
+          "mechanism": {
+            "type": "string",
+            "pattern": "^ME-[A-Za-z0-9_-]+$"
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^POS-[A-Za-z0-9_-]+$"
+          },
+          "offer": {
+            "type": "string",
+            "pattern": "^O-[A-Za-z0-9_-]+$"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "unaware",
+                "problem",
+                "solution",
+                "product",
+                "most"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "name",
+          "motivation",
+          "supporting",
+          "differentiation",
+          "hypothesis",
+          "persona",
+          "pain",
+          "desire",
+          "objection",
+          "benefit",
+          "mechanism",
+          "position",
+          "offer",
+          "levels",
+          "formats",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "angles"
+  ],
+  "additionalProperties": false
+}

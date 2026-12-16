@@ -1,0 +1,41 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "psychology": [
+    {
+      "id": "^PS-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "surface": "<supply or explain gap>",
+      "deeper": "<supply or explain gap>",
+      "functional": "<supply or explain gap>",
+      "emotional": "<supply or explain gap>",
+      "social": "<supply or explain gap>",
+      "identity": "<supply or explain gap>",
+      "fears": "<supply or explain gap>",
+      "frustrations": "<supply or explain gap>",
+      "beliefs": "<supply or explain gap>",
+      "aspirations": "<supply or explain gap>",
+      "objections": "<supply or explain gap>",
+      "risks": "<supply or explain gap>",
+      "triggers": "<supply or explain gap>",
+      "rational": "<supply or explain gap>",
+      "biases": "<supply or explain gap>",
+      "trust": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "transformation": "<supply or explain gap>",
+      "principle": "<supply or explain gap>",
+      "safeguard": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "pain": "^PA-[A-Za-z0-9_-]+$",
+      "desire": "^D-[A-Za-z0-9_-]+$",
+      "objection": "^OB-[A-Za-z0-9_-]+$"
+    }
+  ]
+}

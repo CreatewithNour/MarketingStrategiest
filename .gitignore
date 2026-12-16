@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+project-outputs/*
+!project-outputs/demo/
+!project-outputs/README.md
+research-data/private/

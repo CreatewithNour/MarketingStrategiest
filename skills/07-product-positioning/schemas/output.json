@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^POS-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "statement": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "category": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "attribute": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "benefits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reasons": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "usp": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "difference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pillars": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "criteria": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "weakness": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "opportunity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "tradeoff": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "gap": {
+            "type": "string",
+            "pattern": "^G-[A-Za-z0-9_-]+$"
+          },
+          "benefit": {
+            "type": "string",
+            "pattern": "^B-[A-Za-z0-9_-]+$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "statement",
+          "category",
+          "attribute",
+          "value",
+          "benefits",
+          "reasons",
+          "usp",
+          "difference",
+          "pillars",
+          "criteria",
+          "weakness",
+          "opportunity",
+          "tradeoff",
+          "persona",
+          "gap",
+          "benefit",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "positions"
+  ],
+  "additionalProperties": false
+}

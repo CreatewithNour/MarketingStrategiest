@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "pattern": "^PR-[A-Za-z0-9_-]+$"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "live"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "raw_information": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "market": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "platform": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "objective": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "brand": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "production": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "constraints": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "product_id",
+    "mode",
+    "product",
+    "raw_information",
+    "market",
+    "category",
+    "platform",
+    "objective",
+    "brand",
+    "production",
+    "constraints"
+  ],
+  "additionalProperties": false
+}

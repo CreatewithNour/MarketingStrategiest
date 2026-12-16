@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "demographics": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "psychographics": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "lifestyle": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "behavior": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "situation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "desire_text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "job": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "motivation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "trigger": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "criteria": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uses": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "barriers": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "relevance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "potential": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "accessibility": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "insight": {
+            "type": "string",
+            "pattern": "^I-[A-Za-z0-9_-]+$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "name",
+          "demographics",
+          "psychographics",
+          "lifestyle",
+          "behavior",
+          "situation",
+          "problem",
+          "desire_text",
+          "job",
+          "motivation",
+          "trigger",
+          "criteria",
+          "uses",
+          "barriers",
+          "relevance",
+          "potential",
+          "accessibility",
+          "insight",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "personas"
+  ],
+  "additionalProperties": false
+}

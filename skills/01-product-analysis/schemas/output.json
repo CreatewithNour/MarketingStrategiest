@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PR-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "features": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "capabilities": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "product_limits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "problems": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uses": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "advantages": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "disadvantages": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "barriers": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "perceived_value": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "differentiators": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "usp": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "features",
+          "capabilities",
+          "product_limits",
+          "problems",
+          "uses",
+          "advantages",
+          "disadvantages",
+          "barriers",
+          "perceived_value",
+          "differentiators",
+          "usp"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "mechanisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ME-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "how": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "condition": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "how",
+          "condition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^B-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "functional": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotional": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "social": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "mechanism": {
+            "type": "string",
+            "pattern": "^ME-[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "functional",
+          "emotional",
+          "social",
+          "mechanism"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CL-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "wording": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proof_scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "benefit": {
+            "type": "string",
+            "pattern": "^B-[A-Za-z0-9_-]+$"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "wording",
+          "proof_scope",
+          "benefit",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "products",
+    "mechanisms",
+    "benefits",
+    "claims"
+  ],
+  "additionalProperties": false
+}

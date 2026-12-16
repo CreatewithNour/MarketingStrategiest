@@ -1,0 +1,37 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "markets": [
+    {
+      "id": "^S-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "segment": "<supply or explain gap>",
+      "promises": "<supply or explain gap>",
+      "repeats": "<supply or explain gap>",
+      "mechanisms": "<supply or explain gap>",
+      "familiarity": "<supply or explain gap>",
+      "saturation": "<supply or explain gap>",
+      "skepticism": "<supply or explain gap>",
+      "categories": "<supply or explain gap>",
+      "differentiation": "<supply or explain gap>",
+      "fatigue": "<supply or explain gap>",
+      "strategy": "<supply or explain gap>",
+      "avoid": "<supply or explain gap>",
+      "opportunity": "<supply or explain gap>",
+      "approach": "<supply or explain gap>",
+      "alternative_stage": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "stage": "1 / 2 / 3 / 4 / 5 / uncertain",
+      "competitors": [
+        "^CO-[A-Za-z0-9_-]+$"
+      ]
+    }
+  ]
+}

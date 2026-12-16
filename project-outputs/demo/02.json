@@ -1,0 +1,99 @@
+{
+  "summary": "SIMULATION ONLY. Compare handling against both hardware and improvisation. No actual ads sampled.",
+  "open_questions": [],
+  "competitors": [
+    {
+      "id": "CO-clip",
+      "sources": [
+        "F-direct"
+      ],
+      "rationale": "Plausible substitute for reference during prep",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "kind": "direct",
+      "name": "Generic clip stand",
+      "product": "Generic clip stand",
+      "pricing": "Unknown",
+      "offer": "Unobserved",
+      "bundle": "Unknown",
+      "positioning": "Clear view",
+      "usp": "Unknown",
+      "message": "Hypothetical Clear view",
+      "angle": "Access",
+      "format": "Hypothetical clipping demo",
+      "hook": "Unobserved",
+      "proof": "None collected",
+      "strengths": "Clear view",
+      "weaknesses": "Possible extra step"
+    },
+    {
+      "id": "CO-screen",
+      "sources": [
+        "F-sub"
+      ],
+      "rationale": "Plausible substitute for reference during prep",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "kind": "indirect",
+      "name": "Tablet recipe",
+      "product": "Tablet recipe",
+      "pricing": "Unknown",
+      "offer": "Unobserved",
+      "bundle": "Unknown",
+      "positioning": "Digital access",
+      "usp": "Unknown",
+      "message": "Hypothetical Digital access",
+      "angle": "Access",
+      "format": "Unknown",
+      "hook": "Unobserved",
+      "proof": "None collected",
+      "strengths": "Digital access",
+      "weaknesses": "Requires digital recipe"
+    },
+    {
+      "id": "CO-jar",
+      "sources": [
+        "F-sub"
+      ],
+      "rationale": "Plausible substitute for reference during prep",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "kind": "alternative",
+      "name": "Pantry jar",
+      "product": "Pantry jar",
+      "pricing": "Unknown",
+      "offer": "Unobserved",
+      "bundle": "Unknown",
+      "positioning": "Already at hand",
+      "usp": "Unknown",
+      "message": "Hypothetical Already at hand",
+      "angle": "Access",
+      "format": "No ad",
+      "hook": "Unobserved",
+      "proof": "None collected",
+      "strengths": "Already at hand",
+      "weaknesses": "Stability unknown"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "G-motion",
+      "sources": [
+        "F-slot",
+        "F-direct",
+        "F-sub"
+      ],
+      "rationale": "A visible interaction is testable.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "alternatives": [
+        "CO-clip",
+        "CO-jar"
+      ],
+      "gap": "Possibly overlooked handling",
+      "difference": "Show unassisted slot insertion",
+      "counterexample": "Jar may suffice",
+      "validation": "Observe last-use reenactments with all three options"
+    }
+  ]
+}

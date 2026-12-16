@@ -1,0 +1,62 @@
+{
+  "summary": "SIMULATION ONLY. Use the familiar holder category before a broader gift frame.",
+  "open_questions": [],
+  "positions": [
+    {
+      "id": "POS-holder",
+      "sources": [
+        "F-slot",
+        "F-cook",
+        "F-direct"
+      ],
+      "rationale": "Fit can be seen immediately.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "gap": "G-motion",
+      "benefit": "B-view",
+      "statement": "For solo bakers, Fold is a recipe card holder that stands the pictured recipe up via a slot.",
+      "category": "recipe card holder",
+      "attribute": "Angled cut",
+      "value": "Upright reference",
+      "benefits": "Visible orientation",
+      "reasons": "Staged insertion",
+      "usp": "One motion candidate",
+      "difference": "Slot vs hypothetical clip",
+      "pillars": "Fit and handling",
+      "criteria": "Card fit",
+      "weakness": "Clip friction unverified",
+      "opportunity": "Show contact point",
+      "tradeoff": "Narrow use",
+      "priority": 1
+    },
+    {
+      "id": "POS-gift",
+      "sources": [
+        "F-slot",
+        "F-cook",
+        "F-direct"
+      ],
+      "rationale": "A gift motive lacks support.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "gap": "G-motion",
+      "benefit": "B-view",
+      "statement": "For solo bakers, Fold is a kitchen gift that stands the pictured recipe up via a slot.",
+      "category": "kitchen gift",
+      "attribute": "Angled cut",
+      "value": "Upright reference",
+      "benefits": "Visible orientation",
+      "reasons": "Staged insertion",
+      "usp": "One motion candidate",
+      "difference": "Slot vs hypothetical clip",
+      "pillars": "Fit and handling",
+      "criteria": "Card fit",
+      "weakness": "Clip friction unverified",
+      "opportunity": "Show contact point",
+      "tradeoff": "Intent unknown",
+      "priority": 2
+    }
+  ]
+}

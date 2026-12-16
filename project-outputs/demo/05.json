@@ -1,0 +1,72 @@
+{
+  "summary": "SIMULATION ONLY. Resolve fit first. Keep identity out of copy.",
+  "open_questions": [],
+  "psychology": [
+    {
+      "id": "PS-solo",
+      "sources": [
+        "F-cook"
+      ],
+      "rationale": "Demonstrate the uncertain step.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "pain": "PA-solo",
+      "desire": "D-solo",
+      "objection": "OB-solo",
+      "surface": "Card buried",
+      "deeper": "Possible loss of rhythm",
+      "functional": "Find next line",
+      "emotional": "Possible calm",
+      "social": "Possible coordination",
+      "identity": "Unverified, omit",
+      "fears": "Lost place?",
+      "frustrations": "Card buried",
+      "beliefs": "Current workaround may suffice",
+      "aspirations": "Find next line",
+      "objections": "Fit",
+      "risks": "Fit",
+      "triggers": "Card buried",
+      "rational": "Judge Fit",
+      "biases": "Status quo preference possible",
+      "trust": "Continuous shot",
+      "proof": "Show lower edge entering slot",
+      "transformation": "Find next line",
+      "principle": "Reduce ambiguity with a preview",
+      "safeguard": "State exact conditions, no pressure"
+    },
+    {
+      "id": "PS-pair",
+      "sources": [
+        "F-share"
+      ],
+      "rationale": "Demonstrate the uncertain step.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-pair",
+      "pain": "PA-pair",
+      "desire": "D-pair",
+      "objection": "OB-pair",
+      "surface": "Hand-offs",
+      "deeper": "Possible loss of rhythm",
+      "functional": "Share reference",
+      "emotional": "Possible calm",
+      "social": "Possible coordination",
+      "identity": "Unverified, omit",
+      "fears": "Lost place?",
+      "frustrations": "Hand-offs",
+      "beliefs": "Current workaround may suffice",
+      "aspirations": "Share reference",
+      "objections": "Viewing angle",
+      "risks": "Viewing angle",
+      "triggers": "Hand-offs",
+      "rational": "Judge Viewing angle",
+      "biases": "Status quo preference possible",
+      "trust": "Continuous shot",
+      "proof": "Test both sight lines first",
+      "transformation": "Share reference",
+      "principle": "Reduce ambiguity with a preview",
+      "safeguard": "State exact conditions, no pressure"
+    }
+  ]
+}

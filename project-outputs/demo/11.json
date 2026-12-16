@@ -1,0 +1,96 @@
+{
+  "summary": "SIMULATION ONLY. Select one video and one still for separate experiments.",
+  "open_questions": [],
+  "concepts": [
+    {
+      "id": "C-motion",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Shows the job and its boundary.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "name": "Lift the line",
+      "format": "demonstration",
+      "idea": "Slide card into slot without a cut",
+      "narrative": "From flat to upright",
+      "visual": "Ink on cream, wood grain",
+      "emotion": "Quiet focus",
+      "demo": "Slide card into slot without a cut",
+      "proof": "Dry 4 × 6 on level surface",
+      "hooks": "Where is the recipe?",
+      "suitability": "Instagram vertical",
+      "production": "Original tabletop capture",
+      "evaluation": "Relevant fit and clear scale, familiar motif limits novelty. Feasible with phone. Check disclosures and crop.",
+      "priority": 1,
+      "test": {
+        "id": "T-motion",
+        "mode": "isolated",
+        "variables": [
+          "Opening shot"
+        ],
+        "variations": [
+          "Flat card",
+          "Slot macro"
+        ],
+        "hypothesis": "Slot macro may improve qualified visits",
+        "audience": "Solo baking context",
+        "control": "Flat card",
+        "response": "Inspect details",
+        "metrics": "Qualified visits per randomized viewer, purchase rate guardrail",
+        "success": "Predefine sample, qualification and purchase tolerance. Require positive lower 95% lift bound and guardrail clearance at fixed horizon.",
+        "next": "If inconclusive retain control and interview nonclickers"
+      }
+    },
+    {
+      "id": "C-still",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Shows the job and its boundary.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "name": "Reading angle",
+      "format": "static",
+      "idea": "Show contact point in profile",
+      "narrative": "From flat to upright",
+      "visual": "Ink on cream, wood grain",
+      "emotion": "Quiet focus",
+      "demo": "Show contact point in profile",
+      "proof": "Dry 4 × 6 on level surface",
+      "hooks": "Where is the recipe?",
+      "suitability": "Instagram feed",
+      "production": "Original tabletop capture",
+      "evaluation": "Relevant fit and clear scale, familiar motif limits novelty. Feasible with phone. Check disclosures and crop.",
+      "priority": 2,
+      "test": {
+        "id": "T-still",
+        "mode": "isolated",
+        "variables": [
+          "Headline"
+        ],
+        "variations": [
+          "Recipe under the spoon?",
+          "Where’s the next line?"
+        ],
+        "hypothesis": "Where’s the next line? may improve qualified visits",
+        "audience": "Solo baking context",
+        "control": "Recipe under the spoon?",
+        "response": "Inspect details",
+        "metrics": "Qualified visits per randomized viewer, purchase rate guardrail",
+        "success": "Predefine sample, qualification and purchase tolerance. Require positive lower 95% lift bound and guardrail clearance at fixed horizon.",
+        "next": "If inconclusive retain control and interview nonclickers"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "summary": "SIMULATION ONLY. Limit the claim to one visible fit.",
+  "open_questions": [],
+  "products": [
+    {
+      "id": "PR-Fold",
+      "sources": [
+        "F-slot"
+      ],
+      "rationale": "A physical support changes card orientation.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "features": "Wood block with angled slot",
+      "capabilities": "Holds pictured card upright",
+      "product_limits": "Dry, level surface and tested card only",
+      "problems": "Flat card hard to locate?",
+      "uses": "Recipe reference during prep",
+      "advantages": "Insertion visible in one shot",
+      "disadvantages": "No protection established",
+      "barriers": "Fit uncertainty",
+      "perceived_value": "Possible easier glance",
+      "differentiators": "Slot rather than clip, uniqueness unknown",
+      "usp": "Candidate: a single insert motion"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "ME-slot",
+      "sources": [
+        "F-slot"
+      ],
+      "rationale": "Slot supports lower edge.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "how": "Seat lower edge in angled cut",
+      "condition": "Pictured dry card on level worktop"
+    }
+  ],
+  "benefits": [
+    {
+      "id": "B-view",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Upright orientation may aid reference.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "mechanism": "ME-slot",
+      "functional": "Pictured card stands up",
+      "emotional": "Possible calm",
+      "social": "Possible shared view"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL-fit",
+      "sources": [
+        "F-slot"
+      ],
+      "rationale": "Show only the staged configuration.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "wording": "Fold holds the pictured dry 4 × 6 inch card upright.",
+      "proof_scope": "Replicate on level counter before release",
+      "benefit": "B-view",
+      "status": "approved"
+    },
+    {
+      "id": "CL-share",
+      "sources": [
+        "F-share"
+      ],
+      "rationale": "Two viewing angles untested.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "wording": "Shared readability requires testing",
+      "proof_scope": "Do not publish",
+      "benefit": "B-view",
+      "status": "candidate"
+    }
+  ]
+}

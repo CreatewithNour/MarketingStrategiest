@@ -1,0 +1,79 @@
+{
+  "summary": "SIMULATION ONLY. Research hypotheses. Ask for the last meal narrative and actual workarounds.",
+  "open_questions": [],
+  "insights": [
+    {
+      "id": "I-solo",
+      "sources": [
+        "F-cook"
+      ],
+      "rationale": "Code the occasion separately.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "pain": "PA-solo",
+      "desire": "D-solo",
+      "objection": "OB-solo",
+      "problem": "Card buried",
+      "frustration": "Card buried",
+      "fear": "Possible lost place",
+      "aspiration": "Find next line",
+      "motivation": "Find next line",
+      "trigger": "Utensils pile up",
+      "previous": "Flat card",
+      "failure": "Unverified: Card buried",
+      "expectation": "Find next line",
+      "criteria": "Card fit",
+      "vocabulary": "No customer language collected",
+      "satisfaction": "Investigate Find next line",
+      "dissatisfaction": "Probe Card fit",
+      "frequency": "Unknown, zero respondents",
+      "intensity": "Unknown",
+      "context": "Solo baking"
+    },
+    {
+      "id": "I-pair",
+      "sources": [
+        "F-share"
+      ],
+      "rationale": "Code the occasion separately.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "pain": "PA-pair",
+      "desire": "D-pair",
+      "objection": "OB-pair",
+      "problem": "Passing card",
+      "frustration": "Passing card",
+      "fear": "Possible lost place",
+      "aspiration": "Shared reference",
+      "motivation": "Shared reference",
+      "trigger": "Tasks overlap",
+      "previous": "Hand off",
+      "failure": "Unverified: Passing card",
+      "expectation": "Shared reference",
+      "criteria": "Side visibility",
+      "vocabulary": "No customer language collected",
+      "satisfaction": "Investigate Shared reference",
+      "dissatisfaction": "Probe Side visibility",
+      "frequency": "Unknown, zero respondents",
+      "intensity": "Unknown",
+      "context": "Cooking in pairs"
+    }
+  ],
+  "language": [
+    {
+      "id": "VOC-none",
+      "sources": [
+        "F-cook",
+        "F-share"
+      ],
+      "rationale": "No consented corpus.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "wording": "No verbatim evidence available",
+      "context": "Recruit cooks",
+      "rights": "No reuse",
+      "insight": "I-solo",
+      "kind": "unavailable"
+    }
+  ]
+}

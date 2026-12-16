@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "format": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "idea": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "narrative": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "visual": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "demo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "hooks": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "suitability": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "production": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evaluation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "angle": {
+            "type": "string",
+            "pattern": "^A-[A-Za-z0-9_-]+$"
+          },
+          "awareness": {
+            "enum": [
+              "unaware",
+              "problem",
+              "solution",
+              "product",
+              "most"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "pattern": "^M-[A-Za-z0-9_-]+$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "test": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^T-[A-Za-z0-9_-]+$"
+              },
+              "mode": {
+                "enum": [
+                  "isolated",
+                  "exploratory"
+                ]
+              },
+              "variables": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "variations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              },
+              "hypothesis": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "audience": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "control": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "response": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "metrics": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "success": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "next": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "mode",
+              "variables",
+              "variations",
+              "hypothesis",
+              "audience",
+              "control",
+              "response",
+              "metrics",
+              "success",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "name",
+          "format",
+          "idea",
+          "narrative",
+          "visual",
+          "emotion",
+          "demo",
+          "proof",
+          "hooks",
+          "suitability",
+          "production",
+          "evaluation",
+          "persona",
+          "angle",
+          "awareness",
+          "message",
+          "priority",
+          "test"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "concepts"
+  ],
+  "additionalProperties": false
+}

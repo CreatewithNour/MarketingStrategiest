@@ -1,0 +1,71 @@
+{
+  "summary": "SIMULATION ONLY. Separate finding the line from evaluating fit.",
+  "open_questions": [],
+  "angles": [
+    {
+      "id": "A-line",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Distinct decision to test: Keep recipe in view",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "pain": "PA-solo",
+      "desire": "D-solo",
+      "objection": "OB-solo",
+      "benefit": "B-view",
+      "mechanism": "ME-slot",
+      "position": "POS-holder",
+      "offer": "O-base",
+      "name": "Next line",
+      "motivation": "Keep recipe in view",
+      "supporting": "Upright orientation",
+      "differentiation": "Show slot",
+      "hypothesis": "Context opening attracts detail visits",
+      "levels": [
+        "problem",
+        "unaware"
+      ],
+      "formats": [
+        "demonstration",
+        "static"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "A-fit",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Distinct decision to test: Reduce fit uncertainty",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "pain": "PA-solo",
+      "desire": "D-solo",
+      "objection": "OB-solo",
+      "benefit": "B-view",
+      "mechanism": "ME-slot",
+      "position": "POS-holder",
+      "offer": "O-base",
+      "name": "See the fit",
+      "motivation": "Reduce fit uncertainty",
+      "supporting": "Upright orientation",
+      "differentiation": "Show slot",
+      "hypothesis": "Closeup reduces fit questions",
+      "levels": [
+        "solution",
+        "product",
+        "most"
+      ],
+      "formats": [
+        "demonstration",
+        "static"
+      ],
+      "priority": 2
+    }
+  ]
+}

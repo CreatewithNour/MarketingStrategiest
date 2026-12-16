@@ -1,0 +1,50 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "competitors": [
+    {
+      "id": "^CO-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "name": "<supply or explain gap>",
+      "product": "<supply or explain gap>",
+      "pricing": "<supply or explain gap>",
+      "offer": "<supply or explain gap>",
+      "bundle": "<supply or explain gap>",
+      "positioning": "<supply or explain gap>",
+      "usp": "<supply or explain gap>",
+      "message": "<supply or explain gap>",
+      "angle": "<supply or explain gap>",
+      "format": "<supply or explain gap>",
+      "hook": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "strengths": "<supply or explain gap>",
+      "weaknesses": "<supply or explain gap>",
+      "kind": "direct / indirect / alternative"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "^G-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "gap": "<supply or explain gap>",
+      "difference": "<supply or explain gap>",
+      "counterexample": "<supply or explain gap>",
+      "validation": "<supply or explain gap>",
+      "alternatives": [
+        "^CO-[A-Za-z0-9_-]+$"
+      ]
+    }
+  ]
+}

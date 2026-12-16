@@ -1,0 +1,37 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "angles": [
+    {
+      "id": "^A-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "name": "<supply or explain gap>",
+      "motivation": "<supply or explain gap>",
+      "supporting": "<supply or explain gap>",
+      "differentiation": "<supply or explain gap>",
+      "hypothesis": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "pain": "^PA-[A-Za-z0-9_-]+$",
+      "desire": "^D-[A-Za-z0-9_-]+$",
+      "objection": "^OB-[A-Za-z0-9_-]+$",
+      "benefit": "^B-[A-Za-z0-9_-]+$",
+      "mechanism": "^ME-[A-Za-z0-9_-]+$",
+      "position": "^POS-[A-Za-z0-9_-]+$",
+      "offer": "^O-[A-Za-z0-9_-]+$",
+      "levels": [
+        "unaware / problem / solution / product / most"
+      ],
+      "formats": [
+        "<supply or explain gap>"
+      ],
+      "priority": "<number>"
+    }
+  ]
+}

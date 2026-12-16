@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S-[A-Za-z0-9_-]+$"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "segment": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "promises": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "repeats": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "mechanisms": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "familiarity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "saturation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "skepticism": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "categories": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "differentiation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fatigue": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "strategy": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "avoid": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "opportunity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "approach": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "alternative_stage": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^P-[A-Za-z0-9_-]+$"
+          },
+          "stage": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              "uncertain"
+            ]
+          },
+          "competitors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^CO-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "sources",
+          "rationale",
+          "confidence",
+          "limitations",
+          "segment",
+          "promises",
+          "repeats",
+          "mechanisms",
+          "familiarity",
+          "saturation",
+          "skepticism",
+          "categories",
+          "differentiation",
+          "fatigue",
+          "strategy",
+          "avoid",
+          "opportunity",
+          "approach",
+          "alternative_stage",
+          "persona",
+          "stage",
+          "competitors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "markets"
+  ],
+  "additionalProperties": false
+}

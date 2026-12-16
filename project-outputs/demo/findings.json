@@ -1,0 +1,140 @@
+[
+  {
+    "simulation": true,
+    "id": "F-slot",
+    "steps": [
+      "01",
+      "12"
+    ],
+    "source": "Simulation only / fixture drawing and staged fit check",
+    "url": null,
+    "date": null,
+    "category": "product",
+    "evidence": "One angled slot in a wood block supports the pictured dry 4 × 6 inch card upright on a level worktop. Card excluded. Scenario approval covers this fit only.",
+    "quality": "high",
+    "confidence": "high",
+    "reliability": "Scenario input only. fixture drawing and staged fit check",
+    "relevance": "Show actual insertion",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "No wet, heavy or alternate card test",
+    "implications": "Show actual insertion"
+  },
+  {
+    "simulation": true,
+    "id": "F-terms",
+    "steps": [
+      "08",
+      "12"
+    ],
+    "source": "Simulation only / fixture merchant signoff",
+    "url": null,
+    "date": null,
+    "category": "terms",
+    "evidence": "One rail only. Card not included. No incentive. Only this description approved in simulation.",
+    "quality": "high",
+    "confidence": "high",
+    "reliability": "Scenario input only. fixture merchant signoff",
+    "relevance": "Use detail CTA only",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "No economics or shipping authorization",
+    "implications": "Use detail CTA only"
+  },
+  {
+    "simulation": true,
+    "id": "F-direct",
+    "steps": [
+      "02",
+      "06",
+      "07"
+    ],
+    "source": "Simulation only / imagined category alternative",
+    "url": null,
+    "date": null,
+    "category": "hypothesis",
+    "evidence": "Model a clip stand promoted with a clear-view pitch and a clipping demo.",
+    "quality": "low",
+    "confidence": "low",
+    "reliability": "Scenario input only. imagined category alternative",
+    "relevance": "Test whether handling differs",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "No observed listing",
+    "implications": "Test whether handling differs"
+  },
+  {
+    "simulation": true,
+    "id": "F-sub",
+    "steps": [
+      "02",
+      "06",
+      "07"
+    ],
+    "source": "Simulation only / substitution exercise",
+    "url": null,
+    "date": null,
+    "category": "assumption",
+    "evidence": "A cook might lean a card against a jar or switch to a tablet.",
+    "quality": "low",
+    "confidence": "low",
+    "reliability": "Scenario input only. substitution exercise",
+    "relevance": "Include no purchase",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "Choice set unknown",
+    "implications": "Include no purchase"
+  },
+  {
+    "simulation": true,
+    "id": "F-cook",
+    "steps": [
+      "01",
+      "03",
+      "04",
+      "05",
+      "06",
+      "09",
+      "10",
+      "11"
+    ],
+    "source": "Simulation only / meal prep scenario",
+    "url": null,
+    "date": null,
+    "category": "hypothesis",
+    "evidence": "A home baker may lose the next instruction under utensils and may wonder whether a card fits.",
+    "quality": "low",
+    "confidence": "low",
+    "reliability": "Scenario input only. meal prep scenario",
+    "relevance": "Test line of sight",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "No interviews",
+    "implications": "Test line of sight"
+  },
+  {
+    "simulation": true,
+    "id": "F-share",
+    "steps": [
+      "01",
+      "03",
+      "04",
+      "05",
+      "06",
+      "09"
+    ],
+    "source": "Simulation only / shared cooking scenario",
+    "url": null,
+    "date": null,
+    "category": "hypothesis",
+    "evidence": "Two cooks might want a common reference instead of passing a card and may question side visibility.",
+    "quality": "low",
+    "confidence": "low",
+    "reliability": "Scenario input only. shared cooking scenario",
+    "relevance": "Investigate joint use",
+    "recency": "Undated exercise",
+    "representativeness": "One fictional case, no population inference",
+    "limitations": "No field observation",
+    "implications": "Investigate joint use"
+  }
+]

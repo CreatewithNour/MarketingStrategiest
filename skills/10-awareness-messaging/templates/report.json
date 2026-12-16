@@ -1,0 +1,34 @@
+{
+  "summary": "<supply or explain gap>",
+  "open_questions": [
+    "<supply or explain gap>"
+  ],
+  "messages": [
+    {
+      "id": "^M-[A-Za-z0-9_-]+$",
+      "sources": [
+        "^F-[A-Za-z0-9_-]+$"
+      ],
+      "rationale": "<supply or explain gap>",
+      "confidence": "low / medium / high",
+      "limitations": "<supply or explain gap>",
+      "current": "<supply or explain gap>",
+      "desired": "<supply or explain gap>",
+      "objective": "<supply or explain gap>",
+      "core": "<supply or explain gap>",
+      "promise": "<supply or explain gap>",
+      "arguments": "<supply or explain gap>",
+      "benefits": "<supply or explain gap>",
+      "proof": "<supply or explain gap>",
+      "objections": "<supply or explain gap>",
+      "cta": "<supply or explain gap>",
+      "constraints": "<supply or explain gap>",
+      "persona": "^P-[A-Za-z0-9_-]+$",
+      "angle": "^A-[A-Za-z0-9_-]+$",
+      "awareness": "unaware / problem / solution / product / most",
+      "mechanism": "^ME-[A-Za-z0-9_-]+$",
+      "market": "^S-[A-Za-z0-9_-]+$",
+      "offer": "^O-[A-Za-z0-9_-]+$"
+    }
+  ]
+}
