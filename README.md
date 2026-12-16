@@ -1,39 +1,54 @@
-# Marketing intelligence for Codex
+# MarketingStrategiest · AI marketing agency
 
-Twelve linked Agent Skills take an e-commerce brief through research, strategy and advertising production. Codex performs the analysis and writes the deliverables. Local Python tools validate handoffs, track review revisions and calculate descriptive metrics. No external model key or advertising account is required for the rehearsal.
+Turn a product research package, current merchant offer and business objective into a campaign strategy, customer-led scripts, image or carousel copy and a reviewed creative brief. Codex runs the 15 specialist skills. Local Python commands validate records, calculate profitability, route work and prepare files for the creative team.
 
-**Start with [the Fold campaign](project-outputs/demo/README.md)** for an annotated example, a 15-second shooting table and a static layout. [Stage 12](project-outputs/demo/12.json) contains the full scripts, hooks and 38 external copy components. The project is fictional.
+**Start with the [simulated campaign](project-outputs/demo/README.md)** or read the [agency operating guide](WORKFLOW.md). The example has no real reviews or merchant approval. Its research and copy are exclusively for rehearsal.
 
-## Run locally
+## Try it locally
 
-Open this repository root in Codex. The repository link `.agents/skills` points to [skills](skills). If your checkout cannot preserve symbolic links, open the relevant SKILL.md explicitly. Keep the shared directories alongside the skills.
-
-Use Python 3.11+ with jsonschema. The following runs the suite and replays all stages in a new disposable directory.
+From the repository root with Python 3.11+ and jsonschema installed, run the following. A fresh checkout can use `python -m venv .venv`, `. .venv/bin/activate` and `python -m pip install -r requirements.txt`.
 
 ```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest discover -s testing -v
 RUN=$(mktemp -d)/fold
-python tools/replay.py "$RUN"
-python tools/workflow.py verify "$RUN"
-python tools/workflow.py check "$RUN/packets/12.json" 12 --output "$RUN/12.json"
+python tools/rehearse_agency.py "$RUN"
+python tools/agency.py plan "$RUN" --mode hooks
+python tools/agency.py economics examples/fold/scenario.json
+python tools/agency.py performance "$RUN" examples/fold/performance.json
+python -m unittest discover -s testing
 ```
 
-Replay checks a fixed example. It neither generates new research nor substitutes for live review. Start a real project with [intake](research-data/README.md), [exchange contracts](shared-schemas/README.md) and [operating commands](WORKFLOW.md). Ask Codex to follow [ORCHESTRATOR.md](ORCHESTRATOR.md) for a campaign or invoke a skill by name.
+View the [sample creative brief](examples/fold/handoff/creative-brief.md) and [machine-readable handoff](examples/fold/handoff/creative-package.v1.json). The rehearsal checks the saved example against a fixed simulation review. Inspect `$RUN/handoff/creative-brief.md` and `creative-package.v1.json`. These files contain one 15-second spot, one still and 19 external copy components per asset. Rehearsal never approves custom work.
 
-> Use $01-product-analysis with my supplied product sheet. Separate verified features from proposed benefits, list the evidence needed for approval, and save the first report. Follow ORCHESTRATOR.md to continue through the ready stages.
+## Start a real campaign in Codex
 
-## Skill map
+Open this repository root so Codex can discover the skills through `.agents/skills`. If links are unavailable, open the relevant SKILL.md directly. Supply a [research package](shared-schemas/research-package.v1.json) and [campaign input](shared-schemas/campaign.v1.json) in a private location. You can also give Codex the product URL, actual offer, language, audience market and constraints in chat to prepare the campaign file. Never supply secrets.
 
-|Research|Understanding|Strategy|Production|
-|---|---|---|---|
-|[01 Product](skills/01-product-analysis/SKILL.md)|[04 Personas](skills/04-persona-identification/SKILL.md)|[07 Positioning](skills/07-product-positioning/SKILL.md)|[11 Concepts](skills/11-creative-concepts/SKILL.md)|
-|[02 Competitors](skills/02-competitor-research/SKILL.md)|[05 Psychology](skills/05-persona-psychology/SKILL.md)|[08 Offers](skills/08-offer-engineering/SKILL.md)|[12 Ad scripting](skills/12-ad-scripting/SKILL.md)|
-|[03 Customers](skills/03-customer-research/SKILL.md)|[06 Sophistication](skills/06-market-sophistication/SKILL.md)|[09 Angles](skills/09-marketing-angles/SKILL.md)|[Review](evaluation/RUBRIC.md)|
-|||[10 Awareness](skills/10-awareness-messaging/SKILL.md)|[Experiments](evaluation/EXPERIMENTS.md)|
+> Use $00-marketing-strategy-director. Import my research package and current offer. Focus on the most credible customer occasion for purchases. Prepare two video concepts, one static ad and external copy. Keep the approved terms unchanged. Show me the evidence, any gaps and an experiment plan before creative handoff.
 
-[Build manifest](MANIFEST.md) · [Knowledge limits](shared-knowledge/SOURCES.md) · [Test plan](testing/README.md)
+[Repository boundaries and exchange contract](INTEGRATIONS.md) · [Coordinator instructions](ORCHESTRATOR.md) · [Evaluation](evaluation/RUBRIC.md) · [Tests](testing/README.md) · [Manifest](MANIFEST.md)
 
-Marketing books and live policies were unavailable for direct verification. The system uses labeled conceptual summaries, editable evidence records and human review. Never use the exercise as factual research or publish an asset based solely on passing automated checks.
+## Agency roles
+
+Skill numbers select a specialist. **Report numbers stay stable** for existing projects and the Python workflow. For example, skill 11 writes report 12. Skill 12 independently reviews it.
+
+|Skill|Deliverable|Report or record|
+|---|---|---|
+|[00 Strategy director](skills/00-marketing-strategy-director/SKILL.md)|Priorities, constraints and learning objective|strategy.md|
+|[01 Product value](skills/01-product-value-strategy/SKILL.md)|Benefits tied to verifiable mechanisms|01|
+|[02 Competitive strategy](skills/02-competitive-strategy/SKILL.md)|Differentiation against actual alternatives|02|
+|[03 Voice of customer](skills/03-voc-messaging-intelligence/SKILL.md)|Situations, language, rights and messaging applications|03|
+|[04 Personas and psychology](skills/04-customer-personas-psychology/SKILL.md)|Segment priorities, switching forces, objections and proof|04 and 05|
+|[05 Sophistication](skills/05-market-sophistication/SKILL.md)|Market history and strategy|06|
+|[06 Positioning](skills/06-product-positioning/SKILL.md)|Category, buyer and value|07|
+|[07 Offer engineering](skills/07-offer-engineering/SKILL.md)|Existing, optimized or new offers and economics|08|
+|[08 Marketing angles](skills/08-marketing-angles/SKILL.md)|Distinct buying reasons|09|
+|[09 Awareness messaging](skills/09-awareness-messaging/SKILL.md)|Belief changes and actions|10|
+|[10 Creative strategist](skills/10-creative-strategist/SKILL.md)|Concepts with testable hypotheses|11|
+|[11 Direct response copywriter](skills/11-direct-response-copywriter/SKILL.md)|Hooks, scripts, stills, carousels and external variants|12|
+|[12 Independent reviewer](skills/12-advertising-quality-reviewer/SKILL.md)|Asset audit and decision|review.json|
+|[13 Testing strategist](skills/13-advertising-testing-strategist/SKILL.md)|Experiment ledger and controls|experiments.md and report 11 tests|
+|[14 Performance analyst](skills/14-advertising-performance-analyst/SKILL.md)|Descriptive results, competing explanations and next test|performance.md|
+
+## Compatibility and limits
+
+[agency.json](agency.json) maps old invocation names to their replacements. Existing report files, project snapshots and the [original report graph](workflow.json) retain their IDs. The new intake and creative contracts are local proposals pending verification with the other repositories. No providers, paid requests, publishing, ad account access or automatic spending. [Methodology provenance](shared-knowledge/SOURCES.md) identifies unverified conceptual summaries. Human review remains essential for legal scope, customer rights, commercial authorization and meaning.

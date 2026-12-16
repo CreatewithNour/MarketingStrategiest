@@ -1,0 +1,56 @@
+{
+  "reports": {
+    "00-marketing-strategy-director": [],
+    "01-product-value-strategy": [
+      "01"
+    ],
+    "02-competitive-strategy": [
+      "02"
+    ],
+    "03-voc-messaging-intelligence": [
+      "03"
+    ],
+    "04-customer-personas-psychology": [
+      "04",
+      "05"
+    ],
+    "05-market-sophistication": [
+      "06"
+    ],
+    "06-product-positioning": [
+      "07"
+    ],
+    "07-offer-engineering": [
+      "08"
+    ],
+    "08-marketing-angles": [
+      "09"
+    ],
+    "09-awareness-messaging": [
+      "10"
+    ],
+    "10-creative-strategist": [
+      "11"
+    ],
+    "11-direct-response-copywriter": [
+      "12"
+    ],
+    "12-advertising-quality-reviewer": [],
+    "13-advertising-testing-strategist": [],
+    "14-advertising-performance-analyst": []
+  },
+  "legacy_names": {
+    "01-product-analysis": "01-product-value-strategy",
+    "02-competitor-research": "02-competitive-strategy",
+    "03-customer-research": "03-voc-messaging-intelligence",
+    "04-persona-identification": "04-customer-personas-psychology",
+    "05-persona-psychology": "04-customer-personas-psychology",
+    "06-market-sophistication": "05-market-sophistication",
+    "07-product-positioning": "06-product-positioning",
+    "08-offer-engineering": "07-offer-engineering",
+    "09-marketing-angles": "08-marketing-angles",
+    "10-awareness-messaging": "09-awareness-messaging",
+    "11-creative-concepts": "10-creative-strategist",
+    "12-ad-scripting": "11-direct-response-copywriter"
+  }
+}

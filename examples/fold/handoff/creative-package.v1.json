@@ -1,0 +1,383 @@
+{
+  "mode": "simulation",
+  "package_id": "exercise-fold",
+  "revision": 1,
+  "product": "Fold recipe rail",
+  "product_id": "PR-Fold",
+  "product_url": "https://example.invalid/fold",
+  "images": [],
+  "market": "United States, English",
+  "language": "en-US",
+  "schema_version": "creative-package.v1",
+  "brand": "Warm, plain English. Cream and ink. No urgency.",
+  "objective": "Qualified product detail visits leading to orders",
+  "release": "simulation-only",
+  "quality": {
+    "fingerprint": "a7620b8ac753d283f4548a3494197ec408f0d7c9a2e5af6ace5eac390f299452",
+    "decision": "approved",
+    "checks": {
+      "hook": "pass",
+      "relevance": "pass",
+      "natural_language": "pass",
+      "customer_voice": "pass",
+      "emotion": "pass",
+      "clarity": "pass",
+      "product_accuracy": "pass",
+      "proof": "pass",
+      "differentiation": "pass",
+      "awareness": "pass",
+      "offer": "pass",
+      "cta": "pass",
+      "policy": "pass",
+      "feasibility": "pass",
+      "rights": "pass",
+      "economics": "pass"
+    }
+  },
+  "ads": [
+    {
+      "hook": {
+        "id": "H-motion",
+        "type": "problem recognition",
+        "copy": "Recipe under the spoon?",
+        "visual": "Flat card with spoon",
+        "text": "Recipe under the spoon?"
+      },
+      "persona": {
+        "id": "P-solo",
+        "name": "Solo baker",
+        "situation": "Solo baker",
+        "job": "Find next line",
+        "problem": "Tools cover card",
+        "desire_text": "Find next line",
+        "barriers": "Card fit"
+      },
+      "psychology": {
+        "objections": "Fit",
+        "transformation": "Find next line",
+        "proof": "Show lower edge entering slot"
+      },
+      "positioning": {
+        "id": "POS-holder",
+        "statement": "For solo bakers, Fold is a recipe card holder that stands the pictured recipe up via a slot.",
+        "value": "Upright reference"
+      },
+      "offer": {
+        "id": "O-base",
+        "terms": "One rail only. Card not included."
+      },
+      "angle": {
+        "id": "A-line",
+        "name": "Next line",
+        "motivation": "Keep recipe in view"
+      },
+      "message": {
+        "id": "M-p",
+        "core": "Stand the pictured recipe up with Fold.",
+        "promise": "Pictured card upright",
+        "desired": "I can judge the shown fit",
+        "constraints": "No universal fit or superiority"
+      },
+      "concept": {
+        "id": "C-motion",
+        "format": "demonstration",
+        "name": "Lift the line",
+        "idea": "Slide card into slot without a cut",
+        "narrative": "From flat to upright",
+        "emotion": "Quiet focus",
+        "demo": "Slide card into slot without a cut"
+      },
+      "mechanism": {
+        "id": "ME-slot",
+        "how": "Seat lower edge in angled cut",
+        "condition": "Pictured dry card on level worktop"
+      },
+      "asset": {
+        "id": "V-rail",
+        "persona": "P-solo",
+        "awareness": "problem",
+        "angle": "A-line",
+        "message": "M-p",
+        "concept": "C-motion",
+        "offer": "O-base",
+        "stage": "uncertain",
+        "platform": "Instagram",
+        "ratio": "9:16",
+        "proof": "Show pictured dry 4 × 6 card on level worktop",
+        "cta": "See details",
+        "hypothesis": "Showing the contact point may increase qualified visits.",
+        "claims": [
+          "CL-fit"
+        ],
+        "hook": "H-motion",
+        "format": "demonstration",
+        "selection": "Problem-aware viewer needs a practical answer. Skip agitation and price.",
+        "framework": "FAB with context lead",
+        "duration": 15,
+        "demo": "Single take for insertion, no hidden support",
+        "terms": "One rail only. Card not included.",
+        "scenes": [
+          {
+            "start": 0,
+            "end": 3,
+            "objective": "Recognition",
+            "voice": "Recipe under the spoon?",
+            "visual": "Spoon rests across handwritten steps.",
+            "text": "Recipe under the spoon?"
+          },
+          {
+            "start": 3,
+            "end": 8,
+            "objective": "Feature",
+            "voice": "Here’s Fold. Slide this card into the slot.",
+            "visual": "Hand seats lower edge then releases.",
+            "text": "Dry 4 × 6 inch card"
+          },
+          {
+            "start": 8,
+            "end": 11,
+            "objective": "Benefit",
+            "voice": "The card stands upright.",
+            "visual": "Hand clears frame. Hold on contact.",
+            "text": "Pictured card shown"
+          },
+          {
+            "start": 11,
+            "end": 15,
+            "objective": "Action",
+            "voice": "Fold is the rail only. See details.",
+            "visual": "Rail centered, reserve lower middle for CTA.",
+            "text": "Card not included • See details"
+          }
+        ]
+      },
+      "test": {
+        "id": "T-motion",
+        "mode": "isolated",
+        "variables": [
+          "Opening shot"
+        ],
+        "variations": [
+          "Flat card",
+          "Slot macro"
+        ],
+        "hypothesis": "Slot macro may improve qualified visits",
+        "audience": "Solo baking context",
+        "control": "Flat card",
+        "response": "Inspect details",
+        "metrics": "Qualified visits per randomized viewer, purchase rate guardrail",
+        "success": "Predefine sample, qualification and purchase tolerance. Require positive lower 95% lift bound and guardrail clearance at fixed horizon.",
+        "next": "If inconclusive retain control and interview nonclickers"
+      },
+      "claims": [
+        {
+          "id": "CL-fit",
+          "wording": "Fold holds the pictured dry 4 × 6 inch card upright.",
+          "proof_scope": "Replicate on level counter before release",
+          "sources": [
+            "F-slot"
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "id": "COPY-V",
+          "asset": "V-rail",
+          "short": [
+            "Watch the card stand up.",
+            "Recipe under the spoon? Meet Fold.",
+            "See this slot in action."
+          ],
+          "medium": [
+            "Watch the bottom edge of this recipe card as it slides into Fold.",
+            "Next step hiding under a utensil? See the pictured card standing upright.",
+            "What comes with Fold? The rail only. Watch it with a dry 4 × 6 inch card."
+          ],
+          "long": [
+            "The spoon has landed on the recipe again. Watch a hand lift the card, set its lower edge in Fold and let go. See details for the rail. Card not included.",
+            "Curious about the cut in the wood? Follow this dry 4 × 6 inch card right into the slot. Look at where the edge rests. Fold is sold alone.",
+            "Before you choose a place for the recipe, take a look from the side. This is how Fold holds the pictured card on a level counter. Check the rail details. Card excluded."
+          ],
+          "headlines": [
+            "Watch Fold at work",
+            "Where’s the next line?",
+            "Follow the bottom edge",
+            "One rail, shown up close",
+            "See the card stand"
+          ],
+          "descriptions": [
+            "Rail only. Card excluded.",
+            "Watch the slot from the side.",
+            "Shown with this dry 4 × 6 inch card."
+          ],
+          "ctas": [
+            "See details",
+            "Watch the setup"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "F-cook",
+        "F-direct",
+        "F-slot",
+        "F-sub",
+        "F-terms"
+      ],
+      "voice_ids": []
+    },
+    {
+      "hook": {
+        "id": "H-still",
+        "type": "question",
+        "copy": "Recipe under the spoon?",
+        "visual": "Spoon points toward rail",
+        "text": "Recipe under the spoon?"
+      },
+      "persona": {
+        "id": "P-solo",
+        "name": "Solo baker",
+        "situation": "Solo baker",
+        "job": "Find next line",
+        "problem": "Tools cover card",
+        "desire_text": "Find next line",
+        "barriers": "Card fit"
+      },
+      "psychology": {
+        "objections": "Fit",
+        "transformation": "Find next line",
+        "proof": "Show lower edge entering slot"
+      },
+      "positioning": {
+        "id": "POS-holder",
+        "statement": "For solo bakers, Fold is a recipe card holder that stands the pictured recipe up via a slot.",
+        "value": "Upright reference"
+      },
+      "offer": {
+        "id": "O-base",
+        "terms": "One rail only. Card not included."
+      },
+      "angle": {
+        "id": "A-line",
+        "name": "Next line",
+        "motivation": "Keep recipe in view"
+      },
+      "message": {
+        "id": "M-p",
+        "core": "Stand the pictured recipe up with Fold.",
+        "promise": "Pictured card upright",
+        "desired": "I can judge the shown fit",
+        "constraints": "No universal fit or superiority"
+      },
+      "concept": {
+        "id": "C-still",
+        "format": "static",
+        "name": "Reading angle",
+        "idea": "Show contact point in profile",
+        "narrative": "From flat to upright",
+        "emotion": "Quiet focus",
+        "demo": "Show contact point in profile"
+      },
+      "mechanism": {
+        "id": "ME-slot",
+        "how": "Seat lower edge in angled cut",
+        "condition": "Pictured dry card on level worktop"
+      },
+      "asset": {
+        "id": "IMG-rail",
+        "persona": "P-solo",
+        "awareness": "problem",
+        "angle": "A-line",
+        "message": "M-p",
+        "concept": "C-still",
+        "offer": "O-base",
+        "stage": "uncertain",
+        "platform": "Instagram",
+        "ratio": "4:5",
+        "proof": "Show pictured dry 4 × 6 card on level worktop",
+        "cta": "See details",
+        "hypothesis": "Showing the contact point may increase qualified visits.",
+        "claims": [
+          "CL-fit"
+        ],
+        "hook": "H-still",
+        "headline": "Recipe under the spoon?",
+        "supporting": "Fold holds this dry 4 × 6 inch card upright.",
+        "visual_hook": "Spoon points at upright card",
+        "offer_placement": "Rail only. Card not included. Directly below image."
+      },
+      "test": {
+        "id": "T-still",
+        "mode": "isolated",
+        "variables": [
+          "Headline"
+        ],
+        "variations": [
+          "Recipe under the spoon?",
+          "Where’s the next line?"
+        ],
+        "hypothesis": "Where’s the next line? may improve qualified visits",
+        "audience": "Solo baking context",
+        "control": "Recipe under the spoon?",
+        "response": "Inspect details",
+        "metrics": "Qualified visits per randomized viewer, purchase rate guardrail",
+        "success": "Predefine sample, qualification and purchase tolerance. Require positive lower 95% lift bound and guardrail clearance at fixed horizon.",
+        "next": "If inconclusive retain control and interview nonclickers"
+      },
+      "claims": [
+        {
+          "id": "CL-fit",
+          "wording": "Fold holds the pictured dry 4 × 6 inch card upright.",
+          "proof_scope": "Replicate on level counter before release",
+          "sources": [
+            "F-slot"
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "id": "COPY-IMG",
+          "asset": "IMG-rail",
+          "short": [
+            "Spot the slot.",
+            "A standing recipe? Meet Fold.",
+            "Wood rail only. Card excluded."
+          ],
+          "medium": [
+            "Look just below the handwriting. That’s where Fold holds this card.",
+            "Spoon in hand, recipe on the counter? See this card upright.",
+            "Check the pictured setup with a dry 4 × 6 inch card. Fold comes alone."
+          ],
+          "long": [
+            "The spoon points to the detail that matters here. See where the lower edge meets the rail? Fold supports this card upright. Review the rail details. Card not included.",
+            "Planning your next bake with a paper recipe? Picture where the recipe will sit. Here’s one dry 4 × 6 inch card in Fold on a level counter. Rail only.",
+            "What’s in the picture and what comes with Fold? The recipe and spoon set the scene. The wood rail is the product. Take a closer look at the slot."
+          ],
+          "headlines": [
+            "Recipe under the spoon?",
+            "Where’s the next line?",
+            "Look at the slot",
+            "Meet the Fold rail",
+            "A side view of Fold"
+          ],
+          "descriptions": [
+            "Shown on a level counter.",
+            "Rail only. Card not included.",
+            "See the pictured fit."
+          ],
+          "ctas": [
+            "See details",
+            "Inspect the rail"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "F-cook",
+        "F-direct",
+        "F-slot",
+        "F-sub",
+        "F-terms"
+      ],
+      "voice_ids": []
+    }
+  ]
+}

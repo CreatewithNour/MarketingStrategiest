@@ -4,20 +4,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = [
-    "product-analysis",
-    "competitor-research",
-    "customer-research",
-    "persona-identification",
-    "persona-psychology",
-    "market-sophistication",
-    "product-positioning",
-    "offer-engineering",
-    "marketing-angles",
-    "awareness-messaging",
-    "creative-concepts",
-    "ad-scripting",
-]
+AGENCY = json.loads((ROOT / "agency.json").read_text())
+OWNERS = {step: name for name, steps in AGENCY["reports"].items() for step in steps}
 STEPS = [f"{i:02}" for i in range(1, 13)]
 DEPS = dict(
     zip(
@@ -41,7 +29,8 @@ DEPS = dict(
         ],
     )
 )
-DIR = {s: ROOT / "skills" / f"{s}-{name}" for s, name in zip(STEPS, NAMES)}
+DIR = {s: ROOT / "skills" / OWNERS[s] for s in STEPS}
+DIR["05"] /= "psychology"
 TEXT = {"type": "string", "pattern": r"\S"}
 NUMBER = {"type": "number", "minimum": 0}
 POS = {"type": "integer", "minimum": 1}
@@ -326,6 +315,15 @@ REPORTS = dict(
         ],
     )
 )
+# Optional extensions preserve the original report contract.
+LANGUAGE = REPORTS["03"]["properties"]["language"]["items"]
+LANGUAGE["properties"]["application"] = obj(
+    **fields("situation motivation direction hook headline objection guardrail")
+)
+IMAGE_RECORD = REPORTS["12"]["properties"]["images"]["items"]
+IMAGE_RECORD["properties"]["cards"] = array(
+    obj(**fields("headline supporting visual transition_goal")), 2
+)
 # Allow single-format work and platform-specific copy counts with a documented exception.
 FINAL = REPORTS["12"]
 for key in ("videos", "images"):
@@ -370,11 +368,15 @@ PERFORMANCE = obj(
 
 
 def packet(step):
-    return obj(
+    from agency_contracts import agency_context
+
+    spec = obj(
         brief=BRIEF,
         findings=array(FINDING),
         upstream=obj(**{s: {"$ref": f"#/$defs/{s}"} for s in DEPS[step]}),
     )
+    spec["properties"]["agency"] = agency_context(step)
+    return spec
 
 
 def schema(body, defs=None):

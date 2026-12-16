@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "research-package.v1"
+      ]
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "live"
+      ]
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "^PR-[A-Za-z0-9_-]+$"
+    },
+    "product": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "market": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "product_url": {
+      "type": "string",
+      "pattern": "^https?://[^/\\s?#@]+(?:[/?#][^\\s]*)?$"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F-[A-Za-z0-9_-]+$"
+          },
+          "kind": {
+            "enum": [
+              "verified-product",
+              "supplier",
+              "customer",
+              "competitor",
+              "advertising",
+              "market",
+              "search",
+              "policy",
+              "product-hypothesis",
+              "hypothesis",
+              "performance"
+            ]
+          },
+          "relationship": {
+            "enum": [
+              "exact",
+              "similar",
+              "competitor",
+              "alternative",
+              "market"
+            ]
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https?://[^/\\s?#@]+(?:[/?#][^\\s]*)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reliability": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "relevance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "recency": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "representativeness": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "limitations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "implications": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "relationship",
+          "date",
+          "url",
+          "quality",
+          "confidence",
+          "source",
+          "evidence",
+          "reliability",
+          "relevance",
+          "recency",
+          "representativeness",
+          "limitations",
+          "implications"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "voice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^VOC-[A-Za-z0-9_-]+$"
+          },
+          "finding": {
+            "type": "string",
+            "pattern": "^F-[A-Za-z0-9_-]+$"
+          },
+          "rights": {
+            "enum": [
+              "internal",
+              "paraphrase",
+              "quote"
+            ]
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "original": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pain": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "desire": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "objection": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "finding",
+          "rights",
+          "translation",
+          "original",
+          "language",
+          "context",
+          "pain",
+          "desire",
+          "emotion",
+          "objection"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "package_id",
+    "revision",
+    "generated",
+    "mode",
+    "product_id",
+    "product",
+    "market",
+    "language",
+    "product_url",
+    "images",
+    "evidence",
+    "voice",
+    "gaps",
+    "conflicts"
+  ],
+  "additionalProperties": false
+}

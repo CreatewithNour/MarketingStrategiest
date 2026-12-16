@@ -1,4 +1,6 @@
-# Build plan and boundaries
+# Report dependency plan
+
+These numbers identify the stable JSON reports. For current skill names and additional roles see the [agency map](README.md).
 
 Target Codex in a repository with Python 3.11+ and JSON Schema Draft 2020-12. Use the existing repository as the system root. Keep source knowledge separate from product records and live performance. A repository skill link supports discovery. Resolve real paths for shared resources.
 

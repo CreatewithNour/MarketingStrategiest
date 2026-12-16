@@ -1,30 +1,64 @@
-# Operating sequence
+# Operating guide
 
-|Phase|Ready work|Gate before continuing|
-|---|---|---|
-|Research|01 then 02 and 03 independently|Variant and claim boundaries, sampled alternatives, customer coding and rights|
-|Understanding|04 after 03, then 05 and 06 independently once their dependencies exist|Behavioral segments, credible proof, category history separate from awareness|
-|Strategy|07 → 08 → 09 → 10|Defensible frame, term eligibility, differentiated motives, one belief shift per cell|
-|Creative|11 → 12|Testable concepts, production feasibility, approved claims and terms|
-|Evaluation|Review, controlled experiments and scoped revisions|Human release decision, comparable data and measured outcomes|
+Work from the repository root. Keep research, project files and reviews inside ignored private directories. For agency work, use the [contract guide](INTEGRATIONS.md). Collect research in Repository 0 and use this repository for decisions. Review one project at a time during changes.
 
-## Project layout and commands
+## 1. Import and plan
 
-Use a private working directory. Examples below assume a POSIX shell in the repository root and a reviewed project in P. For contract details see [exchange](shared-schemas/README.md).
+Start with a new private location. This example imports the fictional package for inspection. Use the complete [rehearsal](README.md) to see all stages. For real work replace both inputs with actual authorized files.
 
 ```sh
-P=project-outputs/my-product
+P=$(mktemp -d)/campaign
+R=examples/fold/research-package.v1.json
+C=examples/fold/campaign.json
+python tools/agency.py import "$P" "$R" "$C"
+python tools/agency.py plan "$P" --mode video
 python tools/workflow.py status "$P"
+```
+
+Plan shows dependencies, owner, research gaps, holds and available economics. Map the business request to the narrowest goal. The director reviews the [strategy memo](skills/00-marketing-strategy-director/memo.md), then selects the required work. It is an agent decision. Python does not generate marketing prose.
+
+|Mode|Route|
+|---|---|
+|full, launch, existing|Director selects the highest-priority path through strategy and copy. Reuse accepted ancestors.|
+|offer|Evaluate merchant terms and financial scope through report 08. Recheck descendants if terms change.|
+|angles, messages, concepts|Stop at the buying reasons, awareness matrix or concepts respectively.|
+|video, image, carousel|Use the writer for the requested format. Preserve unrelated current rows.|
+|hooks, refresh|Develop new hook candidates or refresh the affected execution. Change report 11 if the concept changes.|
+|testing|Coordinate the testing strategist with report 11. Confirm IDs and production feasibility before release.|
+|performance, optimization|Analyze measured rows against actual test labels. Director routes a supported change to the earliest affected decision.|
+
+## 2. Run the required reports
+
+The [skill map](README.md) and [dependencies](workflow.json) use separate namespaces. Use two-digit report numbers on the command line. Work on 02 and 03 independently after 01. After 04, process 05 and 06 independently when their prerequisites are current. Then review positioning, offer, angle, message, concept and copy in order.
+
+```sh
 python tools/workflow.py packet "$P" 01 > "$P/input-01.json"
-# Write 01.json from this packet and review 01.md with the rubric.
+# The report owner now writes 01.json and a readable decision from that exact packet.
 python tools/workflow.py check "$P/input-01.json" 01 --output "$P/01.json"
-# Set REVIEWER to the actual authorized reviewer's identifier after review.
+# Only after review, supply the real reviewer's identifier in REVIEWER.
 python tools/workflow.py accept "$P" 01 --packet "$P/input-01.json" --reviewer "$REVIEWER"
 python tools/workflow.py status "$P"
 ```
 
-Repeat for the required ready steps. The packet command requires accepted ancestors. status is informational. verify fails unless the whole project is current. To run just one skill without history, provide a complete standalone input JSON and use check. Example invocation for a Codex session follows.
+Repeat for the required reports. Never batch accept a live project. Stop on material gaps and record the precise missing evidence. Standalone check accepts supplied packets with no project history. It cannot certify upstream approval. Use independent review even after success.
 
-> Use $09-marketing-angles with the supplied stage 09 packet. Separate buying motivations, return JSON and a readable priority matrix, and run standalone validation. Flag missing evidence.
+## 3. Review and hand off
 
-A new interview assigned only to 03 leaves independent competitor work intact. Revisit 03, then 04, 05 and 06, onward through affected strategy and creative. If only a shot changes, keep the approved concept, issue a new H or V and update its copy links and test mapping in 12. If the concept itself changes reopen 11. For another platform fork the project context and revalidate placement, audience, policy and release conditions.
+```sh
+python tools/workflow.py verify "$P"
+python tools/agency.py review "$P" > "$P/review-draft.json"
+# Have the independent reviewer complete the form and save a new review.json.
+python tools/agency.py export "$P" "$P/review.json" "$P/handoff-v1"
+```
+
+Review starts on hold. Follow the [asset audit](skills/12-advertising-quality-reviewer/audit.md). Resolve each question or return to the owning report. Keep the reviewer, reasoning and private evidence in this repository. Export creates a new directory only. Pass only the two exported files to Repository 2 after checking permissions. No export grants publishing or spending authority.
+
+## 4. Revise and measure
+
+Update the private source files first. Use `python tools/agency.py refresh "$P" "$R" "$C"` to replace the intake while retaining the prior version. Research changes need a higher revision. An offer-only refresh uses identical research. Run status, inspect changes, redo affected reports and refresh the review. New assets and incompatible variants require new IDs. Retain unaffected rows. No automatic reacceptance.
+
+For an approved concept plan, run `python tools/agency.py performance "$P" ROWS.json` with an array of [measurement rows](shared-schemas/performance.json). Use [experiment guidance](evaluation/EXPERIMENTS.md) to decide if comparisons are warranted. Submit a de-identified evidence update to the research owner before revising strategic assumptions.
+
+## Existing projects
+
+The original brief.json plus findings.json workflow and `python tools/replay.py NEW_DIRECTORY` still work. Use the original workflow.py commands. For the new agency export, create a separate project from verified research and merchant inputs. Copy only relevant draft reports, check and re-review them against current packets. Preserve the old directory and history. Never convert simulation data into live findings.

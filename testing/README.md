@@ -27,3 +27,9 @@ Use the twelve local tests/cases.md files. Record reviewer, input, observed deci
 ## Observed review boundary
 
 During development a temporary in-memory copy of IMG-rail changed the support line to imply universal fit, retaining CL-fit. Structural checks still passed. Reviewing F-slot against that wording rejects it because only the pictured dry card is in scope. The stored example retains its narrow wording. This challenge demonstrates why the release gate separately inspects free text, footage and delivery conditions.
+
+## Agency suite
+
+Run the same discovery command to exercise the 15-role mapping, generated contracts, matching product and market, duplicate and unrelated records, translation and quotation rights, current offer, expiry, partial financial information, dependency invalidation, review holds, simulated live controls, carousel transfer, export minimization and experiment labels. Test-only records take the live code path in temporary storage. No real customer research, independent approval or external repository acceptance is implied.
+
+Run `python tools/rehearse_agency.py NEW_DIRECTORY` for the integrated smoke test. A fingerprint change requires reviewing the fixture and its expected handoff before updating its simulation-only decision.

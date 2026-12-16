@@ -1,0 +1,16 @@
+{
+  "offer_id": "O-base",
+  "label": "Synthetic single unit arithmetic only",
+  "currency": "USD",
+  "units": 1,
+  "price": 50,
+  "reference_price": 100,
+  "unit_cost": 14,
+  "shipping": 6,
+  "tax": 4,
+  "fees": 2,
+  "expected_refunds": 3,
+  "return_handling": 1,
+  "other": 0,
+  "cpa": 12
+}

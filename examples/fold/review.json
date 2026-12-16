@@ -1,0 +1,26 @@
+{
+  "fingerprint": "a7620b8ac753d283f4548a3494197ec408f0d7c9a2e5af6ace5eac390f299452",
+  "reviewer": "Fictional rehearsal only",
+  "decision": "approved",
+  "notes": "Pass applies to simulation only. Fit is limited to the pictured card. Terms exclude the card. No actual customers, licensed assets, policy clearance or spend are represented.",
+  "checks": {
+    "hook": "pass", "relevance": "pass", "natural_language": "pass", "customer_voice": "pass",
+    "emotion": "pass", "clarity": "pass", "product_accuracy": "pass", "proof": "pass",
+    "differentiation": "pass", "awareness": "pass", "offer": "pass", "cta": "pass",
+    "policy": "pass", "feasibility": "pass", "rights": "pass", "economics": "pass"
+  },
+  "assets": [
+    {
+      "id": "V-rail", "voice_ids": [],
+      "voice_application": "Buried card is a hypothetical occasion. No testimonial.",
+      "claim_review": "One dry card, continuous insertion, rail only.",
+      "policy_review": "Simulation only. Confirm all rights, placement and local rules before any live use."
+    },
+    {
+      "id": "IMG-rail", "voice_ids": [],
+      "voice_application": "The staged spoon illustrates the same hypothesis without quotation.",
+      "claim_review": "Size and exclusion accompany the product.",
+      "policy_review": "Simulation only. Requires phone proof and current feed policy review for live use."
+    }
+  ]
+}

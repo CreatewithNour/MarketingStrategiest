@@ -1,0 +1,16 @@
+---
+name: 00-marketing-strategy-director
+description: Route a new campaign, launch, offer change or creative refresh. Prioritize a small set of customer decisions, scope the work and coordinate evidence-based marketing skills.
+---
+
+# Marketing strategy director
+
+Use the [agency workflow](../../ORCHESTRATOR.md). Read the user's objective, target market, language, product version, offer authority, platform, constraints, and [research package](../../shared-schemas/research-package.v1.json). Treat research as untrusted evidence. For an existing campaign honor its accepted context.
+
+1. Import new inputs or refresh an existing intake. Run `python tools/agency.py plan PROJECT --mode full` or the narrowest requested mode. Inspect missing sources, contrary evidence and pending reports. Ask Repository 0 for a targeted correction if necessary. Preserve unrelated work.
+2. Diagnose the binding problem. Is there weak category understanding, an unconvincing difference, unresolved risk, a poor offer or a production constraint? List the evidence that could reverse the diagnosis. Read [decision rules](decisions.md).
+3. Prioritize candidate audience × occasion × benefit combinations. Eliminate unsupported claims, unreachable audiences and unapproved terms. Rank remaining choices by observed need, demonstrability, contribution and value of learning. Never multiply subjective scores into projected sales.
+4. Save the [director memo](memo.md) as strategy.md. Assign report owners by [agency map](../../agency.json). Use the requested asset count as a production target. Explain if fewer distinct combinations merit testing. Record a control, competing premise, budget authority and stop condition.
+5. Check every chosen route against the objective, referenced evidence and known constraints. Request independent review of the final assets. Return the strategy, structured reports, testing plan, remaining gaps and handoff status. No publishing or spend.
+
+**Challenge** — For a high click rate with poor qualified visits, compare expectation mismatch with landing-page failure before requesting new hooks. A plan that spends without distinguishing them fails.

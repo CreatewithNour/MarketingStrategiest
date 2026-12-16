@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reviewer": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "decision": {
+      "enum": [
+        "approved",
+        "revise",
+        "research",
+        "human-review",
+        "rejected"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "hook": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "relevance": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "natural_language": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "customer_voice": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "emotion": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "clarity": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "product_accuracy": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "proof": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "differentiation": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "awareness": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "offer": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "cta": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "policy": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "feasibility": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "rights": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        },
+        "economics": {
+          "enum": [
+            "pass",
+            "hold",
+            "fail"
+          ]
+        }
+      },
+      "required": [
+        "hook",
+        "relevance",
+        "natural_language",
+        "customer_voice",
+        "emotion",
+        "clarity",
+        "product_accuracy",
+        "proof",
+        "differentiation",
+        "awareness",
+        "offer",
+        "cta",
+        "policy",
+        "feasibility",
+        "rights",
+        "economics"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(V|IMG)-[A-Za-z0-9_-]+$"
+          },
+          "voice_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^VOC-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "voice_application": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "claim_review": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "policy_review": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "voice_ids",
+          "voice_application",
+          "claim_review",
+          "policy_review"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "fingerprint",
+    "reviewer",
+    "decision",
+    "notes",
+    "checks",
+    "assets"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "brief": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "pattern": "^PR-[A-Za-z0-9_-]+$"
+        },
+        "mode": {
+          "enum": [
+            "simulation",
+            "live"
+          ]
+        },
+        "product": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "raw_information": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "market": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "platform": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "objective": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "brand": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "production": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "constraints": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "product_id",
+        "mode",
+        "product",
+        "raw_information",
+        "market",
+        "category",
+        "platform",
+        "objective",
+        "brand",
+        "production",
+        "constraints"
+      ],
+      "additionalProperties": false
+    },
+    "product_url": {
+      "type": "string",
+      "pattern": "^https?://[^/\\s?#@]+(?:[/?#][^\\s]*)?$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "offer_mode": {
+      "enum": [
+        "existing",
+        "optimize",
+        "create"
+      ]
+    },
+    "approved_offer": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^O-[A-Za-z0-9_-]+$"
+            },
+            "terms": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "authority": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "approved_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "expires": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "terms",
+            "authority",
+            "approved_on",
+            "expires"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "economics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "pattern": "^O-[A-Za-z0-9_-]+$"
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reference_price": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shipping": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tax": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_refunds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "return_handling": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "other": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "offer_id",
+          "label",
+          "currency",
+          "units",
+          "price",
+          "reference_price",
+          "unit_cost",
+          "shipping",
+          "tax",
+          "fees",
+          "expected_refunds",
+          "return_handling",
+          "other",
+          "cpa"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "fresh_days": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "brief",
+    "product_url",
+    "language",
+    "offer_mode",
+    "approved_offer",
+    "economics",
+    "fresh_days"
+  ],
+  "additionalProperties": false
+}

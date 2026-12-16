@@ -1,0 +1,22 @@
+[
+  {
+    "test": "T-motion",
+    "variant": "Flat card",
+    "window": "Synthetic fixture",
+    "currency": "USD",
+    "attribution": "Exercise only",
+    "hook_definition": "2s",
+    "retention_point": "5s",
+    "source": "Synthetic arithmetic only",
+    "impressions": 100,
+    "starts": 80,
+    "hooks": 40,
+    "retained": 20,
+    "clicks": 10,
+    "sessions": 8,
+    "orders": 2,
+    "spend": 10,
+    "net_revenue": 40,
+    "variable_cost": 20
+  }
+]

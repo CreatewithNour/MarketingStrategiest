@@ -61,9 +61,17 @@ def check_packet(s, p):
                 f"{item['id']} lacks original findings",
             )
     if s == "12":
+        if "agency" in p:
+            require(not p["agency"]["holds"], "resolve research or offer holds")
         # Standalone final packets must also satisfy the upstream semantic checks.
         for d in STEPS[:-1]:
             parent_packet = dict(p, upstream={k: p["upstream"][k] for k in DEPS[d]})
+            if "agency" in p:
+                from agency_contracts import agency_context
+
+                parent_packet["agency"] = {
+                    k: p["agency"][k] for k in agency_context(d)["properties"]
+                }
             check(d, parent_packet, p["upstream"][d])
         require(
             any(x["status"] == "approved" for x in p["upstream"]["08"]["offers"]),
@@ -83,6 +91,10 @@ def match(row, other, *fields):
 def check(s, p, out):
     check_packet(s, p)
     validate(DIR[s] / "schemas/output.json", out)
+    if "agency" in p:
+        from intake import check_alignment
+
+        check_alignment(s, p, out)
     sources = index(p["findings"])
     reports = {**p["upstream"], s: out}
     by_id = index(x for r in reports.values() for x in rows(r))
@@ -241,8 +253,14 @@ def check(s, p, out):
 
 
 def inputs(root, s):
-    brief = read(root / "brief.json")
-    evidence = read(root / "findings.json")
+    context = {}
+    if (root / "intake.json").exists():
+        from intake import project_inputs
+
+        brief, evidence, context["agency"] = project_inputs(root, s)
+    else:
+        brief = read(root / "brief.json")
+        evidence = read(root / "findings.json")
     validate(ROOT / "shared-schemas/brief.json", brief)
     validate(ROOT / "shared-schemas/findings.json", evidence)
     index(evidence)
@@ -254,6 +272,7 @@ def inputs(root, s):
         for i in row["sources"]
     }
     return {
+        **context,
         "brief": brief,
         "findings": [
             f for f in evidence if s == "12" or s in f["steps"] or f["id"] in used

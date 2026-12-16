@@ -10,7 +10,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from contracts import DEPS, REPORTS, packet, save, schema
+from contracts import DEPS, OWNERS, REPORTS, packet, save, schema
 from metrics import metrics
 from replay import replay
 from workflow import DIR, ROOT, STEPS, check, inputs, read, visit
@@ -25,8 +25,8 @@ def fixture(s):
 class Contracts(unittest.TestCase):
     def test_definitions_and_discovery(self):
         for s, path in DIR.items():
-            body = (ROOT / ".agents/skills" / path.name / "SKILL.md").read_text()
-            self.assertTrue(body.startswith(f"---\nname: {path.name}\ndescription: "))
+            body = (ROOT / ".agents/skills" / OWNERS[s] / "SKILL.md").read_text()
+            self.assertTrue(body.startswith(f"---\nname: {OWNERS[s]}\ndescription: "))
             self.assertEqual(read(path / "schemas/output.json"), schema(REPORTS[s]))
             self.assertEqual(
                 read(path / "schemas/input.json"),
@@ -34,7 +34,7 @@ class Contracts(unittest.TestCase):
             )
         for path in [
             *ROOT.glob("shared-schemas/*.json"),
-            *ROOT.glob("skills/*/schemas/*.json"),
+            *ROOT.glob("skills/**/schemas/*.json"),
         ]:
             Draft202012Validator.check_schema(read(path))
 
