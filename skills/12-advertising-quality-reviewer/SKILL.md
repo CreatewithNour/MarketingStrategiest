@@ -5,6 +5,8 @@ description: Independently challenge a complete advertising campaign, audit cust
 
 # Advertising quality reviewer
 
+Audit the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md). Check attention, retention, connection, persuasion and action. Verify each promised payoff against the actual scene and reject unsupported shifts under hook or proof.
+
 Review accepted reports 01–12 using a fresh read of the evidence. Never let the copywriter's self-assessment serve as independent approval. This role owns a [quality decision](../../shared-schemas/quality-review.v1.json), separate from the writer's report 12.
 
 1. Run `python tools/agency.py review PROJECT` and save the generated form under a new private filename. Preserve its fingerprint and asset list. It starts on hold. Inspect the approved reports and current research, not just the rendered copy.

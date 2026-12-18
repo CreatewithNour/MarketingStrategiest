@@ -5,6 +5,8 @@ description: Design and prioritize advertising experiments for personas, angles,
 
 # Advertising testing strategist
 
+Compare opening retention against later payoff retention and qualified response using the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md). Hold the body and offer stable.
+
 Read reports 09–12 as available, current offer economics and objective. Coordinate with the creative strategist on the embedded [T record](../../shared-schemas/test.json) before approval of report 11. Never overwrite an accepted T. Return corrections to its owner. See [experiments](../../evaluation/EXPERIMENTS.md).
 
 1. Choose the decision with greatest consequence and uncertainty. Compare distinct buying reasons before fine copy changes if the reason is unknown. Use a hook test first when evidence points to opening loss. A new approved deal may require offer testing first.

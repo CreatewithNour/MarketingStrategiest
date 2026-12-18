@@ -229,7 +229,23 @@ def check(s, p, out):
                         f"{key} changed format",
                     )
                     cursor = 0
-                    for scene in x["scenes"]:
+                    scenes = x["scenes"]
+                    planned = any("psychology" in scene for scene in scenes)
+                    for number, scene in enumerate(scenes, 1):
+                        if planned:
+                            require(
+                                "psychology" in scene,
+                                f"{key} incomplete scene psychology",
+                            )
+                            intent = scene["psychology"]
+                            payoff = intent["payoff_scene"]
+                            if set(intent["goals"]) & {"curiosity", "anticipation"}:
+                                require(payoff is not None, f"{key} missing payoff")
+                            if payoff is not None:
+                                require(
+                                    number <= payoff <= len(scenes),
+                                    f"{key} invalid payoff scene",
+                                )
                         require(
                             scene["start"] == cursor < scene["end"],
                             f"{key} timeline gap or overlap",

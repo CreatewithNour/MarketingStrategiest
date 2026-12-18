@@ -4,6 +4,8 @@ description: "Write customer-led direct response video scripts, image copy, caro
 ---
 
 # Ad scripting and production
+
+Run the [Hook Strategist](hook-strategist/guide.md) for new ads and independent hook requests. Default to five openings. Map the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md) in every new video scene. See the [worked example](../../examples/fold/openings.json).
 Use the [copy desk](frameworks/copy-desk.md) for all agency work. Include the selected voice finding directly in each asset's sources and match it to the persona's report 03 insight. Supply exact spoken words, text, high-level action and timing. For legacy production fields owned by Repository 2 use “Delegated to creative team” unless an approved constraint applies. The legacy production guide remains available for standalone work. Send final work for [independent review](../12-advertising-quality-reviewer/SKILL.md).
 
 

@@ -52,3 +52,9 @@ Skill numbers select a specialist. **Report numbers stay stable** for existing p
 ## Compatibility and limits
 
 [agency.json](agency.json) maps old invocation names to their replacements. Existing report files, project snapshots and the [original report graph](workflow.json) retain their IDs. The new intake and creative contracts are local proposals pending verification with the other repositories. No providers, paid requests, publishing, ad account access or automatic spending. [Methodology provenance](shared-knowledge/SOURCES.md) identifies unverified conceptual summaries. Human review remains essential for legal scope, customer rights, commercial authorization and meaning.
+
+## Hooks and viewer psychology
+
+The [Hook Strategist](skills/11-direct-response-copywriter/hook-strategist/guide.md) provides 40 opening tactics. Ask the copywriter for five openings against a fixed body or specify another count. See [five simulated candidates and the control's scene map](examples/fold/openings.json). Apply the matching psychology object to each video scene in report 12. Adapt the first beat and payoff if the selected opening changes.
+
+The [viewer journey](shared-knowledge/advertising-psychology/guide.md) connects attention, connection, retention, persuasion and action. The optional psychology extension travels in both handoff formats. A plan must cover every scene once started. Curiosity and anticipation require a valid payoff scene. A reviewer checks whether the scene delivers. Original unannotated scripts remain compatible. Consumers with older strict schemas need the updated creative schema before importing annotated scripts.

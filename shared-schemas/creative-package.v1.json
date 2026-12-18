@@ -326,6 +326,63 @@
                         "text": {
                           "type": "string",
                           "pattern": "\\S"
+                        },
+                        "psychology": {
+                          "type": "object",
+                          "properties": {
+                            "goals": {
+                              "type": "array",
+                              "items": {
+                                "enum": [
+                                  "attention",
+                                  "curiosity",
+                                  "connection",
+                                  "relevance",
+                                  "emotion",
+                                  "anticipation",
+                                  "understanding",
+                                  "desire",
+                                  "belief",
+                                  "trust",
+                                  "value",
+                                  "action"
+                                ]
+                              },
+                              "minItems": 1,
+                              "uniqueItems": true
+                            },
+                            "before": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "after": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "retention": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "payoff_scene": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "goals",
+                            "before",
+                            "after",
+                            "retention",
+                            "payoff_scene"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [

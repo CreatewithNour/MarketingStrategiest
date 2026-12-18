@@ -115,7 +115,19 @@ def make_ad(asset, db, audit, r):
             + ["format", "selection", "framework", "duration", "demo", "terms"]
         }
         ad["asset"]["scenes"] = [
-            {k: s[k] for k in ("start", "end", "objective", "voice", "visual", "text")}
+            {
+                k: s[k]
+                for k in (
+                    "start",
+                    "end",
+                    "objective",
+                    "voice",
+                    "visual",
+                    "text",
+                    "psychology",
+                )
+                if k in s
+            }
             for s in asset["scenes"]
         ]
     else:
@@ -222,13 +234,22 @@ def render(p):
         )
         if "scenes" in a:
             lines += [f"### {a['duration']} seconds · {a['framework']}", a["selection"]]
-            for s in a["scenes"]:
+            for number, s in enumerate(a["scenes"], 1):
                 lines += [
                     f"**{s['start']}–{s['end']} s · {s['objective']}**",
                     f"Voice — {s['voice']}",
                     f"Action — {s['visual']}",
                     f"Text — {s['text']}",
                 ]
+                if "psychology" in s:
+                    intent = s["psychology"]
+                    lines += [
+                        f"Scene {number} intent — {', '.join(intent['goals'])}",
+                        f"Expected shift — {intent['before']} → {intent['after']}",
+                        f"Retention — {intent['retention']}",
+                    ]
+                    if intent["payoff_scene"]:
+                        lines.append(f"Resolve in scene {intent['payoff_scene']}")
         else:
             lines += [
                 a[k]

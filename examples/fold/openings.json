@@ -1,0 +1,154 @@
+{
+  "mode": "simulation",
+  "asset": "V-rail",
+  "hooks": [
+    {
+      "id": "H-motion",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Recognizable prep moment.",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "concept": "C-motion",
+      "type": "problem recognition",
+      "copy": "Recipe under the spoon?",
+      "visual": "Flat card with spoon",
+      "text": "Recipe under the spoon?",
+      "audio": "Ceramic tap",
+      "hypothesis": "Recognition may prompt a closer look"
+    },
+    {
+      "id": "H-option2",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Reveal the contact point in scene 2",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "concept": "C-motion",
+      "type": "Curiosity",
+      "copy": "What holds this card up?",
+      "visual": "Show card above the concealed rail",
+      "text": "What holds this card up?",
+      "audio": "Ceramic tap",
+      "hypothesis": "Curiosity may improve retention to the release versus the spoon opening."
+    },
+    {
+      "id": "H-option3",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Follow the edge into the slot in scene 2",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "concept": "C-motion",
+      "type": "Demonstration",
+      "copy": "Watch the bottom edge.",
+      "visual": "Lift the card toward Fold",
+      "text": "Watch the bottom edge.",
+      "audio": "Ceramic tap",
+      "hypothesis": "Demonstration may improve retention to the release versus the spoon opening."
+    },
+    {
+      "id": "H-option4",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Release it and hold the result in scene 3",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "concept": "C-motion",
+      "type": "Objection",
+      "copy": "Will this card stand up?",
+      "visual": "Hold the dry card beside the rail",
+      "text": "Will this card stand up?",
+      "audio": "Ceramic tap",
+      "hypothesis": "Objection may improve retention to the release versus the spoon opening."
+    },
+    {
+      "id": "H-option5",
+      "sources": [
+        "F-slot",
+        "F-cook"
+      ],
+      "rationale": "Explain insertion in scene 2",
+      "confidence": "low",
+      "limitations": "Hypothesis in simulation only",
+      "persona": "P-solo",
+      "angle": "A-line",
+      "awareness": "problem",
+      "message": "M-p",
+      "concept": "C-motion",
+      "type": "Mechanism",
+      "copy": "Look at this angled slot.",
+      "visual": "Show the empty slot",
+      "text": "Look at this angled slot.",
+      "audio": "Ceramic tap",
+      "hypothesis": "Mechanism may improve retention to the release versus the spoon opening."
+    }
+  ],
+  "psychology": [
+    {
+      "goals": [
+        "attention",
+        "connection",
+        "curiosity"
+      ],
+      "before": "The recipe lies flat",
+      "after": "I recognize this interruption",
+      "retention": "Show the obstructed step and ask how to bring it into view",
+      "payoff_scene": 2
+    },
+    {
+      "goals": [
+        "understanding",
+        "anticipation"
+      ],
+      "before": "I see the slot",
+      "after": "I see how the card seats",
+      "retention": "Let the viewer watch the hand release it",
+      "payoff_scene": 3
+    },
+    {
+      "goals": [
+        "belief",
+        "desire"
+      ],
+      "before": "Will it stay upright?",
+      "after": "This pictured card stands",
+      "retention": "Hold the result without a cut, then clarify inclusions",
+      "payoff_scene": null
+    },
+    {
+      "goals": [
+        "trust",
+        "action"
+      ],
+      "before": "What comes with Fold?",
+      "after": "I can inspect the rail alone",
+      "retention": "State the exclusion beside the next step",
+      "payoff_scene": 4
+    }
+  ]
+}

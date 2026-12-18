@@ -315,6 +315,28 @@ REPORTS = dict(
         ],
     )
 )
+PSYCHOLOGY = obj(
+    goals=array(
+        enum(
+            "attention",
+            "curiosity",
+            "connection",
+            "relevance",
+            "emotion",
+            "anticipation",
+            "understanding",
+            "desire",
+            "belief",
+            "trust",
+            "value",
+            "action",
+        )
+    ),
+    **fields("before after retention"),
+    payoff_scene={"anyOf": [POS, {"type": "null"}]},
+)
+SCENE["properties"]["psychology"] = PSYCHOLOGY
+
 # Optional extensions preserve the original report contract.
 LANGUAGE = REPORTS["03"]["properties"]["language"]["items"]
 LANGUAGE["properties"]["application"] = obj(

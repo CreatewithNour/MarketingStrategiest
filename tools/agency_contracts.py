@@ -156,6 +156,7 @@ REVIEW = obj(
 )
 # Project only high-level creative fields. Never include a raw packet in a handoff.
 BEAT = project(SCENE, "start", "end", "objective", "voice", "visual", "text")
+BEAT["properties"]["psychology"] = SCENE["properties"]["psychology"]
 COMMON = [
     "id",
     "persona",

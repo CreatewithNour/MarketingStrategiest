@@ -4,6 +4,8 @@ description: "Develop strategically distinct concepts, formats and testable comm
 ---
 
 # Creative concept matrix
+
+Plan the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md) before selecting a format. Identify the opening question, proof moment and next action in narrative.
 Coordinate T records with the [testing strategist](../13-advertising-testing-strategist/SKILL.md). For carousels plan the job of each card, reveal the reason to swipe and resolve one objection before the action. Record only the idea, visible proof, emotional intent and constraints. Repository 2 chooses detailed styling, shot design, generation, sound and editing.
 
 
