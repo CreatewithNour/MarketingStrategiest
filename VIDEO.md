@@ -55,7 +55,7 @@ Break down competitor audience, opening claim, mechanism, proof, offer and desti
 
 ### 03 · Voice
 
-Group original VOC records by occasion, struggle, attempted remedy, failure reason, desired progress and unexpected objections. Preserve dissent, source mix, counts and limitations. Rank phrases by relevance, recurrence across independent buyers and strength of intent. Trace selected vocabulary to persona, angle and scene. Respect internal, paraphrase and quote permissions. List exact authorized VOC IDs in quotes. Preserve translations separately. Never manufacture first-person experience or treat a review as product proof.
+Use Repo 1’s supplied themes and VOC records to prioritize occasion, struggle, attempted remedy, failure reason, desired progress and unexpected objections. Preserve dissent, source mix, counts and limitations. Rank phrases by relevance, recurrence across independent buyers and strength of intent. Trace selected vocabulary to persona, angle and scene. Respect internal, paraphrase and quote permissions. List exact authorized VOC IDs in quotes. Preserve translations separately. Never manufacture first-person experience or treat a review as product proof.
 
 ### 04 · Personas and psychology
 
@@ -99,6 +99,31 @@ Trace every claim and visual implication to an exact source, verify rights, test
 
 ### 13–14 · Testing and learning
 
-Explore distinct motivations or concepts. Validate by changing one variable against a comparable control. Iterate from a prior measured result with a dated reference. Define hypothesis, primary metric, threshold, sample size, stop rule, fatigue signal and next decision. Budget and cost_per_test are whole units of one currency. Include control costs and minimum useful exposure in the estimate. Prioritize ascending, fund only floor(budget / cost_per_test), defer the rest. Never infer adequate power from budget alone.
+Explore distinct motivations or concepts. Validate by changing one variable against a comparable control. Iterate from a prior measured result with a dated reference. Define hypothesis, primary metric, threshold, sample size, stop rule, fatigue signal and next decision. Budget and cost_per_test are whole units of one currency. Include control costs and minimum useful exposure in the estimate. Prioritize ascending, recommend at most floor(budget / cost_per_test), defer the rest. Never infer adequate power from budget alone.
 
-Use [performance records](shared-schemas/performance.json) and tools/metrics.py for each creative and window. Hook rate divides hooks by starts, hold divides retained by hooks and retention divides retained by starts. Compare CTR, CVR, CPA, net ROAS, AOV and contribution margin with consistent attribution. Investigate fatigue across matched cohorts, frequency and placement before changing winners. Return measured findings through Repo 1. Share only relevant approved guidance with media, finance and operations.
+Use [performance records](shared-schemas/performance.json) and tools/metrics.py for each creative and window. Hook rate divides hooks by starts, hold divides retained by hooks and retention divides retained by starts. Compare CTR, CVR, CPA, net ROAS, AOV and contribution margin with consistent attribution. Investigate fatigue across matched cohorts, frequency and placement before changing winners. Send research gaps to Repo 1 and route reporting questions to future analytics owners. Share only relevant approved guidance with media, finance and operations.
+
+## Decision rights and continuity
+
+Follow the [ownership audit](OWNERSHIP-AUDIT.md). Repo 1 supplies original sources and descriptive evidence analysis. Keep its sample counts and dissent intact. Repo 2 makes the final strategic interpretations, including persona priority, awareness, sophistication and funnel. Distinguish those decisions from observations in every recommendation. Never source creative styles from books, slides, chats or advertisements.
+
+**User decisions.** Recommend products worth testing. Present the exact product, proposed terms, verified cost records, modeled assumptions and risks for a user decision. In private/review.json record the user's explicit product and offer decisions in user_decision. Keep the prefilled fingerprint and IDs. Set product_approved and offer_approved only when the user has agreed to both. Put a dated reference to that approval in record and a verifiable cost source in verified_cost_record. Independent editorial review remains separate. These are local declarations whose authenticity must be checked by the reviewer. Changed inputs invalidate the approvals. This repository cannot authorize spending or other financial commitments. Any commitment requires a separate user decision outside this workflow.
+
+**Research requests.** Before planning, run the following to prepare only the missing evidence questions. Check package health and merchant dates separately with assess without --project-id. Do not send customer records to request clarification.
+
+```sh
+python tools/video.py assess --research "$R" --campaign "$C" --project-id "$PROJECT" > "$WORK/request.json"
+```
+
+**History.** Set brand_id in the plan for a stable brand identity. It defaults to project_id. Store each run in a fresh private directory. On subsequent drafts and exports use the same --previous path to the prior version’s master-marketing-strategy.json. Each master records the version, parent digest, changed strategy sections, evidence and feedback. Keep previous files. Omitting --previous starts a new history. Reuse private/brand.json only after checking the project, status and source scope. Keep private/original-voice.json separate from persona interpretation and authored copy. Do not share either private file with production. For each creative inspect framework-selection.json for evidence by decision, criteria, alternative and rationale. Resolve F IDs against the private master.
+
+### Creative Performance Interpretation & Iteration
+
+Consume a [feedback packet](shared-schemas/creative-feedback.v2.json) from a future reporting owner. Use project and product IDs and the fingerprint from the approved release. Each result needs a stable result ID, released creative ID and supplied measurement. Financial fields are optional. Compare like definitions, windows and audiences only. For each signal document a competing explanation, uncertainty and one falsifiable change to the message, angle, hook, concept or script. Route collection, reporting, publishing, bidding, budget management and media buying to their specialist owners.
+
+```sh
+python tools/video.py feedback --previous "$PRIOR" --feedback "$RESULTS"
+python tools/video.py draft --previous "$PRIOR" --feedback "$RESULTS" --research "$R" --campaign "$C" --plan "$P" --library "$LIB" --out "$WORK/iteration"
+```
+
+Set mode iterate and use the exact result ID in test.prior_result. Repeat --previous and --feedback at export. Keep the same previous release for all revisions within this review cycle. A new review is required. Only the local handoff file is produced. Check against Repo 3’s eventual receiving workflow before transferring it.

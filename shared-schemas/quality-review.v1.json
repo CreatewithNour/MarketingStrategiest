@@ -201,6 +201,42 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "user_decision": {
+      "type": "object",
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "product_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "offer_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "product_approved": {
+          "type": "boolean"
+        },
+        "offer_approved": {
+          "type": "boolean"
+        },
+        "record": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "product_id",
+        "offer_id",
+        "product_approved",
+        "offer_approved",
+        "record"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

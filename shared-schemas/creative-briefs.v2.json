@@ -1,0 +1,765 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "video.v2"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "enum": [
+        "live"
+      ]
+    },
+    "status": {
+      "enum": [
+        "approved"
+      ]
+    },
+    "data": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "enum": [
+              "video.v2"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "live"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "product_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "package_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "creative_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "framework_rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "destination": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "release": {
+            "enum": [
+              "creative-development-only"
+            ]
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "wording": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "proof": {
+                  "type": "string",
+                  "pattern": "^F-[A-Za-z0-9_-]+$"
+                },
+                "limit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "wording",
+                "proof",
+                "limit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^VOC-[A-Za-z0-9_-]+$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "decision_evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^F-[A-Za-z0-9_-]+$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "product": {
+            "type": "object"
+          },
+          "context": {
+            "type": "object",
+            "required": [
+              "product",
+              "persona",
+              "psychology",
+              "awareness",
+              "sophistication",
+              "funnel",
+              "angle",
+              "objective",
+              "evidence",
+              "objection",
+              "offer",
+              "platform",
+              "concept",
+              "format",
+              "duration"
+            ]
+          },
+          "persona": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "segment": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "job": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "targeting": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "pain": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "desire": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "motivation": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "trigger": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "objection": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "belief": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "criteria": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "awareness_signal": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^F-[A-Za-z0-9_-]+$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "voice": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^VOC-[A-Za-z0-9_-]+$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "segment",
+              "job",
+              "targeting",
+              "pain",
+              "desire",
+              "motivation",
+              "trigger",
+              "objection",
+              "belief",
+              "criteria",
+              "awareness_signal",
+              "evidence",
+              "priority",
+              "voice"
+            ],
+            "additionalProperties": false
+          },
+          "angle": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "row": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "need": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "motivation": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "promise": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "reason_to_believe": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "rationale": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "limitations": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "big_idea": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^F-[A-Za-z0-9_-]+$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "row",
+              "need",
+              "motivation",
+              "promise",
+              "reason_to_believe",
+              "rationale",
+              "limitations",
+              "big_idea",
+              "evidence",
+              "priority"
+            ],
+            "additionalProperties": false
+          },
+          "concept": {
+            "type": "object",
+            "properties": {
+              "idea": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "format": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "visual_hook": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "emotion": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "demonstration": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "ratio": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "constraints": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "demo_required": {
+                "type": "boolean"
+              },
+              "seconds": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "idea",
+              "format",
+              "visual_hook",
+              "emotion",
+              "demonstration",
+              "ratio",
+              "constraints",
+              "demo_required",
+              "seconds"
+            ],
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "path",
+                  "revision",
+                  "identifier"
+                ]
+              },
+              "assessment": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "advantages": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "limitations": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "feasibility": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "objectives": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "audience_fit": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "brand_fit": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "concept_fit": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "constraints": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "path",
+                  "revision",
+                  "rationale",
+                  "advantages",
+                  "limitations",
+                  "feasibility",
+                  "objectives",
+                  "audience_fit",
+                  "brand_fit",
+                  "concept_fit",
+                  "constraints"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "skill",
+              "assessment"
+            ],
+            "additionalProperties": false
+          },
+          "frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "script": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "hook": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "progression": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "benefit": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "outcome": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "proof": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "objection": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "cta": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "offer": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "scenes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "spoken": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "on_screen": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "visual": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "psychology": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "enum": [
+                              "attention",
+                              "curiosity",
+                              "connection",
+                              "relevance",
+                              "emotion",
+                              "anticipation",
+                              "understanding",
+                              "desire",
+                              "belief",
+                              "trust",
+                              "value",
+                              "action"
+                            ]
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        },
+                        "before": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "after": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "retention": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "payoff_scene": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "before",
+                        "after",
+                        "retention",
+                        "payoff_scene"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^F-[A-Za-z0-9_-]+$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "seconds",
+                    "spoken",
+                    "on_screen",
+                    "visual",
+                    "psychology",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "style_path": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "hook",
+              "message",
+              "progression",
+              "benefit",
+              "outcome",
+              "proof",
+              "objection",
+              "cta",
+              "offer",
+              "scenes",
+              "style_path"
+            ],
+            "additionalProperties": false
+          },
+          "brand": {
+            "type": "object",
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "promise": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "personality": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "tone": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "story": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "identity": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "experience": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "messaging": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^F-[A-Za-z0-9_-]+$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "purpose",
+              "promise",
+              "personality",
+              "tone",
+              "story",
+              "identity",
+              "experience",
+              "messaging",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "version",
+          "mode",
+          "revision",
+          "project_id",
+          "product_id",
+          "package_id",
+          "creative_id",
+          "framework_rationale",
+          "destination",
+          "language",
+          "release",
+          "claims",
+          "quotes",
+          "sources",
+          "decision_evidence",
+          "product",
+          "context",
+          "persona",
+          "angle",
+          "concept",
+          "style",
+          "frameworks",
+          "script",
+          "brand"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "project_id",
+    "product_id",
+    "package_id",
+    "fingerprint",
+    "revision",
+    "mode",
+    "status",
+    "data"
+  ],
+  "additionalProperties": false
+}

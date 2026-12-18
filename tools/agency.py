@@ -43,7 +43,7 @@ def plan(root, mode):
         ]
         result.update(owner=OWNERS[target], state=states[target])
     else:
-        result.update(owner="14-advertising-performance-analyst")
+        result.update(owner="14-creative-performance-interpretation-iteration")
     if mode in ("full", "launch", "existing", "optimization"):
         result["director"] = "00-marketing-strategy-director"
     if mode == "testing":

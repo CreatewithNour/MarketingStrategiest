@@ -5,7 +5,14 @@ from tempfile import TemporaryDirectory
 
 from agency_contracts import AD, COMMON, QUALITY
 from contracts import save
-from intake import SCHEMAS, check_reuse, health, validate_intake
+from intake import (
+    SCHEMAS,
+    check_reuse,
+    decision_form,
+    health,
+    require_decision,
+    validate_intake,
+)
 from workflow import digest, index, read, require, rows, validate, visit
 
 
@@ -22,10 +29,11 @@ def capture(root):
 
 
 def review_form(root):
-    _, _, _, assets, token = capture(root)
+    r, c, _, assets, token = capture(root)
     return {
         "fingerprint": token,
         "reviewer": "",
+        "user_decision": decision_form(r, c, token),
         "decision": "human-review",
         "notes": "",
         "checks": dict.fromkeys(QUALITY, "hold"),
@@ -159,6 +167,7 @@ def build(root, review):
     )
     require(not health(r, c), "resolve research and approval holds")
     if r["mode"] == "live":
+        require_decision(r, c, review)
         require(
             any(
                 f["kind"] == "policy"

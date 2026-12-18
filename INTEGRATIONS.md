@@ -1,5 +1,9 @@
 # Repository boundaries and contracts
 
+[Ownership audit](OWNERSHIP-AUDIT.md) · [User decisions, project history and creative feedback](VIDEO.md#decision-rights-and-continuity)
+
+Repo 1 supplies research and descriptive analysis. Repo 2 interprets evidence, sets strategy and writes creative recommendations. Repo 3 owns styles and production. The user approves final product choices, commercial offers and any financial commitment. Campaign collection, financial reporting, publishing, bidding, budget management and media buying belong to future specialists.
+
 For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
 
 These are proposed v1 file interfaces. During the audit, ai-market-research had no published branch and ai-video-creative-skills had only a license. Interoperability has been exercised against local schemas and fixtures. Verify the same files in each external repository when implementations exist. No credentials or network calls are needed here.
@@ -35,3 +39,5 @@ Consumer checklist for Repository 3:
 2. Keep the product, asset, claim, offer, test and source IDs unchanged. Request clarification if evidence expires or a proof moment cannot be shown.
 3. Own detailed styling, shot composition, audio, imagery, motion and editing. Do not invent endorsements, new benefits or new commercial terms. Return script changes to the writer for review.
 4. The sender excludes raw evidence, internal financial scenarios, reviewer notes and detailed camera and editing instructions by field selection. Manually inspect free text and permissions before sharing externally.
+
+The proposed [v2 creative brief contract](shared-schemas/creative-briefs.v2.json) covers the approved local handoff. Its scope is creative development only. No rights to publish, spend or make financial commitments are granted.

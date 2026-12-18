@@ -1,0 +1,149 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "feedback.v2"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "creative_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "measurement": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "test": {
+                "type": "string",
+                "pattern": "^T-[A-Za-z0-9_-]+$"
+              },
+              "variant": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "window": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "attribution": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "hook_definition": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "retention_point": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "impressions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "starts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hooks": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "retained": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "clicks": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sessions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "orders": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "spend": {
+                "type": "number",
+                "minimum": 0
+              },
+              "net_revenue": {
+                "type": "number"
+              },
+              "variable_cost": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "test",
+              "variant",
+              "window",
+              "currency",
+              "attribution",
+              "hook_definition",
+              "retention_point",
+              "source",
+              "impressions",
+              "starts",
+              "hooks",
+              "retained",
+              "clicks",
+              "sessions",
+              "orders"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "creative_id",
+          "measurement"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "project_id",
+    "product_id",
+    "fingerprint",
+    "results"
+  ],
+  "additionalProperties": false
+}

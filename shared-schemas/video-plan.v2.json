@@ -1743,6 +1743,10 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "brand_id": {
+      "type": "string",
+      "pattern": "\\S"
     }
   },
   "required": [

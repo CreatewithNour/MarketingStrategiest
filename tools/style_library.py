@@ -80,6 +80,10 @@ def discover(root):
                     kind=extra.get("kind", meta.get("kind")),
                     revision=rev,
                 )
+                require(
+                    isinstance(row["identifier"], str) and row["identifier"].strip(),
+                    "invalid identifier",
+                )
                 json.dumps(row, allow_nan=False)
                 skills.append(row)
             except (KeyError, TypeError, RecursionError, ValueError, yaml.YAMLError):
@@ -106,12 +110,22 @@ def recommend(library, ad, brief):
         reason = None
         if not skill or skill["revision"] != fit["revision"]:
             reason = "missing or changed skill"
+        elif (
+            sum(
+                item.get("identifier", item["name"])
+                == skill.get("identifier", skill["name"])
+                for item in skills.values()
+            )
+            != 1
+        ):
+            reason = "ambiguous identifier"
         elif skill["kind"] not in ("style", "creative-style"):
             reason = "unverified style type"
         elif brief["objective"] not in fit["objectives"]:
             reason = "objective"
         elif (
             not isinstance(skill["durations"], list)
+            or any(type(n) is not int or n <= 0 for n in skill["durations"])
             or concept["seconds"] not in skill["durations"]
         ):
             reason = "duration unknown or incompatible"

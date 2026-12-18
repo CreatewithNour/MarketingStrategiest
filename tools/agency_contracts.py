@@ -154,6 +154,15 @@ REVIEW = obj(
         )
     ),
 )
+USER_DECISION = obj(
+    fingerprint=TEXT,
+    product_id=TEXT,
+    offer_id=TEXT,
+    product_approved={"type": "boolean"},
+    offer_approved={"type": "boolean"},
+    record=TEXT,
+)
+REVIEW["properties"]["user_decision"] = USER_DECISION
 # Project only high-level creative fields. Never include a raw packet in a handoff.
 BEAT = project(SCENE, "start", "end", "objective", "voice", "visual", "text")
 BEAT["properties"]["psychology"] = SCENE["properties"]["psychology"]

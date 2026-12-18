@@ -208,7 +208,7 @@ class Agency(unittest.TestCase):
         )
         self.assertEqual(
             plan(self.root, "optimization")["owner"],
-            "14-advertising-performance-analyst",
+            "14-creative-performance-interpretation-iteration",
         )
 
     def test_review_hold_and_staleness(self):
@@ -325,6 +325,14 @@ class Agency(unittest.TestCase):
             save(self.root / f"{s}.json", report)
             visit(self.root, "accept", s, "test-only", inputs(self.root, s))
         self.review["fingerprint"] = review_form(self.root)["fingerprint"]
+        with self.assertRaisesRegex(ValueError, "user approval"):
+            build(self.root, self.review)
+        self.review["user_decision"] = dict(
+            review_form(self.root)["user_decision"],
+            product_approved=True,
+            offer_approved=True,
+            record="exercise",
+        )
         with self.assertRaisesRegex(ValueError, "customer insight"):
             build(self.root, self.review)
         for asset in self.review["assets"]:

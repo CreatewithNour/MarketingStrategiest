@@ -1,5 +1,9 @@
 # MarketingStrategiest · AI marketing agency
 
+[Ownership audit](OWNERSHIP-AUDIT.md) · [User decisions, project history and creative feedback](VIDEO.md#decision-rights-and-continuity)
+
+Repo 1 supplies research and descriptive analysis. Repo 2 interprets evidence, sets strategy and writes creative recommendations. Repo 3 owns styles and production. The user approves final product choices, commercial offers and any financial commitment. Campaign collection, financial reporting, publishing, bidding, budget management and media buying belong to future specialists.
+
 Turn a product research package, current merchant offer and business objective into a campaign strategy, customer-led scripts, image or carousel copy and a reviewed creative brief. Codex runs the 15 specialist skills. Local Python commands validate records, calculate profitability, route work and prepare files for the creative team.
 
 **Start with the [simulated campaign](project-outputs/demo/README.md)** or read the [agency operating guide](WORKFLOW.md). The example has no real reviews or merchant approval. Its research and copy are exclusively for rehearsal.
@@ -53,7 +57,7 @@ Skill numbers select a specialist. **Report numbers stay stable** for existing p
 |[11 Direct response copywriter](skills/11-direct-response-copywriter/SKILL.md)|Hooks, scripts, stills, carousels and external variants|12|
 |[12 Independent reviewer](skills/12-advertising-quality-reviewer/SKILL.md)|Asset audit and decision|review.json|
 |[13 Testing strategist](skills/13-advertising-testing-strategist/SKILL.md)|Experiment ledger and controls|experiments.md and report 11 tests|
-|[14 Performance analyst](skills/14-advertising-performance-analyst/SKILL.md)|Descriptive results, competing explanations and next test|performance.md|
+|[14 Creative Performance Interpretation & Iteration](skills/14-creative-performance-interpretation-iteration/SKILL.md)|Descriptive results, competing explanations and next test|performance.md|
 
 ## Compatibility and limits
 

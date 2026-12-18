@@ -261,3 +261,29 @@ def check_reuse(value, bank, exact, attributed=None):
                 )
                 if attributed is not None:
                     require(voice["id"] in attributed, "unattributed customer quote")
+
+
+def decision_form(r, c, token):
+    return {
+        "fingerprint": token,
+        "product_id": r["product_id"],
+        "offer_id": (c["approved_offer"] or {}).get("id", "PENDING"),
+        "product_approved": False,
+        "offer_approved": False,
+        "record": "PENDING",
+    }
+
+
+def require_decision(r, c, review):
+    decision = review.get("user_decision")
+    require(
+        c["approved_offer"]
+        and decision
+        and decision["record"].strip().casefold() != "pending",
+        "record user approval of product and offer",
+    )
+    expected = decision_form(r, c, review["fingerprint"])
+    expected.update(
+        product_approved=True, offer_approved=True, record=decision["record"]
+    )
+    require(decision == expected, "user approval missing or stale")

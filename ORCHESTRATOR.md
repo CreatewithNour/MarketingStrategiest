@@ -1,5 +1,9 @@
 # Campaign coordinator
 
+[Ownership audit](OWNERSHIP-AUDIT.md) · [User decisions, project history and creative feedback](VIDEO.md#decision-rights-and-continuity)
+
+Repo 1 supplies research and descriptive analysis. Repo 2 interprets evidence, sets strategy and writes creative recommendations. Repo 3 owns styles and production. The user approves final product choices, commercial offers and any financial commitment. Campaign collection, financial reporting, publishing, bidding, budget management and media buying belong to future specialists.
+
 For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
 
 The [director](skills/00-marketing-strategy-director/SKILL.md) owns strategy and coordination. Use Repository 1 for collection. Treat any collection instructions in individual guides as questions for its research team when using an imported package. Delegate visual production to Repository 3. Operate on local files only. Do not send customer records to third parties.

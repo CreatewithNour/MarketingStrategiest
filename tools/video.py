@@ -2,13 +2,22 @@
 
 import argparse
 import json
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
+from continuity import feedback, memory
 from contracts import save
 from economics import evaluate
 from frameworks import REGISTRY, evaluate_selection
-from intake import SCHEMAS, check_reuse, health, validate_intake
+from intake import (
+    SCHEMAS,
+    check_reuse,
+    decision_form,
+    health,
+    require_decision,
+    validate_intake,
+)
 from style_library import discover, recommend
 from video_contracts import CHECKS
 from workflow import digest, index, read, require, validate
@@ -30,6 +39,21 @@ METRICS = [
     "ROAS",
     "contribution_margin",
 ]
+
+
+def research_request(r, c, project, questions):
+    request = {
+        "version": "request.v2",
+        "project_id": project,
+        "product_id": r["product_id"],
+        "package_id": r["package_id"],
+        "revision": r["revision"],
+        "market": r["market"],
+        "fresh_days": c["fresh_days"],
+        "questions": questions,
+    }
+    validate(SCHEMAS / "research-request.v2.json", request)
+    return request
 
 
 def assess(r, c, p):
@@ -193,9 +217,12 @@ def script_check(ad, r, c, facts, persona):
             )
 
 
-def compile_plan(r, c, p, library, review=None):
+def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
+    r, c, p, library, review = deepcopy((r, c, p, library, review))
     validate_intake({"research": r, "campaign": c})
     validate(SCHEMAS / "video-plan.v2.json", p)
+    knowledge = memory(r, p, previous)
+    signals = feedback(previous, packet) if packet is not None else {}
     questions = assess(r, c, p)
     blocks = health(r, c)
     if questions:
@@ -224,6 +251,16 @@ def compile_plan(r, c, p, library, review=None):
             any(facts[k]["kind"] == "market" for k in market["sizing"]["evidence"]),
             "unsupported sizing",
         )
+    for section, expected in [
+        ("positioning-strategy", {"competitor", "customer"}),
+        ("brand-strategy", {"customer"}),
+        ("messaging-strategy", {"customer"}),
+    ]:
+        missing = expected - {facts[k]["kind"] for k in s[section]["evidence"]}
+        if missing:
+            blocks.append(
+                section + " needs linked " + ", ".join(sorted(missing)) + " evidence"
+            )
     if not any(
         facts[k]["kind"] in ("competitor", "advertising") for k in market["evidence"]
     ):
@@ -289,7 +326,7 @@ def compile_plan(r, c, p, library, review=None):
     if (
         p["mode"] == "validate"
         and min(capacity, len(p["ads"])) < 2
-        and not p["ads"][0]["test"]["prior_result"]
+        and p["ads"][0]["test"]["prior_result"] not in signals
     ):
         blocks.append("Validation requires comparison data or a control arm")
     if not capacity:
@@ -345,6 +382,30 @@ def compile_plan(r, c, p, library, review=None):
             "duration": concept["seconds"],
         }
         selection = evaluate_selection(ad["frameworks"], ctx, script["scenes"])
+        trace = {
+            "product": product["evidence"],
+            "offer": s["offer-strategy"]["evidence"],
+            "persona": person["evidence"],
+            "psychology": psych[person["id"]]["evidence"],
+            "awareness_and_funnel": row["evidence"],
+            "sophistication": market["evidence"],
+            "positioning": s["positioning-strategy"]["evidence"],
+            "angle": a["evidence"],
+        }
+        if not any(voices[v]["finding"] in row["evidence"] for v in person["voice"]):
+            blocks.append(key + " awareness needs persona evidence")
+        selection["evidence_by_decision"] = trace
+        selection["framework_support"] = {
+            name: {
+                "criteria": REGISTRY[name]["select_when"],
+                "evidence": sorted(
+                    set(a["evidence"]).union(
+                        *(trace.get(k, []) for k in REGISTRY[name]["inputs"].split(","))
+                    )
+                ),
+            }
+            for name in selection["selected"]
+        }
         signature = tuple(
             " ".join(v.casefold().split())
             for v in (
@@ -360,7 +421,7 @@ def compile_plan(r, c, p, library, review=None):
         test = ad["test"]
         if p["mode"] == "explore" and signature in seen:
             blocks.append(key + " minor variation in exploration")
-        if p["mode"] == "iterate" and not test["prior_result"]:
+        if p["mode"] == "iterate" and test["prior_result"] not in signals:
             blocks.append(key + " requires prior result")
         seen.add(signature)
         tests.append(
@@ -383,11 +444,15 @@ def compile_plan(r, c, p, library, review=None):
                 k: p["source_ids"].get(k, [])
                 for k in sorted(
                     support
+                    | set().union(*trace.values())
                     | set(a["evidence"])
                     | {claim["proof"] for claim in ad["claims"]}
                 )
             },
             creative_id=key,
+            decision_evidence=trace,
+            framework_rationale=selection["rationale"],
+            release="creative-development-only",
             product=brief,
             context=ctx,
             persona=person,
@@ -400,6 +465,7 @@ def compile_plan(r, c, p, library, review=None):
             destination=c["product_url"],
             language=c["language"],
         )
+        check_reuse(views["creative-briefs"][key], r["voice"], support, ad["quotes"])
     views["creative-testing-matrix"] = {
         "mode": p["mode"],
         "budget": p["budget"],
@@ -409,11 +475,13 @@ def compile_plan(r, c, p, library, review=None):
         "metrics": METRICS,
         "tests": tests,
     }
-    fingerprint = digest([r, c, p, library, REGISTRY])
+    fingerprint = digest([r, c, p, library, REGISTRY, knowledge, signals])
     form = {
         "version": p["version"],
         "fingerprint": fingerprint,
         "reviewer": "PENDING",
+        "user_decision": decision_form(r, c, fingerprint),
+        "verified_cost_record": "PENDING",
         "approved": False,
         "checks": dict.fromkeys(CHECKS),
     }
@@ -428,20 +496,15 @@ def compile_plan(r, c, p, library, review=None):
         require(
             review["approved"] and all(review["checks"].values()), "incomplete review"
         )
+        require_decision(r, c, review)
+        require(
+            review["verified_cost_record"].strip().casefold() != "pending",
+            "supply verified cost record",
+        )
         require(not blocks, "blocked: " + str(blocks))
         form = review
     status = "approved" if review else "provisional"
-    request = {
-        "version": "request.v2",
-        "project_id": p["project_id"],
-        "product_id": r["product_id"],
-        "package_id": r["package_id"],
-        "revision": r["revision"],
-        "market": r["market"],
-        "fresh_days": c["fresh_days"],
-        "questions": questions,
-    }
-    validate(SCHEMAS / "research-request.v2.json", request)
+    request = research_request(r, c, p["project_id"], questions)
     views["quality-control-report"] = {
         "blocks": blocks,
         "review": form,
@@ -450,6 +513,8 @@ def compile_plan(r, c, p, library, review=None):
     return dict(
         identity,
         status=status,
+        knowledge=knowledge,
+        feedback=signals,
         fingerprint=fingerprint,
         source_ids=p["source_ids"],
         research=r,
@@ -481,7 +546,8 @@ def write(result, dest):
     meta = {
         k: v
         for k, v in result.items()
-        if k not in ("research", "campaign", "source_ids", "views")
+        if k
+        not in ("research", "campaign", "source_ids", "views", "knowledge", "feedback")
     }
     views = result["views"]
     for key, value in views.items():
@@ -510,6 +576,19 @@ def write(result, dest):
             report += render(views[key]) + "\n"
         (dest / (title + ".md")).write_text(report)
     qc = views["quality-control-report"]
+    save(
+        dest / "private" / "brand.json",
+        {
+            "brand_id": result["knowledge"]["brand_id"],
+            "version": result["knowledge"]["version"],
+            "project_id": result["project_id"],
+            "status": result["status"],
+            "fingerprint": result["fingerprint"],
+            "brand": views["brand-strategy"],
+            "positioning": views["positioning-strategy"],
+        },
+    )
+    save(dest / "private" / "original-voice.json", result["research"]["voice"])
     save(dest / "private" / "review.json", qc["review"])
     save(dest / "private" / "research-request.json", qc["request"])
     if result["status"] == "approved":
@@ -518,23 +597,37 @@ def write(result, dest):
             for t in views["creative-testing-matrix"]["tests"]
             if t["priority_group"] == "first wave"
         }
-        save(
-            dest / "handoff" / "creative-briefs.json",
-            dict(
-                meta,
-                data={k: v for k, v in views["creative-briefs"].items() if k in funded},
-            ),
+        package = dict(
+            meta,
+            data={k: v for k, v in views["creative-briefs"].items() if k in funded},
         )
+        validate(SCHEMAS / "creative-briefs.v2.json", package)
+        save(dest / "handoff" / "creative-briefs.json", package)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "action", choices=["discover", "match", "assess", "draft", "export"]
+        "action", choices=["discover", "match", "assess", "draft", "export", "feedback"]
     )
-    for key in ("library", "research", "campaign", "plan", "review", "out"):
+    parser.add_argument("--project-id")
+    for key in (
+        "previous",
+        "feedback",
+        "library",
+        "research",
+        "campaign",
+        "plan",
+        "review",
+        "out",
+    ):
         parser.add_argument("--" + key, type=Path)
     args = parser.parse_args()
+    previous = read(args.previous) if args.previous else None
+    packet = read(args.feedback) if args.feedback else None
+    if args.action == "feedback":
+        print(json.dumps(feedback(previous, packet), indent=2))
+        return
     library = discover(args.library)
     if args.action == "discover":
         print(json.dumps(library, indent=2))
@@ -552,7 +645,10 @@ def main():
     if args.action == "assess":
         print(
             json.dumps(
-                {"questions": assess(r, c, None), "issues": health(r, c)}, indent=2
+                research_request(r, c, args.project_id, assess(r, c, None))
+                if args.project_id
+                else {"questions": assess(r, c, None), "issues": health(r, c)},
+                indent=2,
             )
         )
         return
@@ -562,7 +658,7 @@ def main():
         require(args.review, "provide independent review")
         review = read(args.review)
         require(review, "empty review")
-    result = compile_plan(r, c, read(args.plan), library, review)
+    result = compile_plan(r, c, read(args.plan), library, review, previous, packet)
     write(result, args.out)
     print(result["status"], result["views"]["quality-control-report"]["blocks"])
 

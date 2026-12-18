@@ -9,10 +9,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from continuity import feedback
 from contracts import ROOT
 from frameworks import REGISTRY
 from style_library import discover, recommend
-from video import assess, compile_plan, write
+from video import assess, compile_plan, research_request, write
 from video_contracts import CHECKS, PLAN
 from workflow import read
 
@@ -37,6 +38,7 @@ class Video(unittest.TestCase):
             self.lib["skills"].append(
                 {
                     "name": str(i),
+                    "identifier": str(i),
                     "path": path,
                     "revision": "test",
                     "kind": "style",
@@ -105,6 +107,7 @@ class Video(unittest.TestCase):
             }
         ]
         self.p["strategy"]["customer-personas"][0]["voice"] = ["VOC-test"]
+        self.p["strategy"]["positioning-strategy"]["evidence"].append("F-direct")
         product = self.p["strategy"]["product-strategy"]
         product["decision"] = "test"
         for key, score in product["scorecard"].items():
@@ -125,6 +128,13 @@ class Video(unittest.TestCase):
             "version": "video.v2",
             "fingerprint": result["fingerprint"],
             "reviewer": "exercise reviewer",
+            "user_decision": dict(
+                result["views"]["quality-control-report"]["review"]["user_decision"],
+                record="exercise",
+                product_approved=True,
+                offer_approved=True,
+            ),
+            "verified_cost_record": "exercise",
             "approved": True,
             "checks": dict.fromkeys(CHECKS, "exercise"),
         }
@@ -257,3 +267,70 @@ class Video(unittest.TestCase):
         self.ad["copy"]["primary"] = "under utensils"
         with self.assertRaisesRegex(ValueError, "restricted"):
             self.draft()
+
+    def test_decisions(self):
+        review = self.exercise()
+        for change in (
+            {"product_approved": False},
+            {"offer_approved": False},
+            {"offer_id": "old"},
+            {"fingerprint": "old"},
+        ):
+            with self.assertRaisesRegex(ValueError, "user approval"):
+                self.draft(
+                    dict(review, user_decision=dict(review["user_decision"], **change))
+                )
+        with self.assertRaisesRegex(ValueError, "verified cost"):
+            self.draft(dict(review, verified_cost_record="PENDING"))
+
+    def test_feedback_and_history(self):
+        previous = self.draft(self.exercise())
+        row = read(ROOT / "examples/fold/performance.json")[0]
+        for field in ("spend", "net_revenue", "variable_cost"):
+            del row[field]
+        packet = dict(
+            version="feedback.v2",
+            project_id=self.p["project_id"],
+            product_id=self.r["product_id"],
+            fingerprint=previous["fingerprint"],
+            results=[dict(id="prior", creative_id="C1", measurement=row)],
+        )
+        self.assertEqual(
+            feedback(previous, packet)["prior"]["signals"]["hook_rate"], 0.5
+        )
+        self.p["mode"] = "iterate"
+        self.ad["test"]["prior_result"] = "prior"
+        self.p["strategy"]["brand-strategy"]["tone"] = "Updated"
+        d = compile_plan(
+            self.r, self.c, self.p, self.lib, previous=previous, packet=packet
+        )
+        self.assertEqual(d["knowledge"]["version"], 2)
+        self.assertEqual(d["knowledge"]["changed"], ["brand-strategy"])
+        self.assertFalse(d["views"]["quality-control-report"]["blocks"])
+        with self.assertRaisesRegex(ValueError, "identity"):
+            feedback(previous, dict(packet, fingerprint="old"))
+        packet["results"][0]["creative_id"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "unknown creative"):
+            feedback(previous, packet)
+        self.p["project_id"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "different project"):
+            compile_plan(self.r, self.c, self.p, self.lib, previous=previous)
+
+    def test_strategic_evidence(self):
+        self.ad["frameworks"]["selected"] = ["STOP–FEEL–ACT"]
+        d = self.draft()
+        self.assertIn(
+            "F-cook",
+            d["views"]["framework-selection"]["C1"]["framework_support"][
+                "STOP–FEEL–ACT"
+            ]["evidence"],
+        )
+        req = research_request(self.r, self.c, "project", assess(self.r, self.c, None))
+        self.assertEqual(req["project_id"], "project")
+        self.assertTrue(req["questions"])
+
+    def test_conflicting_style_identity(self):
+        run = self.fit()
+        for row in self.lib["skills"]:
+            row["identifier"] = "same"
+        self.assertFalse(run()["recommendations"])

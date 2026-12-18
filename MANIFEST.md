@@ -19,6 +19,6 @@ Verify relevant original sources, provide actual evidence and authorized commerc
 
 ## Agency upgrade
 
-- Local research import and refresh, product and market checks, approval boundaries, scoped evidence, voice applications, offer economics and role routing live under tools. The four additional roles use a director memo, review record, test ledger and performance analysis. No external API dependency.
+- Local research import and refresh, product and market checks, approval boundaries, scoped evidence, voice applications, offer economics and role routing live under tools. The four additional roles use a director memo, review record, test ledger and Creative Performance Interpretation & Iteration. No external API dependency.
 - Five added schemas cover the research package, merchant campaign, offer scenario, independent review and creative development package. Generate with python tools/agency_contracts.py and regenerate core reports with python tools/contracts.py.
 - [Rehearsal](tools/rehearse_agency.py) binds an explicit fictional review to one sample. [Agency tests](testing/test_agency.py) exercise new capabilities alongside the original regression suite. Live research, market validation and cross-repository tests remain external work.

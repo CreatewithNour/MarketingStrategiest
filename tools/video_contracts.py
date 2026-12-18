@@ -1,5 +1,8 @@
 """Generate the private video strategy and review contracts."""
 
+import json
+
+from agency_contracts import USER_DECISION
 from contracts import POS, PSYCHOLOGY, ROOT, TEXT, array, enum, fields, ident, obj, save
 
 DIMENSIONS = [
@@ -182,10 +185,23 @@ PLAN = obj(
     strategy=obj(**strategy),
     ads=array(ad),
 )
+PLAN["properties"]["brand_id"] = TEXT
+MEASUREMENT = json.loads((ROOT / "shared-schemas/performance.json").read_text())
+for field in ("spend", "net_revenue", "variable_cost"):
+    MEASUREMENT["required"].remove(field)
+FEEDBACK = obj(
+    version=enum("feedback.v2"),
+    project_id=TEXT,
+    product_id=TEXT,
+    fingerprint=TEXT,
+    results=array(obj(id=TEXT, creative_id=TEXT, measurement=MEASUREMENT)),
+)
 REVIEW = obj(
     version=enum("video.v2"),
     fingerprint=TEXT,
     reviewer=TEXT,
+    user_decision=USER_DECISION,
+    verified_cost_record=TEXT,
     approved={"type": "boolean"},
     checks=obj(**dict.fromkeys(CHECKS, optional(TEXT))),
 )
@@ -208,8 +224,50 @@ ENVELOPE = obj(
     status=enum("approved", "provisional"),
     data={"type": ["object", "array"]},
 )
+BRIEF_EXPORT = obj(
+    version=enum("video.v2"),
+    mode=enum("live"),
+    revision=POS,
+    **fields(
+        "project_id product_id package_id creative_id framework_rationale destination language"
+    ),
+    release=enum("creative-development-only"),
+    claims=ad["properties"]["claims"],
+    quotes=ad["properties"]["quotes"],
+    sources={"type": "object", "additionalProperties": array(TEXT)},
+    decision_evidence={"type": "object", "additionalProperties": refs},
+    product={"type": "object"},
+    context={"type": "object", "required": CONTEXT},
+    persona=strategy["customer-personas"]["items"],
+    angle=strategy["marketing-angles"]["items"],
+    concept=concept,
+    style=obj(
+        skill={
+            "type": "object",
+            "required": ["name", "path", "revision", "identifier"],
+        },
+        assessment=fit,
+    ),
+    frameworks=array(TEXT),
+    script=script,
+    brand=strategy["brand-strategy"],
+)
+HANDOFF = obj(
+    **{
+        **ENVELOPE["properties"],
+        "mode": enum("live"),
+        "status": enum("approved"),
+        "data": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": BRIEF_EXPORT,
+        },
+    }
+)
 if __name__ == "__main__":
     for key, value in [
+        ("creative-briefs.v2", HANDOFF),
+        ("creative-feedback.v2", FEEDBACK),
         ("video-view.v2", ENVELOPE),
         ("concept-review.v2", CONCEPT_REVIEW),
         ("video-plan.v2", PLAN),

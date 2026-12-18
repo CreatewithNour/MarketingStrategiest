@@ -7,25 +7,31 @@ from pathlib import Path
 from workflow import ROOT, read, require, validate
 
 
+def ratio(a, b):
+    return a / b if b else None
+
+
+def creative_signals(row):
+    require(row["retained"] <= row["hooks"] <= row["starts"], "use nested video counts")
+    return {
+        "hook_rate": ratio(row["hooks"], row["starts"]),
+        "hold_rate": ratio(row["retained"], row["hooks"]),
+        "retention": ratio(row["retained"], row["starts"]),
+        "ctr": ratio(row["clicks"], row["impressions"]),
+        "conversion": ratio(row["orders"], row["sessions"]),
+    }
+
+
 def metrics(row):
     validate(ROOT / "shared-schemas/performance.json", row)
-    require(row["retained"] <= row["hooks"] <= row["starts"], "use nested video counts")
-
-    def ratio(a, b):
-        return a / b if b else None
-
     revenue = row["net_revenue"]
     spend = row["spend"]
     contribution = revenue - row["variable_cost"] - spend
     return {
         "test": row["test"],
         "variant": row["variant"],
-        "hook_rate": ratio(row["hooks"], row["starts"]),
-        "hold_rate": ratio(row["retained"], row["hooks"]),
-        "retention": ratio(row["retained"], row["starts"]),
-        "ctr": ratio(row["clicks"], row["impressions"]),
+        **creative_signals(row),
         "cpc": ratio(spend, row["clicks"]),
-        "conversion": ratio(row["orders"], row["sessions"]),
         "cpa": ratio(spend, row["orders"]),
         "roas": ratio(revenue, spend),
         "aov": ratio(revenue, row["orders"]),

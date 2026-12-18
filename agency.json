@@ -37,7 +37,7 @@
     ],
     "12-advertising-quality-reviewer": [],
     "13-advertising-testing-strategist": [],
-    "14-advertising-performance-analyst": []
+    "14-creative-performance-interpretation-iteration": []
   },
   "legacy_names": {
     "01-product-analysis": "01-product-value-strategy",
@@ -51,6 +51,7 @@
     "09-marketing-angles": "08-marketing-angles",
     "10-awareness-messaging": "09-awareness-messaging",
     "11-creative-concepts": "10-creative-strategist",
-    "12-ad-scripting": "11-direct-response-copywriter"
+    "12-ad-scripting": "11-direct-response-copywriter",
+    "14-advertising-performance-analyst": "14-creative-performance-interpretation-iteration"
   }
 }
