@@ -13,3 +13,5 @@ The supplied master prompt defines the expert and resource roster. The 25 [exper
 To upgrade a note, inspect a lawful primary copy or official resource. Record work, author, edition or URL, access date, actual locator, specific claim supported, limitations and reviewer. Separate the supported idea from its application. If attribution conflicts, mark it disputed and remove it from authoritative use until resolved. Update one shared note, then repeat linked skill challenges and review decisions relying on it.
 
 The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) and [OpenAI skill guidance](https://github.com/openai/skills/tree/main/skills/.system/skill-creator) were inspected via GitHub. These establish packaging conventions only.
+
+See also [19 additional task notes](strategy-reading.md) and the [framework registry](frameworks.psv).

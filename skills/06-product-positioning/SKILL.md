@@ -3,6 +3,8 @@ name: 06-product-positioning
 description: "Select an evidence-backed product position, best-fit audience and competitive frame. Own report 07."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Create reusable brand and positioning guidance. Use the v2 plan in place of legacy report instructions below.
 # Product positioning strategy
 Use the competitor gap, persona criteria, switching force, verified benefit and market constraint together. Name the closest alternative, point of parity and defensible distinction. Compare two frames against the same criteria. Keep the claim scope visible and specify what would reverse the recommendation.
 

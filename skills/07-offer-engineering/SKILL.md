@@ -3,6 +3,8 @@ name: 07-offer-engineering
 description: "Evaluate existing offers, optimize authorized terms or propose new packages with contribution and break-even economics. Own report 08."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Separate private pricing scenarios from authorized terms. Use the v2 plan in place of legacy report instructions below.
 # Offer engineering and feasibility
 Read [offer modes](frameworks/economics.md). Apply agency.offer_mode. Preserve the authoritative ID, exact wording and F-terms evidence. Any improvement or new proposal requires its own ID and cannot appear in advertising until independently authorized. Keep financial inputs private.
 

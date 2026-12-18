@@ -3,6 +3,8 @@ name: 08-marketing-angles
 description: "Prioritize distinct reasons to buy across motivations, situations and approved offers. Own report 09."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Develop evidence-backed Big Ideas for distinct buying motives. Use the v2 plan in place of legacy report instructions below.
 # Marketing angle matrix
 Use [angle selection](frameworks/angles.md). Start from specific research, bind the persona, pain, desire, objection, benefit, mechanism, position and offer. Cite the motivating customer record. Name one observable failure condition for each reason. Separate variants of the same headline from independent reasons to buy.
 

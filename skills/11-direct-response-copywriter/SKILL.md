@@ -3,10 +3,12 @@ name: 11-direct-response-copywriter
 description: "Write customer-led direct response video scripts, image copy, carousel sequences, hooks and external ad variants. Own report 12."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Write timed scenes and external copy within the selected style constraints. Use the v2 plan in place of legacy report instructions below.
 # Ad scripting and production
 
 Run the [Hook Strategist](hook-strategist/guide.md) for new ads and independent hook requests. Default to five openings. Map the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md) in every new video scene. See the [worked example](../../examples/fold/openings.json).
-Use the [copy desk](frameworks/copy-desk.md) for all agency work. Include the selected voice finding directly in each asset's sources and match it to the persona's report 03 insight. Supply exact spoken words, text, high-level action and timing. For legacy production fields owned by Repository 2 use “Delegated to creative team” unless an approved constraint applies. The legacy production guide remains available for standalone work. Send final work for [independent review](../12-advertising-quality-reviewer/SKILL.md).
+Use the [copy desk](frameworks/copy-desk.md) for all agency work. Include the selected voice finding directly in each asset's sources and match it to the persona's report 03 insight. Supply exact spoken words, text, high-level action and timing. For legacy production fields owned by Repository 3 use “Delegated to creative team” unless an approved constraint applies. The legacy production guide remains available for standalone work. Send final work for [independent review](../12-advertising-quality-reviewer/SKILL.md).
 
 
 Create timed video scripts, static design briefs, hooks and external ad copy from approved campaign inputs. Own only **hooks, videos, images, copy** in report 12. Leave upstream decisions unchanged.

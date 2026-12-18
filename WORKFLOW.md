@@ -1,6 +1,8 @@
 # Operating guide
 
-Work from the repository root. Keep research, project files and reviews inside ignored private directories. For agency work, use the [contract guide](INTEGRATIONS.md). Collect research in Repository 0 and use this repository for decisions. Review one project at a time during changes.
+For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
+
+Work from the repository root. Keep research, project files and reviews inside ignored private directories. For agency work, use the [contract guide](INTEGRATIONS.md). Collect research in Repository 1 and use this repository for decisions. Review one project at a time during changes.
 
 ## 1. Import and plan
 
@@ -51,7 +53,7 @@ python tools/agency.py review "$P" > "$P/review-draft.json"
 python tools/agency.py export "$P" "$P/review.json" "$P/handoff-v1"
 ```
 
-Review starts on hold. Follow the [asset audit](skills/12-advertising-quality-reviewer/audit.md). Resolve each question or return to the owning report. Keep the reviewer, reasoning and private evidence in this repository. Export creates a new directory only. Pass only the two exported files to Repository 2 after checking permissions. No export grants publishing or spending authority.
+Review starts on hold. Follow the [asset audit](skills/12-advertising-quality-reviewer/audit.md). Resolve each question or return to the owning report. Keep the reviewer, reasoning and private evidence in this repository. Export creates a new directory only. Pass only the two exported files to Repository 3 after checking permissions. No export grants publishing or spending authority.
 
 ## 4. Revise and measure
 

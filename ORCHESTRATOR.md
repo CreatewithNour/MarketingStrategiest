@@ -1,6 +1,8 @@
 # Campaign coordinator
 
-The [director](skills/00-marketing-strategy-director/SKILL.md) owns strategy and coordination. Use Repository 0 for collection. Treat any collection instructions in individual guides as questions for its research team when using an imported package. Delegate visual production to Repository 2. Operate on local files only. Do not send customer records to third parties.
+For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
+
+The [director](skills/00-marketing-strategy-director/SKILL.md) owns strategy and coordination. Use Repository 1 for collection. Treat any collection instructions in individual guides as questions for its research team when using an imported package. Delegate visual production to Repository 3. Operate on local files only. Do not send customer records to third parties.
 
 You operate the skills using the project directory as shared context. Start from the requested outcome. For a full campaign use [WORKFLOW.md](WORKFLOW.md). For one result locate its owner in [PLAN.md](PLAN.md) and traverse only missing ancestors in [workflow.json](workflow.json). Use existing accepted packets where available. With a trusted standalone packet apply the selected skill directly and run check. Reconcile supplied provenance before adopting standalone work in a managed project.
 

@@ -4,9 +4,15 @@ Turn a product research package, current merchant offer and business objective i
 
 **Start with the [simulated campaign](project-outputs/demo/README.md)** or read the [agency operating guide](WORKFLOW.md). The example has no real reviews or merchant approval. Its research and copy are exclusively for rehearsal.
 
-## Try it locally
+## New video campaigns
 
-From the repository root with Python 3.11+ and jsonschema installed, run the following. A fresh checkout can use `python -m venv .venv`, `. .venv/bin/activate` and `python -m pip install -r requirements.txt`.
+Start with the [video workflow](VIDEO.md). Give the director a research package, current product link, confirmed offer, budget and objective. The 15 skills create one strategy with customer evidence, angles, framework choices, scripts, external copy and a ranked test plan. Inspect the [provisional example](examples/fold/video-plan.v2.json). Missing evidence or unverified production styles hold the handoff.
+
+> Use $00-marketing-strategy-director for video.v2. Show the strongest supported customer need, a competing hypothesis and the proof each requires. Recommend up to three verified Repo 3 styles and wait for my choice before final scripting. Keep unsupported work provisional.
+
+## Try the legacy workflow locally
+
+From the repository root with Python 3.11+ and requirements.txt installed, run the following. A fresh checkout can use `python -m venv .venv`, `. .venv/bin/activate` and `python -m pip install -r requirements.txt`.
 
 ```sh
 RUN=$(mktemp -d)/fold
@@ -19,7 +25,7 @@ python -m unittest discover -s testing
 
 View the [sample creative brief](examples/fold/handoff/creative-brief.md) and [machine-readable handoff](examples/fold/handoff/creative-package.v1.json). The rehearsal checks the saved example against a fixed simulation review. Inspect `$RUN/handoff/creative-brief.md` and `creative-package.v1.json`. These files contain one 15-second spot, one still and 19 external copy components per asset. Rehearsal never approves custom work.
 
-## Start a real campaign in Codex
+## Start a v1 campaign in Codex
 
 Open this repository root so Codex can discover the skills through `.agents/skills`. If links are unavailable, open the relevant SKILL.md directly. Supply a [research package](shared-schemas/research-package.v1.json) and [campaign input](shared-schemas/campaign.v1.json) in a private location. You can also give Codex the product URL, actual offer, language, audience market and constraints in chat to prepare the campaign file. Never supply secrets.
 

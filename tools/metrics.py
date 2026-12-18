@@ -21,6 +21,7 @@ def metrics(row):
         "test": row["test"],
         "variant": row["variant"],
         "hook_rate": ratio(row["hooks"], row["starts"]),
+        "hold_rate": ratio(row["retained"], row["hooks"]),
         "retention": ratio(row["retained"], row["starts"]),
         "ctr": ratio(row["clicks"], row["impressions"]),
         "cpc": ratio(spend, row["clicks"]),

@@ -3,6 +3,8 @@ name: 12-advertising-quality-reviewer
 description: Independently challenge a complete advertising campaign, audit customer language and claims, record corrections and gate the creative handoff.
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Check every claim and record an independent fingerprint-bound review. Use the v2 plan in place of legacy report instructions below.
 # Advertising quality reviewer
 
 Audit the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md). Check attention, retention, connection, persuasion and action. Verify each promised payoff against the actual scene and reject unsupported shifts under hook or proof.

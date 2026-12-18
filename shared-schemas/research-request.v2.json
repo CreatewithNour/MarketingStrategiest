@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "request.v2"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "market": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fresh_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "acceptable": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "priority": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "decision",
+          "question",
+          "acceptable",
+          "priority",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "project_id",
+    "product_id",
+    "package_id",
+    "market",
+    "revision",
+    "fresh_days",
+    "questions"
+  ],
+  "additionalProperties": false
+}

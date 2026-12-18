@@ -1,0 +1,34 @@
+name|category|reference|purpose|inputs|select_when|avoid_when|limitation|process|output|check
+STP|strategy|Kotler|Choose buyers|persona,evidence|needs diverge|single unsupported segment|sampling bias|segment then target then position|target|explain exclusions
+Marketing Mix 4Ps|strategy|McCarthy|Align purchase path|product,offer,platform|launch planning|distribution unknown|static snapshot|product price place promotion|mix|verify channel fit
+SWOT|strategy|management practice|Frame risk|product,evidence|screen opportunity|no external data|no weights|strength weakness opportunity threat|priorities|separate internal and external
+JTBD|strategy|Christensen|Explain switching|persona,psychology|occasion known|only demographics|recall bias|situation struggle desired progress|job|identify prior solution
+Competitive positioning|strategy|Dunford|Find category|product,persona,evidence|buyers compare|no alternatives known|context dependent|alternatives attributes value best fit category|position|include doing nothing
+Awareness|strategy|Schwartz|Choose entry point|awareness,persona|knowledge differs|assumed from funnel|changes by task|unaware problem solution product most|lead|cite signal
+Sophistication|strategy|Schwartz|Adjust novelty|sophistication,evidence|repeated promises|no ad history|category varies|direct enlarged mechanism refined identification|proof direction|avoid claim escalation
+Mass desire|strategy|Schwartz|Channel existing demand|psychology,evidence|recurring motivation|isolated anecdote|frequency uncertain|rank intensity persistence breadth|desire|check dissent
+Funnel|strategy|marketing practice|Set next action|funnel,objective|journey known|no destination|nonlinear|TOFU MOFU BOFU retention|CTA|verify friction
+Value Proposition Design|strategy|Osterwalder et al|Find fit|product,persona|job evidence|speculation|hypothesis only|match jobs pains gains to features|fit map|remove unsupported gains
+Value Equation|strategy|Hormozi|Improve perceived value|offer,objection|effort objections|invented terms|qualitative|outcome likelihood delay effort|offer proposal|check costs
+Golden Circle|strategy|Sinek|Clarify purpose|product,persona|brand story|unsupported mission|weak direct proof|why how what|narrative|connect action
+StoryBrand SB7|strategy|Miller|Clarify customer story|persona,objection,objective|journey needs clarity|no stakes|compression|hero problem guide plan call failure success|story|buyer leads
+Blue Ocean|strategy|Kim and Mauborgne|Explore differentiation|product,evidence|crowded category|unknown costs|requires validation|eliminate reduce raise create|value curve|test tradeoff
+Cialdini|strategy|Influence|Address hesitation|objection,evidence|trusted signal|false scarcity|context dependent|match credible authority reciprocity commitment liking unity social proof or scarcity|trust cue|verify permission
+STEPPS|strategy|Berger|Explore sharing|concept,psychology|social relevance|pure checkout task|no viral prediction|social currency triggers emotion public practical value stories|sharing reason|product integral
+Five Forces|strategy|Porter|Assess pressure|product,evidence|category choice|thin market data|qualitative|buyers suppliers entrants substitutes rivalry|risk map|date inputs
+AIDA|copy|classic response|Build interest|objective,angle,offer|cold introduction|single reminder|may overexplain|attention interest desire action|arc|one action
+PAS|copy|response practice|Name friction|persona,objection|recognised pain|sensitive distress|agitation risk|problem agitation solution|relief lead|proportionate stakes
+4U|copy|headline practice|Sharpen hook|angle,offer,evidence|real urgency|no genuine deadline|crowding|useful urgent unique ultra-specific|headline|verify deadline
+FBO|copy|product messaging|Explain result|product,evidence|visible mechanism|outcome unknown|causal gap|feature benefit outcome|demo|bound outcome
+FAB|copy|sales practice|Explain advantage|product,evidence|comparison|unmatched alternatives|comparison risk|features advantages benefits|comparison|same conditions
+BAB|copy|response practice|Show change|persona,evidence|documented transition|unverified result|typicality risk|before after bridge|contrast|show bridge
+4P|copy|response practice|Support promise|angle,evidence,offer|proof available|no proof|push pressure|promise picture proof push|pitch|qualify promise
+4C|copy|editing practice|Polish wording|concept,platform|dense copy|missing strategy|editing only|clear concise compelling credible|revision|mute test
+PASTOR|copy|Edwards|Resolve objections|objection,evidence,offer,duration|long decision|short slot|needs room|problem amplify story transformation offer response|long pitch|verify transformation
+QUEST|copy|response practice|Educate buyer|persona,awareness,duration|complex problem|short slot|slow lead|qualify understand educate stimulate transition|lesson|reward early
+ACCA|copy|response practice|Build conviction|awareness,evidence|unfamiliar solution|ready buyer|can delay ask|awareness comprehension conviction action|explanation|proof before ask
+Problem-Promise-Proof-Proposal|copy|response practice|Convert skepticism|objection,evidence,offer|proof central|no proof|linear|problem promise proof proposal|argument|offer follows proof
+Slippery Slide|copy|Sugarman|Maintain momentum|format,duration|multi-beat explanation|one beat|can defer payoff|link each line to next|transitions|cut filler
+Open loops|copy|curiosity research|Earn attention|concept,evidence|visible answer|no payoff|bait risk|ask delay resolve|reveal|answer exact question
+Storytelling|copy|McKee|Build connection|persona,psychology,concept|meaningful choice|fiction as testimony|needs context|setup tension choice consequence|story|credible change
+Direct response|copy|Hopkins|Prompt action|offer,objective,platform|clear action|terms pending|short horizon|benefit proof terms CTA|offer pitch|match destination

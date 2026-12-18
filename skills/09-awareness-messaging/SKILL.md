@@ -3,6 +3,8 @@ name: 09-awareness-messaging
 description: "Adapt buying motives and authentic language across five awareness levels and existing market constraints. Own report 10."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Select relevant persona, awareness and funnel combinations. Use the v2 plan in place of legacy report instructions below.
 # Awareness messaging matrix
 Resolve situation → pain/desire → angle → awareness → current belief → desired belief → proof → action. Use an imported phrase only inside its original context and permission. Resolve the real objection before escalating the CTA. Reject cells where the assumed belief contradicts the supplied evidence.
 

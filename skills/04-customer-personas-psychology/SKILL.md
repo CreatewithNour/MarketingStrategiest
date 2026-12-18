@@ -3,6 +3,8 @@ name: 04-customer-personas-psychology
 description: "Identify buyer personas and map their psychology, switching forces, objections and ethical proof. Own reports 04 and 05."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Prioritize observed jobs and map belief changes. Use the v2 plan in place of legacy report instructions below.
 # Persona identification and prioritization
 Run the two modules in order or use the requested module with its prerequisites. For reports 04 and 05, link the same situation to the push away from the current solution, pull toward the outcome, anxiety about switching and habit that supports staying put. Cite each force or label it unknown. Include the four forces in rationale. Use [psychology instructions](psychology/MODULE.md) and its own schema after persona review. This switching exercise is an editorial application of Jobs-to-be-Done ideas associated with Clayton Christensen and Bob Moesta.
 

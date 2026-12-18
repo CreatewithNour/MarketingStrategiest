@@ -3,8 +3,10 @@ name: 05-market-sophistication
 description: "Interpret competitive promise history, fatigue, mechanism sophistication and proof requirements. Own report 06."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Assess mass desire and competitive maturity independently. Use the v2 plan in place of legacy report instructions below.
 # Market sophistication assessment
-Compare dated advertising patterns from Repository 0 with separate buyer familiarity evidence. When two explanations fit, preserve both and propose a discriminating comparison. Hand off a claim to avoid, acceptable proof and one counter-position. Reopen this assessment when the category window changes.
+Compare dated advertising patterns from Repository 1 with separate buyer familiarity evidence. When two explanations fit, preserve both and propose a discriminating comparison. Hand off a claim to avoid, acceptable proof and one counter-position. Reopen this assessment when the category window changes.
 
 
 Classify competitive promise maturity by segment and recommend credible message strategies. Own only **markets** in report 06. Leave upstream decisions unchanged.

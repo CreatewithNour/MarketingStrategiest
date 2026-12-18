@@ -3,8 +3,10 @@ name: 03-voc-messaging-intelligence
 description: "Build the messaging intelligence bank from imported customer language. Use for VoC, objections, hooks, vocabulary or report 03."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Trace usable vocabulary from original evidence to scenes. Use the v2 plan in place of legacy report instructions below.
 # Customer intelligence and voice of customer
-In agency mode apply [language mapping](frameworks/messaging.md) to agency.voice. Use supplied evidence. Turn interview and collection instructions into targeted requests to Repository 0. Keep one insight per meaningful buying situation. For each usable VOC ID add application to the language row in report 03. Preserve source, context and restrictions.
+In agency mode apply [language mapping](frameworks/messaging.md) to agency.voice. Use supplied evidence. Turn interview and collection instructions into targeted requests to Repository 1. Keep one insight per meaningful buying situation. For each usable VOC ID add application to the language row in report 03. Preserve source, context and restrictions.
 
 
 Code interviews, reviews and behavior into needs, objections and permission-aware customer language. Own only **insights, language** in report 03. Leave upstream decisions unchanged.

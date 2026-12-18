@@ -1,0 +1,574 @@
+"""Private, local video strategy compiler. Codex writes decisions and scripts."""
+
+import argparse
+import json
+from datetime import date
+from pathlib import Path
+
+from contracts import save
+from economics import evaluate
+from frameworks import REGISTRY, evaluate_selection
+from intake import SCHEMAS, check_reuse, health, validate_intake
+from style_library import discover, recommend
+from video_contracts import CHECKS
+from workflow import digest, index, read, require, validate
+
+GROUPS = {
+    "business-and-product": "product-strategy market-strategy pricing-strategy",
+    "customer-intelligence": "customer-personas customer-psychology",
+    "marketing-strategy": "brand-strategy positioning-strategy offer-strategy awareness-matrix funnel-strategy messaging-strategy marketing-angles",
+    "ad-campaign": "framework-selection creative-concepts creative-style-recommendations advertising-copy video-ad-scripts creative-briefs",
+    "testing-and-optimization": "creative-testing-matrix quality-control-report",
+}
+METRICS = [
+    "hook_rate",
+    "hold_rate",
+    "retention",
+    "CTR",
+    "CVR",
+    "CPA",
+    "ROAS",
+    "contribution_margin",
+]
+
+
+def assess(r, c, p):
+    facts = index(r["evidence"])
+    questions = []
+
+    def ask(decision, question, acceptable, ids=()):
+        questions.append(
+            {
+                "decision": decision,
+                "question": question,
+                "acceptable": acceptable,
+                "evidence": list(ids),
+                "priority": "blocking",
+            }
+        )
+
+    for gap in dict.fromkeys(r["gaps"] + r["conflicts"]):
+        ask(
+            "research sufficiency",
+            gap,
+            "Resolve with dated sources and opposing evidence IDs",
+        )
+    for kind, question in [
+        ("verified-product", "What can this exact variant demonstrate?"),
+        ("customer", "How do buyers describe the occasion and objection?"),
+        ("competitor", "Which alternatives and promises do buyers encounter?"),
+    ]:
+        if not any(f["kind"] == kind for f in facts.values()):
+            ask(kind, question, "Dated " + kind + " finding with source ID")
+    if r["mode"] == "live" and not any(
+        f["kind"] == "policy" and f["date"] and f["url"] for f in facts.values()
+    ):
+        ask(
+            "platform",
+            "Which current policies govern "
+            + c["brief"]["platform"]
+            + " in "
+            + r["market"]
+            + "?",
+            "Dated policy finding with URL",
+        )
+    if not r["voice"]:
+        ask(
+            "language",
+            "Which original words describe this need?",
+            "VOC records with context, rights and linked findings",
+        )
+    for key, f in facts.items():
+        if r["mode"] == "live" and (
+            not f["date"]
+            or (date.today() - date.fromisoformat(f["date"])).days > c["fresh_days"]
+        ):
+            ask(
+                "recency",
+                "Recheck this finding",
+                "Dated observation within freshness window",
+                [key],
+            )
+    if p:
+        require(set(p["source_ids"]) <= facts.keys(), "unknown finding in source map")
+        for key, f in facts.items():
+            if key not in p["source_ids"]:
+                ask(
+                    "lineage",
+                    "Supply original source identifiers",
+                    "One or more source IDs",
+                    [key],
+                )
+
+        for key, row in p["strategy"]["product-strategy"]["scorecard"].items():
+            if row["rating"] == "unknown" and key != "profitability":
+                ask(
+                    key,
+                    row["reason"],
+                    "Supply dated evidence for " + key,
+                    row["evidence"],
+                )
+            elif row["rating"] != "unknown":
+                require(row["evidence"], "unsupported rating " + key)
+                kinds = {
+                    "demand": {"market", "customer", "performance", "search"},
+                    "need": {"customer"},
+                    "competition": {"competitor", "advertising"},
+                    "differentiation": {"competitor", "verified-product"},
+                    "advertising": {"verified-product", "advertising", "performance"},
+                    "scalability": {"market", "performance", "search"},
+                }
+                if key in kinds and not any(
+                    facts.get(k, {}).get("kind") in kinds[key] for k in row["evidence"]
+                ):
+                    ask(
+                        key,
+                        "What observed evidence supports this rating?",
+                        ", ".join(sorted(kinds[key])),
+                        row["evidence"],
+                    )
+    return questions
+
+
+def script_check(ad, r, c, facts, persona):
+    script = ad["script"]
+    scenes = script["scenes"]
+    require(
+        sum(s["seconds"] for s in scenes) == ad["concept"]["seconds"],
+        "duration mismatch",
+    )
+    require(
+        script["hook"] in (scenes[0]["spoken"], scenes[0]["on_screen"]),
+        "opening mismatch",
+    )
+    require(script["cta"] == ad["copy"]["cta"], "CTA mismatch")
+    text = " ".join(s["spoken"] + " " + s["on_screen"] for s in scenes)
+    offer = c["approved_offer"]
+    require(
+        script["offer"] == (offer and offer["terms"])
+        and (not offer or offer["terms"] in text),
+        "offer mismatch",
+    )
+    require(script["cta"] in text, "missing CTA")
+    for i, s in enumerate(scenes, 1):
+        psy = s["psychology"]
+        target = psy["payoff_scene"]
+        require(target is None or i <= target <= len(scenes), "invalid payoff")
+        require("curiosity" not in psy["goals"] or target, "unresolved curiosity")
+    refs = {k for s in scenes for k in s["evidence"]}
+    require(refs <= facts.keys(), "unknown scene evidence")
+    require(
+        any(facts[k]["kind"] == "verified-product" for k in refs),
+        "missing product proof",
+    )
+    for claim in ad["claims"]:
+        proof = claim["proof"]
+        require(
+            facts.get(proof, {}).get("kind") == "verified-product",
+            "claim requires exact product proof",
+        )
+        matches = [
+            s
+            for s in scenes
+            if any(claim["wording"] in s[k] for k in ("spoken", "on_screen"))
+        ]
+        require(
+            matches or any(claim["wording"] in line for line in ad["copy"].values()),
+            "claim absent from creative",
+        )
+        require(
+            all(proof in s["evidence"] for s in matches),
+            "claim proof missing from scene",
+        )
+    require(set(ad["quotes"]) <= set(persona["voice"]), "quote outside persona")
+    check_reuse([script, ad["copy"]], r["voice"], refs, ad["quotes"])
+    for v in r["voice"]:
+        if v["id"] in ad["quotes"]:
+            require(
+                v["rights"] == "quote"
+                and facts[v["finding"]]["relationship"] == "exact"
+                and v["finding"] in refs
+                and v["original"] in text + " " + " ".join(ad["copy"].values()),
+                "invalid quote",
+            )
+
+
+def compile_plan(r, c, p, library, review=None):
+    validate_intake({"research": r, "campaign": c})
+    validate(SCHEMAS / "video-plan.v2.json", p)
+    questions = assess(r, c, p)
+    blocks = health(r, c)
+    if questions:
+        blocks.append("Outstanding research requests")
+    if r["mode"] != "live":
+        blocks.append("Simulation only")
+    facts = index(r["evidence"])
+    voices = index(r["voice"])
+    s = p["strategy"]
+
+    def verify(row):
+        require(set(row["evidence"]) <= facts.keys(), "unknown evidence")
+
+    for group in s.values():
+        for row in group if isinstance(group, list) else [group]:
+            verify(row)
+    product = s["product-strategy"]
+    for row in product["scorecard"].values():
+        verify(row)
+    if product["decision"] in ("hold", "research"):
+        blocks.append("Product decision pending")
+    market = s["market-strategy"]
+    if market["sizing"]:
+        verify(market["sizing"])
+        require(
+            any(facts[k]["kind"] == "market" for k in market["sizing"]["evidence"]),
+            "unsupported sizing",
+        )
+    if not any(
+        facts[k]["kind"] in ("competitor", "advertising") for k in market["evidence"]
+    ):
+        blocks.append("Supply competitive observations")
+    if not any(facts[k]["kind"] == "verified-product" for k in product["evidence"]):
+        blocks.append("Missing exact product evidence")
+    personas = index(s["customer-personas"])
+    psych = {row["persona"]: row for row in s["customer-psychology"]}
+    require(
+        len(psych) == len(s["customer-psychology"]) and psych.keys() == personas.keys(),
+        "psychology mismatch",
+    )
+    for person in personas.values():
+        if not person["voice"]:
+            blocks.append("Missing customer language for " + person["id"])
+        for v in person["voice"]:
+            require(
+                v in voices and voices[v]["finding"] in person["evidence"],
+                "persona voice mismatch",
+            )
+            if voices[v]["finding"] not in psych[person["id"]]["evidence"]:
+                blocks.append("Psychology needs persona evidence")
+    matrix = index(s["awareness-matrix"])
+    angles = index(s["marketing-angles"])
+    for row in matrix.values():
+        require(row["persona"] in personas, "unknown persona")
+    for a in angles.values():
+        require(a["row"] in matrix, "unknown messaging row")
+        row = matrix[a["row"]]
+        person = personas[row["persona"]]
+        if not any(voices[v]["finding"] in a["evidence"] for v in person["voice"]):
+            blocks.append("Missing buyer evidence for " + a["id"])
+        if not any(facts[k]["kind"] == "verified-product" for k in a["evidence"]):
+            blocks.append("Missing product support for " + a["id"])
+    offer = c["approved_offer"]
+    scenario = next(
+        (x for x in c["economics"] if offer and x["offer_id"] == offer["id"]), None
+    )
+    economics = evaluate(scenario) if scenario else None
+    if not offer:
+        blocks.append("Merchant approval required")
+    if (
+        not economics
+        or economics["status"] != "positive"
+        or economics["currency"] != p["currency"]
+    ):
+        blocks.append("Confirm positive contribution and currency")
+    views = dict(s)
+    views["pricing-strategy"] = dict(s["pricing-strategy"], economics=economics)
+    views["offer-strategy"] = dict(s["offer-strategy"], approved=offer)
+    identity = {
+        "version": p["version"],
+        "project_id": p["project_id"],
+        "product_id": r["product_id"],
+        "package_id": r["package_id"],
+        "revision": r["revision"],
+        "mode": r["mode"],
+    }
+    brief = c["brief"]
+    capacity = (
+        p["budget"] // p["cost_per_test"] if p["budget"] and p["cost_per_test"] else 0
+    )
+    if (
+        p["mode"] == "validate"
+        and min(capacity, len(p["ads"])) < 2
+        and not p["ads"][0]["test"]["prior_result"]
+    ):
+        blocks.append("Validation requires comparison data or a control arm")
+    if not capacity:
+        blocks.append("No funded test")
+    tests = []
+    seen = set()
+    for key in GROUPS["ad-campaign"].split():
+        views[key] = {}
+    index(p["ads"])
+    for ad in sorted(p["ads"], key=lambda a: a["test"]["priority"]):
+        key = ad["id"]
+        require(ad["angle"] in angles, "unknown angle")
+        a = angles[ad["angle"]]
+        row = matrix[a["row"]]
+        person = personas[row["persona"]]
+        concept = ad["concept"]
+        script = ad["script"]
+        script_check(ad, r, c, facts, person)
+        support = {k for scene in script["scenes"] for k in scene["evidence"]}
+        if not any(
+            voices[v]["finding"] in support and voices[v]["rights"] != "internal"
+            for v in person["voice"]
+        ):
+            blocks.append(key + " needs usable customer evidence")
+        if not any(
+            facts[k]["kind"] == "verified-product" and k in a["evidence"]
+            for k in support
+        ):
+            blocks.append(key + " proof differs from angle")
+        style = recommend(library, ad, brief)
+        if style["issue"]:
+            blocks.append(key + " " + style["issue"])
+        if (
+            not style["selected"]
+            or script["style_path"] != style["selected"]["skill"]["path"]
+        ):
+            blocks.append(key + " requires style adaptation")
+        ctx = {
+            "product": brief["product"],
+            "persona": person["id"],
+            "psychology": psych[person["id"]],
+            "awareness": row["awareness"],
+            "sophistication": market["sophistication"],
+            "funnel": row["funnel"],
+            "angle": a["id"],
+            "objective": brief["objective"],
+            "evidence": a["evidence"],
+            "objection": person["objection"],
+            "offer": offer,
+            "platform": brief["platform"],
+            "concept": concept["idea"],
+            "format": concept["format"],
+            "duration": concept["seconds"],
+        }
+        selection = evaluate_selection(ad["frameworks"], ctx, script["scenes"])
+        signature = tuple(
+            " ".join(v.casefold().split())
+            for v in (
+                person["job"],
+                a["need"],
+                a["motivation"],
+                a["promise"],
+                row["awareness"],
+                concept["idea"],
+                concept["format"],
+            )
+        )
+        test = ad["test"]
+        if p["mode"] == "explore" and signature in seen:
+            blocks.append(key + " minor variation in exploration")
+        if p["mode"] == "iterate" and not test["prior_result"]:
+            blocks.append(key + " requires prior result")
+        seen.add(signature)
+        tests.append(
+            dict(
+                test,
+                id=key,
+                priority_group="first wave" if len(tests) < capacity else "backlog",
+            )
+        )
+        views["framework-selection"][key] = selection
+        views["creative-concepts"][key] = concept
+        views["creative-style-recommendations"][key] = style
+        views["advertising-copy"][key] = ad["copy"]
+        views["video-ad-scripts"][key] = script
+        views["creative-briefs"][key] = dict(
+            identity,
+            claims=ad["claims"],
+            quotes=ad["quotes"],
+            sources={
+                k: p["source_ids"].get(k, [])
+                for k in sorted(
+                    support
+                    | set(a["evidence"])
+                    | {claim["proof"] for claim in ad["claims"]}
+                )
+            },
+            creative_id=key,
+            product=brief,
+            context=ctx,
+            persona=person,
+            angle=a,
+            concept=concept,
+            style=style["selected"],
+            frameworks=selection["selected"],
+            script=script,
+            brand=s["brand-strategy"],
+            destination=c["product_url"],
+            language=c["language"],
+        )
+    views["creative-testing-matrix"] = {
+        "mode": p["mode"],
+        "budget": p["budget"],
+        "currency": p["currency"],
+        "cost_per_test": p["cost_per_test"],
+        "capacity": capacity,
+        "metrics": METRICS,
+        "tests": tests,
+    }
+    fingerprint = digest([r, c, p, library, REGISTRY])
+    form = {
+        "version": p["version"],
+        "fingerprint": fingerprint,
+        "reviewer": "PENDING",
+        "approved": False,
+        "checks": dict.fromkeys(CHECKS),
+    }
+    if review is not None:
+        validate(SCHEMAS / "video-review.v2.json", review)
+        require(review["fingerprint"] == fingerprint, "stale review")
+        require(
+            review["reviewer"].strip().casefold()
+            not in ("pending", p["author"].strip().casefold()),
+            "independent reviewer required",
+        )
+        require(
+            review["approved"] and all(review["checks"].values()), "incomplete review"
+        )
+        require(not blocks, "blocked: " + str(blocks))
+        form = review
+    status = "approved" if review else "provisional"
+    request = {
+        "version": "request.v2",
+        "project_id": p["project_id"],
+        "product_id": r["product_id"],
+        "package_id": r["package_id"],
+        "revision": r["revision"],
+        "market": r["market"],
+        "fresh_days": c["fresh_days"],
+        "questions": questions,
+    }
+    validate(SCHEMAS / "research-request.v2.json", request)
+    views["quality-control-report"] = {
+        "blocks": blocks,
+        "review": form,
+        "request": request,
+    }
+    return dict(
+        identity,
+        status=status,
+        fingerprint=fingerprint,
+        source_ids=p["source_ids"],
+        research=r,
+        campaign=c,
+        views=views,
+    )
+
+
+def render(data, level=0):
+    if isinstance(data, (list, dict)) and not data:
+        return "None"
+    if isinstance(data, list):
+        data = {str(i): row for i, row in enumerate(data, 1)}
+    if isinstance(data, dict):
+        lines = []
+        for key, value in data.items():
+            label = str(key).replace("_", " ")
+            label = label[:1].upper() + label[1:]
+            lines.append(
+                "  " * level + "- **" + label + "** " + render(value, level + 1)
+            )
+        return "\n" + "\n".join(lines)
+    return "Unknown" if data is None else str(data)
+
+
+def write(result, dest):
+    dest.mkdir(parents=True, exist_ok=False)
+    save(dest / "master-marketing-strategy.json", result)
+    meta = {
+        k: v
+        for k, v in result.items()
+        if k not in ("research", "campaign", "source_ids", "views")
+    }
+    views = result["views"]
+    for key, value in views.items():
+        envelope = dict(meta, data=value)
+        validate(SCHEMAS / "video-view.v2.json", envelope)
+        save(dest / (key + ".json"), envelope)
+    for title, keys in GROUPS.items():
+        report = (
+            "# "
+            + title.replace("-", " ").title()
+            + "\n\n"
+            + result["project_id"]
+            + " · "
+            + result["mode"]
+            + " · "
+            + result["status"]
+            + "\n"
+        )
+        for key in keys.split():
+            report += "\n## " + key.replace("-", " ").title() + "\n"
+            if key == "creative-briefs":
+                report += (
+                    "See creative-briefs.json for combined scripts and constraints.\n"
+                )
+                continue
+            report += render(views[key]) + "\n"
+        (dest / (title + ".md")).write_text(report)
+    qc = views["quality-control-report"]
+    save(dest / "private" / "review.json", qc["review"])
+    save(dest / "private" / "research-request.json", qc["request"])
+    if result["status"] == "approved":
+        funded = {
+            t["id"]
+            for t in views["creative-testing-matrix"]["tests"]
+            if t["priority_group"] == "first wave"
+        }
+        save(
+            dest / "handoff" / "creative-briefs.json",
+            dict(
+                meta,
+                data={k: v for k, v in views["creative-briefs"].items() if k in funded},
+            ),
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "action", choices=["discover", "match", "assess", "draft", "export"]
+    )
+    for key in ("library", "research", "campaign", "plan", "review", "out"):
+        parser.add_argument("--" + key, type=Path)
+    args = parser.parse_args()
+    library = discover(args.library)
+    if args.action == "discover":
+        print(json.dumps(library, indent=2))
+        return
+    require(args.research and args.campaign, "provide research and campaign")
+    r, c = validate_intake(
+        {"research": read(args.research), "campaign": read(args.campaign)}
+    )
+    if args.action == "match":
+        require(args.plan, "supply concept-review.v2 via --plan")
+        concept = read(args.plan)
+        validate(SCHEMAS / "concept-review.v2.json", concept)
+        print(json.dumps(recommend(library, concept, c["brief"]), indent=2))
+        return
+    if args.action == "assess":
+        print(
+            json.dumps(
+                {"questions": assess(r, c, None), "issues": health(r, c)}, indent=2
+            )
+        )
+        return
+    require(args.plan and args.out, "provide plan and new output directory")
+    review = None
+    if args.action == "export":
+        require(args.review, "provide independent review")
+        review = read(args.review)
+        require(review, "empty review")
+    result = compile_plan(r, c, read(args.plan), library, review)
+    write(result, args.out)
+    print(result["status"], result["views"]["quality-control-report"]["blocks"])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as err:
+        raise SystemExit(str(err))

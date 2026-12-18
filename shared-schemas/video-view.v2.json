@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "video.v2"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "simulation"
+      ]
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "provisional"
+      ]
+    },
+    "data": {
+      "type": [
+        "object",
+        "array"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "project_id",
+    "product_id",
+    "package_id",
+    "fingerprint",
+    "revision",
+    "mode",
+    "status",
+    "data"
+  ],
+  "additionalProperties": false
+}

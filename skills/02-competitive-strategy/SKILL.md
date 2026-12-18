@@ -3,8 +3,10 @@ name: 02-competitive-strategy
 description: "Interpret supplied competitor, pricing, advertising and alternative evidence to identify defensible competitive strategy. Own report 02."
 ---
 
+
+For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Separate observations from interpretation and justify market sizing. Use the v2 plan in place of legacy report instructions below.
 # Competitive intelligence and opportunity matrix
-In agency mode use Repository 0's comparisons. Replace collection steps with a request for the exact missing source, market and observation date. Compare the trade-offs of cost, differentiation and focus for the same buyer. Choose a response only if the product can sustain it at the stated price. Turn observed ad repetition into a testable difference, never a profit estimate.
+In agency mode use Repository 1's comparisons. Replace collection steps with a request for the exact missing source, market and observation date. Compare the trade-offs of cost, differentiation and focus for the same buyer. Choose a response only if the product can sustain it at the stated price. Turn observed ad repetition into a testable difference, never a profit estimate.
 
 
 Compare direct rivals, indirect solutions and the status quo to identify testable differentiation gaps. Own only **competitors, opportunities** in report 02. Leave upstream decisions unchanged.
