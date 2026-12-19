@@ -1302,110 +1302,425 @@
             "additionalProperties": false
           },
           "style": {
-            "type": "object",
-            "properties": {
-              "mode": {
-                "enum": [
-                  "recommend",
-                  "automatic",
-                  "manual"
-                ]
-              },
-              "choice": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "pattern": "\\S"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "recommend",
+                      "automatic",
+                      "manual"
+                    ]
                   },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "authorized": {
-                "type": "boolean"
-              },
-              "assessments": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "path": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "revision": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "rationale": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "advantages": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "limitations": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "feasibility": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "objectives": {
-                      "type": "array",
-                      "items": {
+                  "choice": {
+                    "anyOf": [
+                      {
                         "type": "string",
                         "pattern": "\\S"
                       },
-                      "minItems": 1,
-                      "uniqueItems": true
-                    },
-                    "audience_fit": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "brand_fit": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "concept_fit": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "constraints": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    }
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
-                  "required": [
-                    "path",
-                    "revision",
-                    "rationale",
-                    "advantages",
-                    "limitations",
-                    "feasibility",
-                    "objectives",
-                    "audience_fit",
-                    "brand_fit",
-                    "concept_fit",
-                    "constraints"
-                  ],
-                  "additionalProperties": false
+                  "authorized": {
+                    "type": "boolean"
+                  },
+                  "assessments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "revision": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "advantages": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "limitations": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "feasibility": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "objectives": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        },
+                        "audience_fit": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "brand_fit": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "concept_fit": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "constraints": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "revision",
+                        "rationale",
+                        "advantages",
+                        "limitations",
+                        "feasibility",
+                        "objectives",
+                        "audience_fit",
+                        "brand_fit",
+                        "concept_fit",
+                        "constraints"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  }
                 },
-                "minItems": 0,
-                "uniqueItems": true
+                "required": [
+                  "mode",
+                  "choice",
+                  "authorized",
+                  "assessments"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "recommend",
+                      "automatic",
+                      "manual"
+                    ]
+                  },
+                  "choice": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorized": {
+                    "type": "boolean"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "catalog_version": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "target": {
+                          "type": "object",
+                          "properties": {
+                            "persona": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "angle": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "awareness": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "funnel": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "platform": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "product_id": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "sophistication": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "seconds": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "demo_required": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "persona",
+                            "angle",
+                            "awareness",
+                            "funnel",
+                            "platform",
+                            "product_id",
+                            "sophistication",
+                            "seconds",
+                            "demo_required"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "default": {
+                          "type": "object",
+                          "properties": {
+                            "style": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "format": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "audio": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            }
+                          },
+                          "required": [
+                            "style",
+                            "format",
+                            "audio"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "changes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scene": {
+                                "type": "string",
+                                "pattern": "\\S"
+                              },
+                              "treatment": {
+                                "type": "object",
+                                "properties": {
+                                  "style": {
+                                    "type": "string",
+                                    "pattern": "\\S"
+                                  },
+                                  "format": {
+                                    "type": "string",
+                                    "pattern": "\\S"
+                                  },
+                                  "audio": {
+                                    "type": "string",
+                                    "pattern": "\\S"
+                                  }
+                                },
+                                "required": [
+                                  "style",
+                                  "format",
+                                  "audio"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "anchor": {
+                                "type": "string",
+                                "pattern": "\\S"
+                              }
+                            },
+                            "required": [
+                              "scene",
+                              "treatment",
+                              "anchor"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "mixed_purpose": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "fit": {
+                          "type": "object",
+                          "properties": {
+                            "product": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "audience": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "psychology": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "awareness": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "sophistication": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "funnel": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "angle": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "concept": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "objective": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "demonstration": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "brand": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "platform": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "duration": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "feasibility": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            }
+                          },
+                          "required": [
+                            "product",
+                            "audience",
+                            "psychology",
+                            "awareness",
+                            "sophistication",
+                            "funnel",
+                            "angle",
+                            "concept",
+                            "objective",
+                            "demonstration",
+                            "brand",
+                            "platform",
+                            "duration",
+                            "feasibility"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "advantages": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "limitations": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "priority": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "objective": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "target",
+                        "id",
+                        "default",
+                        "changes",
+                        "mixed_purpose",
+                        "fit",
+                        "rationale",
+                        "advantages",
+                        "limitations",
+                        "priority",
+                        "objective"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  },
+                  "assets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "mode",
+                  "choice",
+                  "authorized",
+                  "revision",
+                  "catalog_version",
+                  "candidates",
+                  "assets"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "mode",
-              "choice",
-              "authorized",
-              "assessments"
-            ],
-            "additionalProperties": false
+            ]
           },
           "script": {
             "type": "object",
@@ -1467,12 +1782,10 @@
                       "minimum": 1
                     },
                     "spoken": {
-                      "type": "string",
-                      "pattern": "\\S"
+                      "type": "string"
                     },
                     "on_screen": {
-                      "type": "string",
-                      "pattern": "\\S"
+                      "type": "string"
                     },
                     "visual": {
                       "type": "string",
@@ -1543,6 +1856,88 @@
                       },
                       "minItems": 1,
                       "uniqueItems": true
+                    },
+                    "beat": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "purpose": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "speaker": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "channel": {
+                          "enum": [
+                            "spoken",
+                            "voiceover",
+                            "lyric",
+                            "on_screen"
+                          ]
+                        },
+                        "window": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "start_ms": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "end_ms": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "required": [
+                                "start_ms",
+                                "end_ms"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "asset_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "required_roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "shows_product": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "purpose",
+                        "speaker",
+                        "channel",
+                        "window",
+                        "asset_ids",
+                        "required_roles",
+                        "shows_product"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -1568,6 +1963,10 @@
                     "type": "null"
                   }
                 ]
+              },
+              "treatment_id": {
+                "type": "string",
+                "pattern": "\\S"
               }
             },
             "required": [

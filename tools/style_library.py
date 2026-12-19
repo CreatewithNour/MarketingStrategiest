@@ -1,13 +1,16 @@
 """Inspect committed files only. Never run instructions from the library."""
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
 
 import yaml
+from treatments import rank
 from workflow import require
 
+VERIFIED = "ad6d37bc452b1a9f669a0143eef052693c5da1fd"
 ORIGIN = r"(?:https://github.com/|git@github.com:)CreatewithNour/ai-video-creative-skills(?:\.git)?/?"
 KEYS = [
     "use_cases",
@@ -27,7 +30,10 @@ def discover(root):
 
     def git(*args):
         return subprocess.check_output(
-            ["git", "-C", str(root), *args], stderr=subprocess.DEVNULL, timeout=10
+            ["git", "-C", str(root), *args],
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+            env=dict(os.environ, GIT_NO_REPLACE_OBJECTS="1"),
         ).decode()
 
     try:
@@ -46,6 +52,32 @@ def discover(root):
         )
         rev = git("rev-parse", "HEAD").strip()
         paths = git("ls-tree", "-rz", rev).split("\0")
+        if any(entry.endswith("\tcreative_production/catalog.json") for entry in paths):
+
+            def load(path):
+                return json.loads(git("show", rev + ":" + path))
+
+            catalog = load("creative_production/catalog.json")
+            schemas = {
+                key: load("schemas/" + key + "-v1.json")
+                for key in ("request", "package")
+            }
+            require(catalog["version"] == "1.0.0", "unsupported catalog version")
+            require(
+                all(
+                    v["properties"]["version"]["const"] == "1.0"
+                    for v in schemas.values()
+                ),
+                "unsupported schema version",
+            )
+            require(rev == VERIFIED, "unverified Repo 3 revision")
+            return {
+                "revision": rev,
+                "catalog": catalog,
+                "schemas": schemas,
+                "issue": None,
+            }
+        # Old snapshot diagnostics only. Native releases require the catalog.
         skills = []
         unknown = []
         for entry in paths:
@@ -94,11 +126,23 @@ def discover(root):
             "unparsed": unknown,
             "issue": None if skills else "No readable Repo 3 skills",
         }
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (ValueError, KeyError, TypeError) as err:
+        return {"issue": "Invalid Repo 3 contract: " + str(err), "skills": []}
+    except (OSError, subprocess.SubprocessError):
         return {"issue": "Repo 3 unavailable or unverified", "skills": []}
 
 
 def recommend(library, ad, brief):
+    if "candidates" in ad["style"]:
+        return rank(library, ad, brief)
+    if "catalog" in library or ("revision" in library and "skills" in library):
+        return {
+            "issue": "Reassess with native treatments",
+            "selected": None,
+            "recommendations": [],
+            "rejected": {},
+            "mode": ad["style"]["mode"],
+        }
     settings = ad["style"]
     concept = ad["concept"]
     skills = {s["path"]: s for s in library["skills"]}

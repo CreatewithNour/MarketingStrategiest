@@ -18,6 +18,7 @@ from intake import (
     require_decision,
     validate_intake,
 )
+from production import produce
 from style_library import discover, recommend
 from video_contracts import CHECKS
 from workflow import digest, index, read, require, validate
@@ -157,9 +158,18 @@ def assess(r, c, p):
 def script_check(ad, r, c, facts, persona):
     script = ad["script"]
     scenes = script["scenes"]
+    if "candidates" not in ad["style"]:
+        require(
+            all(s["spoken"].strip() and s["on_screen"].strip() for s in scenes),
+            "incomplete legacy scene",
+        )
     require(
         sum(s["seconds"] for s in scenes) == ad["concept"]["seconds"],
         "duration mismatch",
+    )
+    require(
+        all(scene["spoken"].strip() or scene["on_screen"].strip() for scene in scenes),
+        "empty scene",
     )
     require(
         script["hook"] in (scenes[0]["spoken"], scenes[0]["on_screen"]),
@@ -356,10 +366,27 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
             for k in support
         ):
             blocks.append(key + " proof differs from angle")
-        style = recommend(library, ad, brief)
+        target = {
+            "persona": person["id"],
+            "angle": a["id"],
+            "awareness": row["awareness"],
+            "funnel": row["funnel"],
+            "sophistication": market["sophistication"],
+        }
+        style = recommend(library, dict(ad, strategic_context=target), brief)
         if style["issue"]:
             blocks.append(key + " " + style["issue"])
-        if (
+            if style["rejected"]:
+                blocks.append(key + " " + str(style["rejected"]))
+        native = "candidates" in ad["style"]
+        if native:
+            if (
+                not style["selected"]
+                or script.get("treatment_id") != style["selected"]["id"]
+                or script["style_path"] is not None
+            ):
+                blocks.append(key + " requires treatment adaptation")
+        elif (
             not style["selected"]
             or script["style_path"] != style["selected"]["skill"]["path"]
         ):
@@ -465,6 +492,8 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
             destination=c["product_url"],
             language=c["language"],
         )
+        if native:
+            views["creative-briefs"][key]["assets"] = ad["style"]["assets"]
         check_reuse(views["creative-briefs"][key], r["voice"], support, ad["quotes"])
     views["creative-testing-matrix"] = {
         "mode": p["mode"],
@@ -540,7 +569,14 @@ def render(data, level=0):
     return "Unknown" if data is None else str(data)
 
 
-def write(result, dest):
+def write(result, dest, library=None, root=None, rehearse=False):
+    if root:
+        require(
+            not dest.resolve().is_relative_to(Path(root).resolve()),
+            "cannot write into Repo 3",
+        )
+    if rehearse:
+        require(result["mode"] == "simulation", "simulation only")
     dest.mkdir(parents=True, exist_ok=False)
     save(dest / "master-marketing-strategy.json", result)
     meta = {
@@ -591,7 +627,9 @@ def write(result, dest):
     save(dest / "private" / "original-voice.json", result["research"]["voice"])
     save(dest / "private" / "review.json", qc["review"])
     save(dest / "private" / "research-request.json", qc["request"])
-    if result["status"] == "approved":
+    if rehearse or (result["status"] == "approved" and library is not None):
+        produce(result, library, root, dest / ("simulation" if rehearse else "handoff"))
+    elif result["status"] == "approved":
         funded = {
             t["id"]
             for t in views["creative-testing-matrix"]["tests"]
@@ -608,7 +646,16 @@ def write(result, dest):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "action", choices=["discover", "match", "assess", "draft", "export", "feedback"]
+        "action",
+        choices=[
+            "discover",
+            "match",
+            "assess",
+            "draft",
+            "export",
+            "feedback",
+            "rehearse",
+        ],
     )
     parser.add_argument("--project-id")
     for key in (
@@ -654,12 +701,14 @@ def main():
         return
     require(args.plan and args.out, "provide plan and new output directory")
     review = None
+    if args.action in ("export", "rehearse"):
+        require("catalog" in library, "verified Repo 3 checkout required")
     if args.action == "export":
         require(args.review, "provide independent review")
         review = read(args.review)
         require(review, "empty review")
     result = compile_plan(r, c, read(args.plan), library, review, previous, packet)
-    write(result, args.out)
+    write(result, args.out, library, args.library, args.action == "rehearse")
     print(result["status"], result["views"]["quality-control-report"]["blocks"])
 
 

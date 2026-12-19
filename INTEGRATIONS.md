@@ -6,7 +6,7 @@ Repo 1 supplies research and descriptive analysis. Repo 2 interprets evidence, s
 
 For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
 
-These are proposed v1 file interfaces. During the audit, ai-market-research had no published branch and ai-video-creative-skills had only a license. Interoperability has been exercised against local schemas and fixtures. Verify the same files in each external repository when implementations exist. No credentials or network calls are needed here.
+These legacy v1 interfaces support local projects. See [production integration](PRODUCTION.md) for executable video handoff. No credentials or network calls are needed here.
 
 ## Repository 1 → MarketingStrategiest
 
@@ -27,17 +27,17 @@ Use [scenario inputs](shared-schemas/offer-scenario.v1.json) for financial calcu
 
 The private intake is stored as a single intake.json. Refresh preserves the previous intake in history. Normalized findings, scoped packet context and review snapshots also contain restricted data. Manage retention, consent withdrawal, backup and access controls across all copies. A local digest detects changes and offers no proof of identity. Never commit private projects. No software check can detect all paraphrases, short quotations, misleading visual implications or confidential information embedded in free text.
 
-## MarketingStrategiest → Repository 3
+## Legacy local packages
 
 The independent [quality review](shared-schemas/quality-review.v1.json) is bound to the intake and final accepted snapshot including parent hashes. All 16 checks must pass. Any revision requires a matching review. A dated, sourced policy finding is required in live mode. Document current policy and high-risk human decisions in the private review. A pass permits creative development only.
 
 [creative-package.v1.json](shared-schemas/creative-package.v1.json) is authoritative. Each ad resolves the selected persona, objections, position, mechanism, authorized offer and claims, angle, message, concept, hook, scoped proof, test, copy, voice IDs and supporting evidence IDs. Video beats contain time, action, voice and text. Images carry headline, visual hook and supporting language. An optional ordered cards array describes a carousel. The accompanying creative-brief.md is for people.
 
-Consumer checklist for Repository 3:
+Legacy creative review checklist:
 
 1. Validate the schema version, simulation flag, scope and review fingerprint before ingesting assets. Reject an unknown version. Never release a simulation.
 2. Keep the product, asset, claim, offer, test and source IDs unchanged. Request clarification if evidence expires or a proof moment cannot be shown.
 3. Own detailed styling, shot composition, audio, imagery, motion and editing. Do not invent endorsements, new benefits or new commercial terms. Return script changes to the writer for review.
 4. The sender excludes raw evidence, internal financial scenarios, reviewer notes and detailed camera and editing instructions by field selection. Manually inspect free text and permissions before sharing externally.
 
-The proposed [v2 creative brief contract](shared-schemas/creative-briefs.v2.json) covers the approved local handoff. Its scope is creative development only. No rights to publish, spend or make financial commitments are granted.
+The [v2 brief](shared-schemas/creative-briefs.v2.json) remains available for legacy local records. The [native Repo 3 workflow](PRODUCTION.md) uses the upstream request and package schemas directly. All exports are for creative development only.

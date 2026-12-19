@@ -1,0 +1,740 @@
+{
+  "version": "video.v2",
+  "project_id": "fold-exercise",
+  "author": "exercise writer",
+  "source_ids": {},
+  "mode": "explore",
+  "budget": 160,
+  "cost_per_test": 80,
+  "currency": "USD",
+  "strategy": {
+    "product-strategy": {
+      "classification": "Problem-solving hypothesis",
+      "discovery": "Desk sample",
+      "fit": "Test whether raising a card reduces searching",
+      "strengths": "Visible slot",
+      "limitations": "Dry card only",
+      "feature": "Angled slot",
+      "benefit": "Holds the example upright",
+      "outcome": "Read the next step",
+      "usp": "A dedicated place for one recipe card",
+      "mechanism": "Gravity seats card in slot",
+      "validation_test": "Observe meal prep and compare paid orders",
+      "scorecard": {
+        "demand": {
+          "rating": "unknown",
+          "reason": "What observed data supports demand?",
+          "evidence": []
+        },
+        "need": {
+          "rating": "unknown",
+          "reason": "What observed data supports need?",
+          "evidence": []
+        },
+        "competition": {
+          "rating": "unknown",
+          "reason": "What observed data supports competition?",
+          "evidence": []
+        },
+        "differentiation": {
+          "rating": "unknown",
+          "reason": "What observed data supports differentiation?",
+          "evidence": []
+        },
+        "profitability": {
+          "rating": "unknown",
+          "reason": "What observed data supports profitability?",
+          "evidence": []
+        },
+        "advertising": {
+          "rating": "mixed",
+          "reason": "Insertion visible, fit limited to the example",
+          "evidence": [
+            "F-slot"
+          ]
+        },
+        "scalability": {
+          "rating": "unknown",
+          "reason": "What observed data supports scalability?",
+          "evidence": []
+        }
+      },
+      "decision": "research",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "market-strategy": {
+      "observations": "Simulated clip pitch",
+      "alternatives": "Clip or jar",
+      "interpretation": "Test simpler handling",
+      "segments": "Home bakers",
+      "maturity": "Unknown, stage 1 is provisional",
+      "gaps": "Card fit information",
+      "swot": "Visible fit, narrow use, other cards untested, substitutes",
+      "competition": "Jar is already available",
+      "ad_analysis": "Clip demo sells visibility",
+      "mass_desire": "Keep the next step in view",
+      "sizing": null,
+      "sophistication": 1,
+      "evidence": [
+        "F-direct",
+        "F-sub",
+        "F-cook"
+      ]
+    },
+    "customer-personas": [
+      {
+        "id": "cook",
+        "segment": "Paper recipe users",
+        "job": "Find next instruction",
+        "targeting": "Observe solo prep first",
+        "pain": "Covered recipe",
+        "desire": "See next line",
+        "motivation": "Keep cooking",
+        "trigger": "Hands occupied",
+        "objection": "Will it fit?",
+        "belief": "A jar may do",
+        "criteria": "Size and stability",
+        "awareness_signal": "Noticed a hidden line",
+        "priority": 1,
+        "voice": [],
+        "evidence": [
+          "F-cook"
+        ]
+      }
+    ],
+    "customer-psychology": [
+      {
+        "persona": "cook",
+        "frustration": "Lost place",
+        "fears": "Wrong step",
+        "needs": "Read while mixing",
+        "failed_attempts": "Utensil covers card",
+        "before": "Searching",
+        "after": "Looking up",
+        "decision_journey": "Notice, check fit, decide",
+        "emotions": "Relief",
+        "rational": "Read dimensions",
+        "social": "Shared use unverified",
+        "willingness_to_pay": "Unknown",
+        "belief_shift": "From any prop to checking actual fit",
+        "evidence": [
+          "F-cook"
+        ]
+      }
+    ],
+    "brand-strategy": {
+      "purpose": "Make recipes easy to follow",
+      "promise": "Show exact fit",
+      "personality": "Warm",
+      "tone": "Plain English",
+      "story": "Find the next step",
+      "identity": "Cream and ink",
+      "experience": "Show exclusions early",
+      "messaging": "Say card size every time",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "positioning-strategy": {
+      "category": "Kitchen accessories",
+      "best_fit": "Paper recipe users",
+      "alternatives": "Jar",
+      "difference": "Dedicated slot",
+      "primary_benefit": "Card upright",
+      "value": "See next step",
+      "reason_to_believe": "Show insertion",
+      "mix": "Rail, price pending, product page, Instagram",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "offer-strategy": {
+      "value": "Single rail",
+      "friction": "Fit uncertainty",
+      "risk": "Card excluded",
+      "proposals": "Test a dimension guide",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "pricing-strategy": {
+      "basis": "Await costs",
+      "alternatives": "Compare with stands after research",
+      "assumptions": "No known willingness to pay",
+      "cost_authority": "Unconfirmed",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "awareness-matrix": [
+      {
+        "id": "M1",
+        "persona": "cook",
+        "signal": "Looking for lost line",
+        "message": "Show a clear card",
+        "hook": "Where did it go?",
+        "proof": "Demonstrate exact fit",
+        "offer": "One rail only. Card not included.",
+        "awareness": "problem",
+        "funnel": "TOFU",
+        "evidence": [
+          "F-slot",
+          "F-cook"
+        ]
+      }
+    ],
+    "funnel-strategy": {
+      "journey": "Discover to fit check",
+      "next_action": "See dimensions",
+      "retention": "Send usage instructions",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "messaging-strategy": {
+      "hierarchy": "Situation then fit",
+      "reasons": "Visible support",
+      "objections": "Show size",
+      "vocabulary": "Next step is provisional language",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "marketing-angles": [
+      {
+        "id": "A1",
+        "row": "M1",
+        "need": "Lost line",
+        "motivation": "Keep cooking",
+        "promise": "Stand this card upright",
+        "reason_to_believe": "Visible insertion",
+        "rationale": "Check fit first",
+        "limitations": "Dry sample only",
+        "big_idea": "Where did the next step go?",
+        "priority": 1,
+        "evidence": [
+          "F-slot",
+          "F-cook"
+        ]
+      }
+    ]
+  },
+  "ads": [
+    {
+      "id": "C1",
+      "angle": "A1",
+      "concept": {
+        "idea": "Reveal the hidden line",
+        "format": "Product demonstration",
+        "visual_hook": "Card under spoon",
+        "emotion": "Recognition",
+        "demonstration": "Insert dry 4 × 6 inch card",
+        "ratio": "9:16",
+        "constraints": "Level surface",
+        "demo_required": true,
+        "seconds": 15
+      },
+      "frameworks": {
+        "selected": [
+          "FBO",
+          "Open loops"
+        ],
+        "rejected": "PAS",
+        "rationale": "Show the answer early without amplifying distress",
+        "context": {
+          "product": "Visible slot",
+          "persona": "Solo cook",
+          "psychology": "Fit uncertainty",
+          "awareness": "Problem recognized",
+          "sophistication": "Simple benefit pending research",
+          "funnel": "First visit",
+          "angle": "Find the line",
+          "objective": "Visit for fit",
+          "evidence": "Fixture only",
+          "objection": "Show dry card",
+          "offer": "Rail alone",
+          "platform": "Muted Instagram",
+          "concept": "Reveal",
+          "format": "Demonstration",
+          "duration": "15 seconds for three beats"
+        }
+      },
+      "style": {
+        "mode": "recommend",
+        "authorized": true,
+        "choice": "direct",
+        "revision": "ad6d37bc452b1a9f669a0143eef052693c5da1fd",
+        "catalog_version": "1.0.0",
+        "candidates": [
+          {
+            "id": "direct",
+            "default": {
+              "style": "product-insert",
+              "format": "product-demo",
+              "audio": "separate-voiceover"
+            },
+            "changes": [],
+            "mixed_purpose": null,
+            "fit": {
+              "product": "Insertion in the angled slot is the entire mechanism.",
+              "audience": "Solo cooks need a clear view while mixing.",
+              "psychology": "Reduce uncertainty by showing the card size.",
+              "awareness": "Open on a familiar problem, then name the size.",
+              "sophistication": "Provisional stage one supports a plain demonstration.",
+              "funnel": "TOFU, invite a fit check.",
+              "angle": "Keep the next line in sight.",
+              "concept": "Reveal the line and stand the card up.",
+              "objective": "Qualify visits with dimensions before the click.",
+              "demonstration": "Show only the dry four by six example.",
+              "brand": "Use plain language and avoid urgency.",
+              "platform": "Vertical Instagram with a readable silent summary.",
+              "duration": "Three seconds for recognition, seven for proof and five for terms.",
+              "feasibility": "The same tabletop and approved exercise reference cover all three beats."
+            },
+            "rationale": "Stay on the card so viewers can judge fit without a distraction.",
+            "advantages": "Product remains visible throughout.",
+            "limitations": "Only the pictured card size is demonstrated.",
+            "priority": 1,
+            "objective": "Qualified product detail visits leading to orders",
+            "target": {
+              "persona": "cook",
+              "angle": "A1",
+              "awareness": "problem",
+              "funnel": "TOFU",
+              "sophistication": 1,
+              "platform": "Instagram",
+              "product_id": "PR-Fold",
+              "seconds": 15,
+              "demo_required": true
+            }
+          }
+        ],
+        "assets": [
+          {
+            "id": "rail",
+            "role": "product",
+            "ref": "synthetic/fold/rail",
+            "version": "1",
+            "rights": "approved"
+          }
+        ]
+      },
+      "script": {
+        "title": "The next step",
+        "hook": "Where did the next step go?",
+        "message": "Card upright",
+        "progression": "Lost line to visible line",
+        "benefit": "Supports this card",
+        "outcome": "Review next step",
+        "proof": "Dry card insertion",
+        "objection": "Only pictured size",
+        "cta": "Check the fit",
+        "offer": "One rail only. Card not included.",
+        "scenes": [
+          {
+            "seconds": 3,
+            "spoken": "Where did the next step go?",
+            "on_screen": "Where did the next step go?",
+            "visual": "Spoon covers line",
+            "psychology": {
+              "goals": [
+                "attention",
+                "curiosity",
+                "connection"
+              ],
+              "before": "Cooking",
+              "after": "Line lost",
+              "retention": "Find the line",
+              "payoff_scene": 2
+            },
+            "evidence": [
+              "F-cook"
+            ],
+            "beat": {
+              "id": "question",
+              "purpose": "Recognize the covered line",
+              "speaker": "cook",
+              "channel": "voiceover",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          },
+          {
+            "seconds": 7,
+            "spoken": "Here it is. This dry four by six card stands in the slot.",
+            "on_screen": "Dry 4 × 6 inch card",
+            "visual": "Uncover line and insert card upright",
+            "psychology": {
+              "goals": [
+                "understanding",
+                "trust"
+              ],
+              "before": "Unsure of fit",
+              "after": "Sees exact example",
+              "retention": "Check inclusions",
+              "payoff_scene": null
+            },
+            "evidence": [
+              "F-slot"
+            ],
+            "beat": {
+              "id": "proof",
+              "purpose": "Resolve the fit question with the exact dry card",
+              "speaker": "cook",
+              "channel": "voiceover",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          },
+          {
+            "seconds": 5,
+            "spoken": "One rail only. Card not included.",
+            "on_screen": "Check the fit",
+            "visual": "Show rail separately",
+            "psychology": {
+              "goals": [
+                "value",
+                "action"
+              ],
+              "before": "Interested",
+              "after": "Ready to check",
+              "retention": "Confirm fit",
+              "payoff_scene": null
+            },
+            "evidence": [
+              "F-slot"
+            ],
+            "beat": {
+              "id": "close",
+              "purpose": "Clarify what is included and invite a fit check",
+              "speaker": "cook",
+              "channel": "voiceover",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          }
+        ],
+        "style_path": null,
+        "treatment_id": "direct"
+      },
+      "copy": {
+        "primary": "Find the next line. One rail only. Card not included.",
+        "headline": "See the slot",
+        "description": "Dry 4 × 6 inch example",
+        "short": "Check this card size",
+        "long": "See how the slot holds this dry card upright. One rail only. Card not included.",
+        "cta": "Check the fit"
+      },
+      "test": {
+        "hypothesis": "Fit proof increases qualified visits",
+        "variable": "Opening",
+        "control": "Plain product lead",
+        "metric": "Qualified visit rate",
+        "success": "Above control at prespecified sample",
+        "stop": "Stop at spending cap",
+        "iteration": "Test objection first",
+        "fatigue": "Compare matched weekly cohorts",
+        "priority": 1,
+        "prior_result": null
+      },
+      "quotes": [],
+      "claims": [
+        {
+          "wording": "This dry four by six card stands in the slot.",
+          "proof": "F-slot",
+          "limit": "Only the pictured card on a level worktop."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "angle": "A1",
+      "concept": {
+        "idea": "A cook asks about fit, pauses for proof and returns with the inclusion reminder.",
+        "format": "Cook-led demonstration",
+        "visual_hook": "Card under spoon",
+        "emotion": "Recognition",
+        "demonstration": "Insert dry 4 × 6 inch card",
+        "ratio": "9:16",
+        "constraints": "Level surface",
+        "demo_required": true,
+        "seconds": 15
+      },
+      "frameworks": {
+        "selected": [
+          "FBO",
+          "Open loops"
+        ],
+        "rejected": "PAS",
+        "rationale": "Show the answer early without amplifying distress",
+        "context": {
+          "product": "Visible slot",
+          "persona": "Solo cook",
+          "psychology": "Fit uncertainty",
+          "awareness": "Problem recognized",
+          "sophistication": "Simple benefit pending research",
+          "funnel": "First visit",
+          "angle": "Find the line",
+          "objective": "Visit for fit",
+          "evidence": "Fixture only",
+          "objection": "Show dry card",
+          "offer": "Rail alone",
+          "platform": "Muted Instagram",
+          "concept": "Reveal",
+          "format": "Demonstration",
+          "duration": "15 seconds for three beats"
+        }
+      },
+      "style": {
+        "mode": "automatic",
+        "authorized": true,
+        "choice": null,
+        "revision": "ad6d37bc452b1a9f669a0143eef052693c5da1fd",
+        "catalog_version": "1.0.0",
+        "candidates": [
+          {
+            "id": "cook-proof",
+            "default": {
+              "style": "phone-ugc",
+              "format": "ugc",
+              "audio": "native-dialogue"
+            },
+            "changes": [
+              {
+                "scene": "proof",
+                "treatment": {
+                  "style": "product-insert",
+                  "format": "product-demo",
+                  "audio": "separate-voiceover"
+                },
+                "anchor": "Carry the same recipe card and answer the cook's question."
+              },
+              {
+                "scene": "close",
+                "treatment": {
+                  "style": "phone-ugc",
+                  "format": "ugc",
+                  "audio": "native-dialogue"
+                },
+                "anchor": "Return to the cook holding the same rail."
+              }
+            ],
+            "mixed_purpose": "Isolate the slot during proof, then return to the same cook for exclusions.",
+            "fit": {
+              "product": "Insertion in the angled slot is the entire mechanism.",
+              "audience": "Solo cooks need a clear view while mixing.",
+              "psychology": "Reduce uncertainty by showing the card size.",
+              "awareness": "Open on a familiar problem, then name the size.",
+              "sophistication": "Provisional stage one supports a plain demonstration.",
+              "funnel": "TOFU, invite a fit check.",
+              "angle": "Keep the next line in sight.",
+              "concept": "Cook introduces the missing step, shows fit and returns.",
+              "objective": "Qualify visits with dimensions before the click.",
+              "demonstration": "Show only the dry four by six example.",
+              "brand": "Use plain language and avoid urgency.",
+              "platform": "Vertical Instagram with a readable silent summary.",
+              "duration": "Three seconds for recognition, seven for proof and five for terms.",
+              "feasibility": "One cook can supply both dialogue and voice-over on the same tabletop."
+            },
+            "rationale": "Use a relatable question to introduce the problem and a product insert to resolve doubt.",
+            "advantages": "Separates the decision from the demonstration.",
+            "limitations": "Requires consistent product reference and speaker across returns.",
+            "priority": 1,
+            "objective": "Qualified product detail visits leading to orders",
+            "target": {
+              "persona": "cook",
+              "angle": "A1",
+              "awareness": "problem",
+              "funnel": "TOFU",
+              "sophistication": 1,
+              "platform": "Instagram",
+              "product_id": "PR-Fold",
+              "seconds": 15,
+              "demo_required": true
+            }
+          }
+        ],
+        "assets": [
+          {
+            "id": "rail",
+            "role": "product",
+            "ref": "synthetic/fold/rail",
+            "version": "1",
+            "rights": "approved"
+          }
+        ]
+      },
+      "script": {
+        "title": "The cook checks the fit",
+        "hook": "Where did the next step go?",
+        "message": "Card upright",
+        "progression": "Lost line to visible line",
+        "benefit": "Supports this card",
+        "outcome": "Review next step",
+        "proof": "Dry card insertion",
+        "objection": "Only pictured size",
+        "cta": "Check the fit",
+        "offer": "One rail only. Card not included.",
+        "scenes": [
+          {
+            "seconds": 3,
+            "spoken": "Where did the next step go?",
+            "on_screen": "Where did the next step go?",
+            "visual": "Spoon covers line",
+            "psychology": {
+              "goals": [
+                "attention",
+                "curiosity",
+                "connection"
+              ],
+              "before": "Cooking",
+              "after": "Line lost",
+              "retention": "Find the line",
+              "payoff_scene": 2
+            },
+            "evidence": [
+              "F-cook"
+            ],
+            "beat": {
+              "id": "question",
+              "purpose": "Recognize the covered line",
+              "speaker": "cook",
+              "channel": "spoken",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          },
+          {
+            "seconds": 7,
+            "spoken": "Here it is. This dry four by six card stands in the slot.",
+            "on_screen": "Dry 4 × 6 inch card",
+            "visual": "Uncover line and insert card upright",
+            "psychology": {
+              "goals": [
+                "understanding",
+                "trust"
+              ],
+              "before": "Unsure of fit",
+              "after": "Sees exact example",
+              "retention": "Check inclusions",
+              "payoff_scene": null
+            },
+            "evidence": [
+              "F-slot"
+            ],
+            "beat": {
+              "id": "proof",
+              "purpose": "Resolve the fit question with the exact dry card",
+              "speaker": "cook",
+              "channel": "voiceover",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          },
+          {
+            "seconds": 5,
+            "spoken": "One rail only. Card not included.",
+            "on_screen": "Check the fit",
+            "visual": "Show rail separately",
+            "psychology": {
+              "goals": [
+                "value",
+                "action"
+              ],
+              "before": "Interested",
+              "after": "Ready to check",
+              "retention": "Confirm fit",
+              "payoff_scene": null
+            },
+            "evidence": [
+              "F-slot"
+            ],
+            "beat": {
+              "id": "close",
+              "purpose": "Clarify what is included and invite a fit check",
+              "speaker": "cook",
+              "channel": "spoken",
+              "window": null,
+              "asset_ids": [
+                "rail"
+              ],
+              "required_roles": [
+                "product"
+              ],
+              "shows_product": true
+            }
+          }
+        ],
+        "style_path": null,
+        "treatment_id": "cook-proof"
+      },
+      "copy": {
+        "primary": "Find the next line. One rail only. Card not included.",
+        "headline": "See the slot",
+        "description": "Dry 4 × 6 inch example",
+        "short": "Check this card size",
+        "long": "See how the slot holds this dry card upright. One rail only. Card not included.",
+        "cta": "Check the fit"
+      },
+      "test": {
+        "hypothesis": "A cook's question followed by isolated proof improves fit-check visits.",
+        "variable": "Presentation of the proof",
+        "control": "Plain product lead",
+        "metric": "Qualified visit rate",
+        "success": "Above control at prespecified sample",
+        "stop": "Stop at spending cap",
+        "iteration": "Test objection first",
+        "fatigue": "Compare matched weekly cohorts",
+        "priority": 2,
+        "prior_result": null
+      },
+      "quotes": [],
+      "claims": [
+        {
+          "wording": "This dry four by six card stands in the slot.",
+          "proof": "F-slot",
+          "limit": "Only the pictured card on a level worktop."
+        }
+      ]
+    }
+  ]
+}

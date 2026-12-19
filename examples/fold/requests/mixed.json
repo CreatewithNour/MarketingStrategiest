@@ -1,0 +1,275 @@
+{
+  "version": "1.0",
+  "approved_brief": {
+    "id": "C2",
+    "version": "1",
+    "approval_ref": "simulation-only:4c51eab60bde8568b324ad82e1a21db8180a5121519c09459c0eb0a87542bded",
+    "persona": "Paper recipe users",
+    "awareness_level": "problem",
+    "angle": "Stand this card upright",
+    "concept": "A cook asks about fit, pauses for proof and returns with the inclusion reminder.",
+    "positioning": "See next step",
+    "message": "Card upright",
+    "offer": "One rail only. Card not included.",
+    "cta": "Check the fit",
+    "claims": [
+      {
+        "id": "claim-1",
+        "text": "This dry four by six card stands in the slot."
+      }
+    ],
+    "script": [
+      {
+        "id": "question-spoken",
+        "text": "Where did the next step go?",
+        "channel": "spoken",
+        "speaker": "cook",
+        "claim_ids": []
+      },
+      {
+        "id": "question-on_screen",
+        "text": "Where did the next step go?",
+        "channel": "on_screen",
+        "speaker": "screen",
+        "claim_ids": []
+      },
+      {
+        "id": "proof-spoken",
+        "text": "Here it is. This dry four by six card stands in the slot.",
+        "channel": "voiceover",
+        "speaker": "cook",
+        "claim_ids": [
+          "claim-1"
+        ]
+      },
+      {
+        "id": "proof-on_screen",
+        "text": "Dry 4 × 6 inch card",
+        "channel": "on_screen",
+        "speaker": "screen",
+        "claim_ids": []
+      },
+      {
+        "id": "close-spoken",
+        "text": "One rail only. Card not included.",
+        "channel": "spoken",
+        "speaker": "cook",
+        "claim_ids": []
+      },
+      {
+        "id": "close-on_screen",
+        "text": "Check the fit",
+        "channel": "on_screen",
+        "speaker": "screen",
+        "claim_ids": []
+      }
+    ],
+    "product": {
+      "product_id": "PR-Fold",
+      "mode": "simulation",
+      "product": "Fold recipe rail",
+      "raw_information": "Illustrative desk sample. One wood block with a slanted slot and small footprint. Card supplied by cook.",
+      "market": "United States, English",
+      "category": "Kitchen accessories",
+      "platform": "Instagram",
+      "objective": "Qualified product detail visits leading to orders",
+      "brand": "Warm, plain English. Cream and ink. No urgency.",
+      "production": "One tabletop, adult hands, phone, blank unbranded kitchen, original recipe card. Vertical video and feed still.",
+      "constraints": "Simulation only. No live rights, legal or placement approval. No comparative, durability or splash claims."
+    },
+    "product_id": "PR-Fold",
+    "product_url": "https://example.invalid/fold",
+    "project_id": "fold-exercise",
+    "brand": {
+      "purpose": "Make recipes easy to follow",
+      "promise": "Show exact fit",
+      "personality": "Warm",
+      "tone": "Plain English",
+      "story": "Find the next step",
+      "identity": "Cream and ink",
+      "experience": "Show exclusions early",
+      "messaging": "Say card size every time",
+      "evidence": [
+        "F-slot",
+        "F-cook"
+      ]
+    },
+    "claim_support": [
+      {
+        "wording": "This dry four by six card stands in the slot.",
+        "proof": "F-slot",
+        "limit": "Only the pictured card on a level worktop."
+      }
+    ],
+    "customer_language_ids": [],
+    "external_copy": {
+      "primary": "Find the next line. One rail only. Card not included.",
+      "headline": "See the slot",
+      "description": "Dry 4 × 6 inch example",
+      "short": "Check this card size",
+      "long": "See how the slot holds this dry card upright. One rail only. Card not included.",
+      "cta": "Check the fit"
+    },
+    "offer_id": "O-base",
+    "treatment_id": "cook-proof",
+    "catalog_version": "1.0.0",
+    "catalog_revision": "ad6d37bc452b1a9f669a0143eef052693c5da1fd",
+    "product_details": {
+      "feature": "Angled slot",
+      "mechanism": "Gravity seats card in slot",
+      "benefit": "Holds the example upright",
+      "outcome": "Read the next step",
+      "limitations": "Dry card only"
+    },
+    "script_title": "The cook checks the fit",
+    "scene_requirements": [
+      {
+        "scene_id": "question",
+        "psychology": {
+          "goals": [
+            "attention",
+            "curiosity",
+            "connection"
+          ],
+          "before": "Cooking",
+          "after": "Line lost",
+          "retention": "Find the line",
+          "payoff_scene": 2
+        }
+      },
+      {
+        "scene_id": "proof",
+        "psychology": {
+          "goals": [
+            "understanding",
+            "trust"
+          ],
+          "before": "Unsure of fit",
+          "after": "Sees exact example",
+          "retention": "Check inclusions",
+          "payoff_scene": null
+        }
+      },
+      {
+        "scene_id": "close",
+        "psychology": {
+          "goals": [
+            "value",
+            "action"
+          ],
+          "before": "Interested",
+          "after": "Ready to check",
+          "retention": "Confirm fit",
+          "payoff_scene": null
+        }
+      }
+    ],
+    "demonstration": "Insert dry 4 × 6 inch card",
+    "asset_registry": [
+      {
+        "id": "rail",
+        "role": "product",
+        "ref": "synthetic/fold/rail",
+        "version": "1",
+        "rights": "approved"
+      }
+    ],
+    "script_details": {
+      "hook": "Where did the next step go?",
+      "progression": "Lost line to visible line",
+      "benefit": "Supports this card",
+      "outcome": "Review next step",
+      "proof": "Dry card insertion",
+      "objection": "Only pictured size"
+    },
+    "mixed_purpose": "Isolate the slot during proof, then return to the same cook for exclusions."
+  },
+  "delivery": {
+    "duration_ms": 15000,
+    "language": "en-US",
+    "aspect_ratio": "9:16",
+    "channel": "Instagram"
+  },
+  "treatment": {
+    "style": "phone-ugc",
+    "format": "ugc",
+    "audio": "native-dialogue"
+  },
+  "assets": [
+    {
+      "id": "rail",
+      "role": "product",
+      "ref": "synthetic/fold/rail",
+      "version": "1",
+      "rights": "approved"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-question",
+      "scene_id": "question",
+      "purpose": "Recognize the covered line",
+      "action": "Spoon covers line",
+      "duration_ms": 3000,
+      "cue_ids": [
+        "question-spoken",
+        "question-on_screen"
+      ],
+      "asset_ids": [
+        "rail"
+      ],
+      "required_roles": [
+        "product"
+      ],
+      "shows_product": true
+    },
+    {
+      "id": "shot-proof",
+      "scene_id": "proof",
+      "purpose": "Resolve the fit question with the exact dry card",
+      "action": "Uncover line and insert card upright",
+      "duration_ms": 7000,
+      "cue_ids": [
+        "proof-spoken",
+        "proof-on_screen"
+      ],
+      "asset_ids": [
+        "rail"
+      ],
+      "required_roles": [
+        "product"
+      ],
+      "shows_product": true,
+      "treatment": {
+        "style": "product-insert",
+        "format": "product-demo",
+        "audio": "separate-voiceover"
+      },
+      "transition_anchor": "Carry the same recipe card and answer the cook's question."
+    },
+    {
+      "id": "shot-close",
+      "scene_id": "close",
+      "purpose": "Clarify what is included and invite a fit check",
+      "action": "Show rail separately",
+      "duration_ms": 5000,
+      "cue_ids": [
+        "close-spoken",
+        "close-on_screen"
+      ],
+      "asset_ids": [
+        "rail"
+      ],
+      "required_roles": [
+        "product"
+      ],
+      "shows_product": true,
+      "treatment": {
+        "style": "phone-ugc",
+        "format": "ugc",
+        "audio": "native-dialogue"
+      },
+      "transition_anchor": "Return to the cook holding the same rail."
+    }
+  ]
+}

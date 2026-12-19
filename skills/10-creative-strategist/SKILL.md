@@ -4,6 +4,8 @@ description: "Develop strategically distinct concepts, formats and testable comm
 ---
 
 
+Follow the [native production guide](../../PRODUCTION.md) for video integration. Rank complete visual style, advertising format and audio route combinations. Explain fit and limits for each candidate. Require a clear reason and anchored transitions for a mix. Verify the selected treatment at draft and export.
+
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Rank concepts and verify Repo 3 feasibility before scripting. Use the v2 plan in place of legacy report instructions below.
 # Creative concept matrix
 

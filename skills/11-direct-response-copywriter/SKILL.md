@@ -4,6 +4,8 @@ description: "Write customer-led direct response video scripts, image copy, caro
 ---
 
 
+Follow the [native production guide](../../PRODUCTION.md) for video integration. Build a scene-addressable script with stable beats, exact speaker turns, customer language, overlays, claim links, asset requirements and timing. Preserve every strategic framework and viewer goal. Leave detailed prompts, camera execution and audio production to Repo 3.
+
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Write timed scenes and external copy within the selected style constraints. Use the v2 plan in place of legacy report instructions below.
 # Ad scripting and production
 

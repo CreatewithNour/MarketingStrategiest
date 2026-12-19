@@ -4,6 +4,8 @@ description: Independently challenge a complete advertising campaign, audit cust
 ---
 
 
+Follow the [native production guide](../../PRODUCTION.md) for video integration. Review the exact selected catalog combinations, consent, product references and every mixed transition. Reject incomplete production responses and changes to approved content even when the planner exits successfully.
+
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Check every claim and record an independent fingerprint-bound review. Use the v2 plan in place of legacy report instructions below.
 # Advertising quality reviewer
 

@@ -542,12 +542,10 @@
                       "minimum": 1
                     },
                     "spoken": {
-                      "type": "string",
-                      "pattern": "\\S"
+                      "type": "string"
                     },
                     "on_screen": {
-                      "type": "string",
-                      "pattern": "\\S"
+                      "type": "string"
                     },
                     "visual": {
                       "type": "string",
@@ -618,6 +616,88 @@
                       },
                       "minItems": 1,
                       "uniqueItems": true
+                    },
+                    "beat": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "purpose": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "speaker": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "channel": {
+                          "enum": [
+                            "spoken",
+                            "voiceover",
+                            "lyric",
+                            "on_screen"
+                          ]
+                        },
+                        "window": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "start_ms": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "end_ms": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "required": [
+                                "start_ms",
+                                "end_ms"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "asset_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "required_roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "shows_product": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "purpose",
+                        "speaker",
+                        "channel",
+                        "window",
+                        "asset_ids",
+                        "required_roles",
+                        "shows_product"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -643,6 +723,10 @@
                     "type": "null"
                   }
                 ]
+              },
+              "treatment_id": {
+                "type": "string",
+                "pattern": "\\S"
               }
             },
             "required": [

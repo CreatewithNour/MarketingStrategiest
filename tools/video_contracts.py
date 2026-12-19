@@ -126,12 +126,48 @@ fit = obj(
     objectives=array(TEXT),
     **fields("audience_fit brand_fit concept_fit constraints"),
 )
-style = obj(
+legacy_style = obj(
     mode=enum("recommend", "automatic", "manual"),
     choice=optional(TEXT),
     authorized={"type": "boolean"},
     assessments=array(fit, 0),
 )
+# Internal strategy only. Wire schemas are loaded directly from Repo 3.
+treatment = obj(**fields("style format audio"))
+change = obj(scene=TEXT, treatment=treatment, anchor=TEXT)
+suitability = obj(
+    **fields(
+        "product audience psychology awareness sophistication funnel angle concept objective demonstration brand platform duration feasibility"
+    )
+)
+candidate = obj(
+    target=obj(
+        **fields("persona angle awareness funnel platform product_id"),
+        sophistication=POS,
+        seconds=POS,
+        demo_required={"type": "boolean"},
+    ),
+    id=TEXT,
+    default=treatment,
+    changes=array(change, 0),
+    mixed_purpose=optional(TEXT),
+    fit=suitability,
+    rationale=TEXT,
+    advantages=TEXT,
+    limitations=TEXT,
+    priority=POS,
+    objective=TEXT,
+)
+native_style = obj(
+    mode=enum("recommend", "automatic", "manual"),
+    choice=optional(TEXT),
+    authorized={"type": "boolean"},
+    revision=TEXT,
+    catalog_version=TEXT,
+    candidates=array(candidate, 0),
+    assets=array({"type": "object"}, 0),
+)
+style = {"oneOf": [legacy_style, native_style]}
 selection = obj(
     selected=array(TEXT),
     rejected=TEXT,
@@ -149,12 +185,25 @@ scene = obj(
     psychology=PSYCHOLOGY,
     evidence=refs,
 )
+scene["properties"]["spoken"] = {"type": "string"}
+scene["properties"]["on_screen"] = {"type": "string"}
+scene["properties"]["beat"] = obj(
+    id=TEXT,
+    purpose=TEXT,
+    speaker=TEXT,
+    channel=enum("spoken", "voiceover", "lyric", "on_screen"),
+    window=optional(obj(start_ms={"type": "integer", "minimum": 0}, end_ms=POS)),
+    asset_ids=array(TEXT, 0),
+    required_roles=array(TEXT, 0),
+    shows_product={"type": "boolean"},
+)
 script = obj(
     **fields("title hook message progression benefit outcome proof objection cta"),
     offer=optional(TEXT),
     scenes=array(scene),
     style_path=optional(TEXT),
 )
+script["properties"]["treatment_id"] = TEXT
 copy = obj(**fields("primary headline description short long cta"))
 test = obj(
     **fields("hypothesis variable control metric success stop iteration fatigue"),

@@ -53,7 +53,7 @@ python tools/agency.py review "$P" > "$P/review-draft.json"
 python tools/agency.py export "$P" "$P/review.json" "$P/handoff-v1"
 ```
 
-Review starts on hold. For live projects record explicit user approval of product and offer in user_decision using the generated IDs and fingerprint, both approval flags and a dated record reference. Editorial review cannot substitute for this decision. Follow the [asset audit](skills/12-advertising-quality-reviewer/audit.md). Resolve each question or return to the owning report. Keep the reviewer, reasoning and private evidence in this repository. Export creates a new directory only. Pass only the two exported files to Repository 3 after checking permissions. No export grants publishing or spending authority.
+Review starts on hold. For live projects record explicit user approval of product and offer in user_decision using the generated IDs and fingerprint, both approval flags and a dated record reference. Editorial review cannot substitute for this decision. Follow the [asset audit](skills/12-advertising-quality-reviewer/audit.md). Resolve each question or return to the owning report. Keep the reviewer, reasoning and private evidence in this repository. Export creates a new directory only. Keep both legacy files local. Use the [native adapter](PRODUCTION.md) for new video handoffs. No export grants publishing or spending authority.
 
 ## 4. Revise and measure
 
