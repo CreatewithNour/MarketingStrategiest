@@ -78,6 +78,8 @@ class NativeProduction(unittest.TestCase):
             for n, ad in enumerate(self.p["ads"], 1):
                 folder = out / "simulation" / f"ad-{n}"
                 req = read(folder / "request.json")
+                example = "single.json" if n == 1 else "mixed.json"
+                self.assertEqual(req, read(FOLD / "requests" / example))
                 resp = read(folder / "package.json")
                 verify(req, resp, self.lib)
                 brief = resp["approved_brief"]
@@ -132,6 +134,7 @@ class NativeProduction(unittest.TestCase):
         review["fingerprint"] = review["user_decision"]["fingerprint"] = draft[
             "fingerprint"
         ]
+        review["judgments"]["C2"] = deepcopy(review["judgments"]["C1"])
         approved = t.draft(review)
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "delivery"
@@ -246,13 +249,13 @@ class NativeProduction(unittest.TestCase):
         self.option["changes"][-1]["treatment"]["audio"] = "song-master"
         self.assertIsNone(self.match()["selected"])
         self.settings["assets"].append(
-            dict(
-                id="master",
-                role="song",
-                ref="exercise/audio",
-                version="1",
-                rights="approved",
-            )
+            {
+                "id": "master",
+                "role": "song",
+                "ref": "exercise/audio",
+                "version": "1",
+                "rights": "approved",
+            }
         )
         for scene in self.ad["script"]["scenes"][::2]:
             scene["beat"]["asset_ids"].append("master")

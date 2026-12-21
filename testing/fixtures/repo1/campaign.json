@@ -1,0 +1,21 @@
+{
+  "brief": {
+    "product_id": "PR-613d5ce2de2b7132cd4936e24c00d03534017afd77ea2409977ed1f8cc54e950",
+    "mode": "simulation",
+    "product": "Convertible garment travel bag",
+    "raw_information": "Synthetic exercise",
+    "market": "US",
+    "category": "Bags",
+    "platform": "Instagram",
+    "objective": "Qualified product detail visits leading to orders",
+    "brand": "Warm, plain English. Cream and ink. No urgency.",
+    "production": "Synthetic only",
+    "constraints": "Simulation only. No live rights, legal or placement approval. No comparative, durability or splash claims."
+  },
+  "product_url": "https://example.invalid/bag",
+  "language": "en",
+  "offer_mode": "create",
+  "approved_offer": null,
+  "economics": [],
+  "fresh_days": 90
+}

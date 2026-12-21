@@ -37,7 +37,12 @@ def validate_intake(data):
     for row in index(r["voice"]).values():
         e = evidence.get(row["finding"])
         require(
-            e and e["kind"] == "customer" and row["original"] in e["evidence"],
+            e
+            and (
+                e["kind"] == "customer"
+                or (row["rights"] == "internal" and e["kind"] == "hypothesis")
+            )
+            and row["original"] in e["evidence"],
             f"{row['id']} missing customer original",
         )
     offer = c["approved_offer"]

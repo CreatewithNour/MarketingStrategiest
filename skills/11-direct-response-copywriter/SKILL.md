@@ -7,6 +7,9 @@ description: "Write customer-led direct response video scripts, image copy, caro
 Follow the [native production guide](../../PRODUCTION.md) for video integration. Build a scene-addressable script with stable beats, exact speaker turns, customer language, overlays, claim links, asset requirements and timing. Preserve every strategic framework and viewer goal. Leave detailed prompts, camera execution and audio production to Repo 3.
 
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Write timed scenes and external copy within the selected style constraints. Use the v2 plan in place of legacy report instructions below.
+
+Apply the [selected principle](../../shared-knowledge/advertising-psychology/decisions.md) in the named scene. Resolve the specific question, answer the objection with bounded proof, preserve approved terms and direct the viewer to one feasible next action. Give curiosity and anticipation an explicit payoff. Use original language and keep research-only spans out of the script and external copy.
+
 # Ad scripting and production
 
 Run the [Hook Strategist](hook-strategist/guide.md) for new ads and independent hook requests. Default to five openings. Map the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md) in every new video scene. See the [worked example](../../examples/fold/openings.json).

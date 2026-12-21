@@ -374,7 +374,96 @@
           "proof": "F-slot",
           "limit": "Only the pictured card on a level worktop."
         }
-      ]
+      ],
+      "reasoning": {
+        "outcomes": [
+          {
+            "level": "functional",
+            "meaning": "Read the visible line while mixing",
+            "status": "hypothesis",
+            "evidence": [
+              "F-cook",
+              "F-slot"
+            ]
+          },
+          {
+            "level": "emotional",
+            "meaning": "Feel less interrupted while following a recipe",
+            "status": "hypothesis",
+            "evidence": [
+              "F-cook"
+            ]
+          }
+        ],
+        "desires": [
+          {
+            "id": "next",
+            "priority": 1,
+            "desire": "Keep the next step visible",
+            "reason": "Directly addresses the simulated obstruction",
+            "evidence": [
+              "F-cook"
+            ]
+          },
+          {
+            "id": "fit",
+            "priority": 2,
+            "desire": "Know if the card fits",
+            "reason": "Secondary decision after recognizing the need",
+            "evidence": [
+              "F-cook"
+            ]
+          }
+        ],
+        "selected_desire": "next",
+        "transformation": {
+          "before": "Searching for the hidden line",
+          "after": "Can point to the next line",
+          "current_belief": "Any prop might work",
+          "next_belief": "I can check my specific card size",
+          "status": "hypothesis",
+          "evidence": [
+            "F-cook",
+            "F-slot"
+          ]
+        },
+        "idea": {
+          "tension": "Utensils hide an instruction",
+          "mechanism": "Slot holds dry card upright",
+          "difference": "Insert instead of clipping the example card",
+          "reveal": "Uncover the line and stand the card up",
+          "evidence": [
+            "F-cook",
+            "F-slot",
+            "F-direct"
+          ]
+        },
+        "principles": [
+          {
+            "principle": "mental-simulation",
+            "scene": 2,
+            "rationale": "The cook needs to judge a familiar task and card fit",
+            "application": "Show insertion at the moment the cook needs the next line",
+            "limitation": "No proof of easier cooking or fit for other sizes",
+            "safeguard": "Keep the dry card size visible and state exclusion",
+            "evidence": [
+              "F-cook",
+              "F-slot"
+            ]
+          }
+        ],
+        "prediction": {
+          "direction": "increase",
+          "mechanism": "Seeing the use step should help viewers self-select for fit",
+          "falsifier": "Qualified visit rate equals or falls below the control in the planned window",
+          "guardrail": "Check correct recall of the card exclusion"
+        },
+        "sample": {
+          "design": "exploratory",
+          "scope": "Bundled differences support direction only",
+          "stopping_basis": "Use the simulated cap and report inconclusive without enough observations"
+        }
+      }
     }
   ]
 }

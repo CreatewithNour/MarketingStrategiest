@@ -2124,6 +2124,419 @@
             },
             "minItems": 0,
             "uniqueItems": true
+          },
+          "reasoning": {
+            "type": "object",
+            "properties": {
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "enum": [
+                        "functional",
+                        "emotional",
+                        "social",
+                        "identity"
+                      ]
+                    },
+                    "meaning": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "status": {
+                      "enum": [
+                        "reported",
+                        "hypothesis"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^F-[A-Za-z0-9_-]+$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "level",
+                    "meaning",
+                    "status",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "desires": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "priority": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "desire": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^F-[A-Za-z0-9_-]+$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "priority",
+                    "desire",
+                    "reason",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "selected_desire": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "transformation": {
+                "type": "object",
+                "properties": {
+                  "before": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "after": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "current_belief": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "next_belief": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "enum": [
+                      "reported",
+                      "hypothesis"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "before",
+                  "after",
+                  "current_belief",
+                  "next_belief",
+                  "status",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "idea": {
+                "type": "object",
+                "properties": {
+                  "tension": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "mechanism": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "difference": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "reveal": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "tension",
+                  "mechanism",
+                  "difference",
+                  "reveal",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "principles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "principle": {
+                      "enum": [
+                        "loss-aversion",
+                        "anchoring",
+                        "framing",
+                        "cognitive-fluency",
+                        "mental-simulation",
+                        "identity",
+                        "present-bias",
+                        "confirmation-bias",
+                        "narrative-transportation",
+                        "means-end-chain"
+                      ]
+                    },
+                    "scene": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "application": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "limitation": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "safeguard": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^F-[A-Za-z0-9_-]+$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "principle",
+                    "scene",
+                    "rationale",
+                    "application",
+                    "limitation",
+                    "safeguard",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "prediction": {
+                "type": "object",
+                "properties": {
+                  "direction": {
+                    "enum": [
+                      "increase",
+                      "decrease"
+                    ]
+                  },
+                  "mechanism": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "falsifier": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "guardrail": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "direction",
+                  "mechanism",
+                  "falsifier",
+                  "guardrail"
+                ],
+                "additionalProperties": false
+              },
+              "sample": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "enum": [
+                          "exploratory"
+                        ]
+                      },
+                      "scope": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "stopping_basis": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "scope",
+                      "stopping_basis"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "enum": [
+                          "external"
+                        ]
+                      },
+                      "method": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "assumptions": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "calculation_reference": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "horizon": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "per_arm": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "method",
+                      "assumptions",
+                      "calculation_reference",
+                      "unit",
+                      "horizon",
+                      "per_arm"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "enum": [
+                          "two-proportions"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "alternative": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "alpha": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "power": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "per_arm": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "baseline_source": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "horizon": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "baseline",
+                      "alternative",
+                      "alpha",
+                      "power",
+                      "per_arm",
+                      "baseline_source",
+                      "unit",
+                      "horizon"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "outcomes",
+              "desires",
+              "selected_desire",
+              "transformation",
+              "idea",
+              "principles",
+              "prediction",
+              "sample"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

@@ -1,0 +1,72 @@
+{
+  "loss-aversion": {
+    "source": "Boston College behavioral economics handouts, Heuristics and Reference Dependence pp. 5–6",
+    "url": "https://github.com/sherrytp/be_bc_f19/blob/5377ccd2f1aec45bf79b123b360a4975ba9127a7/lecture_handouts/be_heuristics_handout.pdf",
+    "scope": "A loss relative to a reference point can matter more than an equivalent gain.",
+    "application": "Test avoiding a reported recurring inconvenience against gaining convenience. Establish the buyer's actual reference point.",
+    "limit": "Responses depend on context and ownership. Never assume a fixed multiplier or manufacture fear."
+  },
+  "anchoring": {
+    "source": "Boston College behavioral economics handouts, Heuristics p. 5",
+    "url": "https://github.com/sherrytp/be_bc_f19/blob/5377ccd2f1aec45bf79b123b360a4975ba9127a7/lecture_handouts/be_heuristics_handout.pdf",
+    "scope": "An initial cue can influence a subsequent estimate.",
+    "application": "Compare placing an authorized like-for-like unit price before or after a bundle total.",
+    "limit": "Check units, dates and availability. A fabricated regular price is deceptive."
+  },
+  "framing": {
+    "source": "Boston College behavioral economics handouts, Heuristics p. 5",
+    "url": "https://github.com/sherrytp/be_bc_f19/blob/5377ccd2f1aec45bf79b123b360a4975ba9127a7/lecture_handouts/be_heuristics_handout.pdf",
+    "scope": "Description can influence choices between equivalent options.",
+    "application": "Vary which verified aspect of the same deal leads. Keep total cost and conditions equally visible.",
+    "limit": "A changed denominator or hidden charge changes the decision. Verify equivalence first."
+  },
+  "cognitive-fluency": {
+    "source": "Mayer, imagefluency, Overview and contrast and complexity measures",
+    "url": "https://github.com/stm/imagefluency/blob/3e92129ee1b95b209d17686f5ebac15024f20cbd/README.md",
+    "scope": "Visual contrast and simplicity are candidate contributors to ease of processing.",
+    "application": "Test a single legible size cue against the same facts in a dense overlay. Measure accurate recall with sound off.",
+    "limit": "Image statistics cannot establish understanding or truth. Keep exclusions readable."
+  },
+  "mental-simulation": {
+    "source": "Stanford Causal Cognition Lab, Mental Jenga, summary and experimental materials",
+    "url": "https://github.com/cicl-stanford/mental_jenga/blob/36acceb0871027f912910bf2ba257986b03e3e15/README.md",
+    "scope": "Mental simulation is a proposed way people reason about possible physical consequences. This project tests that question using blocks.",
+    "application": "Invite viewers to imagine one documented use step. Compare accurate task recall against a feature description.",
+    "limit": "This research question gives no estimate of a video effect. Show actual effort and separate imagined progress from measured results."
+  },
+  "identity": {
+    "source": "OpenStax Psychology 2e, In-Groups and Out-Groups, paragraph fs-idp66606240",
+    "url": "https://github.com/openstax/osbooks-psychology/blob/b4d9073301bf932b9f834a15ed0efbb41451f304/modules/m82250/index.cnxml",
+    "scope": "Self-identified group membership can contribute to identity.",
+    "application": "Test a voluntary role buyers use for themselves against an occasion-only lead.",
+    "limit": "Avoid inferred sensitive traits, stereotypes, exclusion and status pressure."
+  },
+  "present-bias": {
+    "source": "Tvrz, Present Bias in Quasi-Hyperbolic Discounting, introduction and abstract, thesis replication materials",
+    "url": "https://github.com/matyastvrz/Present_Bias/blob/cd39d55258d1425b3c1792531fd3451f8bbf3d53/Present_Bias.pdf",
+    "scope": "Immediate utility can receive extra weight when a choice becomes immediate.",
+    "application": "Compare showing an immediate setup benefit first with leading on a longer-term use. Keep the same total cost and timeline.",
+    "limit": "Delivery timing can confound estimates. Disclose recurring costs, waiting periods and cancellation conditions."
+  },
+  "confirmation-bias": {
+    "source": "OpenStax Psychology 2e, Problem Solving, term-00009",
+    "url": "https://github.com/openstax/osbooks-psychology/blob/b4d9073301bf932b9f834a15ed0efbb41451f304/modules/m82207/index.cnxml",
+    "scope": "People may favor information consistent with an existing belief.",
+    "application": "Acknowledge a documented objection and show a fair test including a failure condition. Measure accurate understanding of the boundary.",
+    "limit": "Include contrary cases. Avoid reinforcing false beliefs or targeting people by presumed susceptibility."
+  },
+  "narrative-transportation": {
+    "source": "Minnesota NLP, Narrative Engagement manuscript, discussion of immersion and engagement measures, lines 64–70",
+    "url": "https://github.com/minnesotanlp/narrative_engagement/blob/bb7864a5a3d23df547241197d953a985cfdc8e11/narrative_engagement.tex#L64",
+    "scope": "Immersion involves engagement with the unfolding story. Context and reader differences matter.",
+    "application": "Compare a relatable choice and its consequence with direct exposition of the same facts. Check both retention and claim recall.",
+    "limit": "Attention alone cannot establish persuasion. Identify dramatizations and keep material terms visible."
+  },
+  "means-end-chain": {
+    "source": "Lataborda, MEC-LDA_TRICOT, project description and attribute–consequence–value coding schema",
+    "url": "https://github.com/Lataborda/MEC-LDA_TRICOT/blob/3333716736aca1fa549de8e28a80ab5ad215b50a/README.md",
+    "scope": "An applied coding model connects attributes, experienced consequences and personal values.",
+    "application": "Trace one feature to a bounded result and a reason that result matters. Test that explanation against the feature alone.",
+    "limit": "This example uses agricultural product feedback. A value link needs independent buyer evidence. Stop at the last supported link."
+  }
+}

@@ -14,6 +14,369 @@
       "type": "string",
       "pattern": "\\S"
     },
+    "judgments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "customer_relevance": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meaningful_outcome": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "differentiation": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hook_payoff": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "persuasion": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objections": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cta": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "revise",
+                      "hold"
+                    ]
+                  },
+                  "scene": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^F-[A-Za-z0-9_-]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "verdict",
+                  "scene",
+                  "evidence",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "customer_relevance",
+          "meaningful_outcome",
+          "differentiation",
+          "hook_payoff",
+          "persuasion",
+          "objections",
+          "proof",
+          "cta"
+        ],
+        "additionalProperties": false
+      }
+    },
     "user_decision": {
       "type": "object",
       "properties": {
@@ -334,6 +697,7 @@
     "version",
     "fingerprint",
     "reviewer",
+    "judgments",
     "user_decision",
     "verified_cost_record",
     "approved",

@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import re
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
+from zipfile import BadZipFile
 
+from behavior import CRITERIA, PRINCIPLES, assess_creative, check_judgments
 from continuity import feedback, memory
 from contracts import save
 from economics import evaluate
@@ -188,7 +191,10 @@ def script_check(ad, r, c, facts, persona):
         psy = s["psychology"]
         target = psy["payoff_scene"]
         require(target is None or i <= target <= len(scenes), "invalid payoff")
-        require("curiosity" not in psy["goals"] or target, "unresolved curiosity")
+        require(
+            not {"curiosity", "anticipation"}.intersection(psy["goals"]) or target,
+            "unresolved curiosity or anticipation",
+        )
     refs = {k for s in scenes for k in s["evidence"]}
     require(refs <= facts.keys(), "unknown scene evidence")
     require(
@@ -227,11 +233,28 @@ def script_check(ad, r, c, facts, persona):
             )
 
 
-def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
+def compile_plan(
+    r, c, p, library, review=None, previous=None, packet=None, exchange=None
+):
     r, c, p, library, review = deepcopy((r, c, p, library, review))
     validate_intake({"research": r, "campaign": c})
     validate(SCHEMAS / "video-plan.v2.json", p)
     knowledge = memory(r, p, previous)
+    if re.fullmatch(r"repo1-[a-f0-9]{64}", r["package_id"]) or (
+        previous and previous["knowledge"].get("repo1")
+    ):
+        require(exchange, "preserve the Repo 1 receipt with native input flags")
+    if exchange:
+        require(
+            p["project_id"] == exchange["repo1"]["scope"]["project_id"],
+            "wrong Repo 1 project",
+        )
+        knowledge.update(exchange)
+        for key, ids in exchange["upstream_sources"].items():
+            require(
+                p["source_ids"].setdefault(key, ids) == ids,
+                "cannot override upstream provenance",
+            )
     signals = feedback(previous, packet) if packet is not None else {}
     questions = assess(r, c, p)
     blocks = health(r, c)
@@ -341,6 +364,7 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
         blocks.append("Validation requires comparison data or a control arm")
     if not capacity:
         blocks.append("No funded test")
+    decisions = {}
     tests = []
     seen = set()
     for key in GROUPS["ad-campaign"].split():
@@ -355,6 +379,8 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
         concept = ad["concept"]
         script = ad["script"]
         script_check(ad, r, c, facts, person)
+        decisions[key], holds = assess_creative(ad, person, a, facts, voices, p["mode"])
+        blocks.extend(key + " " + reason for reason in holds)
         support = {k for scene in script["scenes"] for k in scene["evidence"]}
         if not any(
             voices[v]["finding"] in support and voices[v]["rights"] != "internal"
@@ -458,6 +484,10 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
                 priority_group="first wave" if len(tests) < capacity else "backlog",
             )
         )
+        selection["behavioral_reasoning"] = decisions[key]
+        if decisions[key]:
+            tests[-1]["sample"] = decisions[key]["sample"]
+            tests[-1]["minimum_per_arm"] = decisions[key]["minimum_per_arm"]
         views["framework-selection"][key] = selection
         views["creative-concepts"][key] = concept
         views["creative-style-recommendations"][key] = style
@@ -495,6 +525,18 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
         if native:
             views["creative-briefs"][key]["assets"] = ad["style"]["assets"]
         check_reuse(views["creative-briefs"][key], r["voice"], support, ad["quotes"])
+        if exchange:
+            # Even a non-customer research topic can contain a verbatim review.
+            restricted = [
+                {
+                    "id": k,
+                    "rights": "internal",
+                    "original": facts[k]["evidence"],
+                    "translation": None,
+                }
+                for k in exchange["upstream_sources"]
+            ]
+            check_reuse([script, ad["copy"]], restricted, support)
     views["creative-testing-matrix"] = {
         "mode": p["mode"],
         "budget": p["budget"],
@@ -504,11 +546,12 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
         "metrics": METRICS,
         "tests": tests,
     }
-    fingerprint = digest([r, c, p, library, REGISTRY, knowledge, signals])
+    fingerprint = digest([r, c, p, library, REGISTRY, PRINCIPLES, knowledge, signals])
     form = {
         "version": p["version"],
         "fingerprint": fingerprint,
         "reviewer": "PENDING",
+        "judgments": {k: dict.fromkeys(CRITERIA) for k in decisions},
         "user_decision": decision_form(r, c, fingerprint),
         "verified_cost_record": "PENDING",
         "approved": False,
@@ -531,6 +574,7 @@ def compile_plan(r, c, p, library, review=None, previous=None, packet=None):
             "supply verified cost record",
         )
         require(not blocks, "blocked: " + str(blocks))
+        check_judgments(review["judgments"], p["ads"], decisions)
         form = review
     status = "approved" if review else "provisional"
     request = research_request(r, c, p["project_id"], questions)
@@ -659,6 +703,9 @@ def main():
     )
     parser.add_argument("--project-id")
     for key in (
+        "repo1_package",
+        "target_request",
+        "target_response",
         "previous",
         "feedback",
         "library",
@@ -668,7 +715,7 @@ def main():
         "review",
         "out",
     ):
-        parser.add_argument("--" + key, type=Path)
+        parser.add_argument("--" + key.replace("_", "-"), type=Path)
     args = parser.parse_args()
     previous = read(args.previous) if args.previous else None
     packet = read(args.feedback) if args.feedback else None
@@ -679,10 +726,42 @@ def main():
     if args.action == "discover":
         print(json.dumps(library, indent=2))
         return
-    require(args.research and args.campaign, "provide research and campaign")
-    r, c = validate_intake(
-        {"research": read(args.research), "campaign": read(args.campaign)}
-    )
+    require(args.campaign, "provide campaign")
+    c = read(args.campaign)
+    validate(SCHEMAS / "campaign.v1.json", c)
+    research = read(args.research) if args.research else None
+    exchange = None
+    if args.repo1_package or args.target_request or args.target_response:
+        if args.out and args.library:
+            require(
+                not args.out.resolve().is_relative_to(args.library.resolve()),
+                "cannot write into Repo 3",
+            )
+        from repo1 import normalize, receive
+
+        receipt = receive(
+            args.repo1_package,
+            read(args.target_request) if args.target_request else None,
+            read(args.target_response) if args.target_response else None,
+            c["brief"]["mode"] == "simulation",
+        )
+        r, sources = normalize(receipt, c, previous, research)
+        exchange = {
+            "repo1": receipt,
+            "upstream_sources": sources,
+            "supplement": research,
+        }
+        require(
+            not args.project_id or args.project_id == receipt["scope"]["project_id"],
+            "wrong project",
+        )
+        if args.action == "assess" and args.out:
+            args.out.mkdir(parents=True, exist_ok=False)
+            save(args.out / "research-preview.json", r)
+            save(args.out / "provenance.json", exchange)
+    else:
+        require(research, "provide research")
+        r, c = validate_intake({"research": research, "campaign": c})
     if args.action == "match":
         require(args.plan, "supply concept-review.v2 via --plan")
         concept = read(args.plan)
@@ -707,7 +786,9 @@ def main():
         require(args.review, "provide independent review")
         review = read(args.review)
         require(review, "empty review")
-    result = compile_plan(r, c, read(args.plan), library, review, previous, packet)
+    result = compile_plan(
+        r, c, read(args.plan), library, review, previous, packet, exchange
+    )
     write(result, args.out, library, args.library, args.action == "rehearse")
     print(result["status"], result["views"]["quality-control-report"]["blocks"])
 
@@ -715,5 +796,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError) as err:
+    except (OSError, ValueError, BadZipFile, KeyError) as err:
         raise SystemExit(str(err))

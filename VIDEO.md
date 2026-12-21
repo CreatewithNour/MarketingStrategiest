@@ -19,9 +19,9 @@ Open the five Markdown reports and quality-control-report.json. The 21 top-level
 
 ## Run a real project
 
-The director and specialists write the [plan](shared-schemas/video-plan.v2.json) in a private folder. Python checks the records and compiles them. It cannot infer truth or write a campaign from an empty file. Use the [exercise](examples/fold/video-plan.v2.json) for shape only. Keep the original [research and merchant inputs](INTEGRATIONS.md) separate. Keep the same project ID across revisions, map every F ID to the original source IDs and preserve the package, product and VOC IDs. If a partner format differs, document a lossless adapter before use. Confirm revisions using the existing agency import and refresh process. Never overwrite accepted work.
+The director and specialists write the [plan](shared-schemas/video-plan.v2.json) in a private folder. Python checks the records and compiles them. It cannot infer truth or write a campaign from an empty file. Use the [exercise](examples/fold/video-plan.v2.json) for shape only. Keep the original [research and merchant inputs](INTEGRATIONS.md) separate. Keep the same project ID across revisions, map every F ID to the original source IDs and preserve the package, product and VOC IDs. For a native export follow the [Repo 1 adapter instructions](RESEARCH-EXCHANGE.md). Keep the original flags and previous master through export. Never overwrite accepted work.
 
-1. Run assess with the real R and C paths. Compare dates, coverage, sample bias, exact SKU and contradictory findings. Record conflicting IDs and the affected decision in the research package conflicts. Return questions to Repo 1 with [this contract](shared-schemas/research-request.v2.json) even if no plan exists. For missing merchant terms or costs contact the merchant. Stop if evidence is too thin to justify an angle. A provisional exercise must be labeled. Never fill gaps with fabricated reviews, outcomes or offers.
+1. Run assess with the real R and C paths. Compare dates, coverage, sample bias, exact SKU and contradictory findings. Record conflicting IDs and the affected decision in the research package conflicts. Use the [local gap list](shared-schemas/research-request.v2.json) even before a plan exists. Map the research questions into Repo 1’s native targeted request. For missing merchant terms or costs contact the merchant. Stop if evidence is too thin to justify an angle. A provisional exercise must be labeled. Never fill gaps with fabricated reviews, outcomes or offers.
 2. Follow the [role instructions](#decisions-by-role) below in order. Reuse accepted analyses if their sources and scope still match. Write the strategy and concepts first. Use the [framework registry](shared-knowledge/frameworks.psv) at each relevant decision.
 3. Follow the [native production guide](PRODUCTION.md) to inspect the approved Repo 3 catalog. Set LIB to the absolute checkout path.
 4. Have Skill 10 assess complete visual style, format and audio combinations, including justified scene changes. Run match on the concept review.
@@ -35,9 +35,13 @@ python tools/video.py export --library "$LIB" --research "$R" --campaign "$C" \
   --plan "$P" --review "$WORK/review.json" --out "$WORK/release"
 ```
 
+### Behavioral decisions and review
+
+Use the [decision guide](shared-knowledge/advertising-psychology/decisions.md) with skills 01, 04, 08, 11 and 13. Complete reasoning on each ad. Earlier v2 plans can still open as drafts. Missing reasoning holds release. The compiled framework selection records the behavioral source and limitations alongside the existing framework choice. The testing matrix reports per-arm requirements where applicable. Independent reviewers must complete the [eight judgments](skills/12-advertising-quality-reviewer/audit.md) for each creative, including backlog items. Generate a fresh review after migration. Legacy v1 contracts remain separate.
+
 ### Integration status
 
-Repo 3 native requests and packages are exercised against the [pinned production workflow](PRODUCTION.md). Regenerate only Repo 2 internal schemas with `python tools/video_contracts.py`. Repo 1 interoperability remains a separate verification task.
+Repo 3 native requests and packages are exercised against the [pinned production workflow](PRODUCTION.md). Regenerate only Repo 2 internal schemas with `python tools/video_contracts.py`. The [research exchange](RESEARCH-EXCHANGE.md) has a separate optional dependency and synthetic contract tests.
 
 ## Decisions by role
 

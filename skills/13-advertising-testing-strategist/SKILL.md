@@ -5,6 +5,9 @@ description: Design and prioritize advertising experiments for personas, angles,
 
 
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Rank funded tests separately from the backlog. Use the v2 plan in place of legacy report instructions below.
+
+Write reasoning.prediction and reasoning.sample using the [planning rules](../../shared-knowledge/advertising-psychology/decisions.md). Define a disconfirming result and a guardrail. Require a calculation for validation. Check that the metric, control, direction, sample size, horizon, lag, traffic and stop rule agree across arms. Escalate infeasible tests for a decision.
+
 # Advertising testing strategist
 
 Compare opening retention against later payoff retention and qualified response using the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md). Hold the body and offer stable.

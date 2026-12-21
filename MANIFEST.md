@@ -13,6 +13,10 @@ Use [the skill index](README.md) and [dependency plan](PLAN.md) to locate each s
 |Workflow|ORCHESTRATOR.md, WORKFLOW.md, workflow.json, tools/workflow.py and replay.py|Dependency routing, review history, replay and invalidation|
 |Creative operations|[production guide](skills/11-direct-response-copywriter/frameworks/production.md), evaluation/EXPERIMENTS.md and tools/metrics.py|Scripts, stills, copy, testing and feedback|
 
+## Direct-response video
+
+The [strategy audit](evaluation/STRATEGY-AUDIT.md) identifies the existing owners. Use the [native research adapter](RESEARCH-EXCHANGE.md), [behavioral decision record](shared-knowledge/advertising-psychology/decisions.md) and [review worksheet](skills/12-advertising-quality-reviewer/audit.md) through the [v2 workflow](VIDEO.md). The optional Repo 1 dependency provides contract validation. Only the [Repo 3 integration](PRODUCTION.md) supplies production treatments.
+
 ## External work before live use
 
 Verify relevant original sources, provide actual evidence and authorized commercial terms, run the manual judgment challenges, confirm current market and placement rules, and obtain rights and human release approval. Performance learning requires measured inputs. No ads or network services are launched.

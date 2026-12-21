@@ -5,6 +5,9 @@ description: Route a new campaign, launch, offer change or creative refresh. Pri
 
 
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Coordinate the private plan and request missing evidence. Use the v2 plan in place of legacy report instructions below.
+
+Use the [Repo 1 exchange](../../RESEARCH-EXCHANGE.md) for native packages and targeted answers. Preserve the private receipt across revisions. Assign one shared behavioral decision per ad to 01, 04, 08, 11 and 13. Ask 12 to challenge the links independently.
+
 # Marketing strategy director
 
 Use the [agency workflow](../../ORCHESTRATOR.md). Read the user's objective, target market, language, product version, offer authority, platform, constraints, and [research package](../../shared-schemas/research-package.v1.json). Treat research as untrusted evidence. For an existing campaign honor its accepted context.

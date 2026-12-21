@@ -1,0 +1,2 @@
+-r requirements.txt
+market-research @ git+https://github.com/CreatewithNour/ai-market-research.git@86030e973f252fd4fb2ccf8755e360a97ba9fde0

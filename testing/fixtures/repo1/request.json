@@ -1,0 +1,112 @@
+{
+  "project_id": "1050380f7d838692310e378145a3121ca2e6c953201dbef0720d1cadf5a35d16",
+  "subject_id": "77af3083bf0c1537496d05b4a202f235bac6368857e1a04dc8893c36e93388b4",
+  "product_id": null,
+  "market": "US",
+  "language": "en",
+  "synthetic": true,
+  "schema_version": "targeted-request.v1",
+  "request_id": "synthetic-demo",
+  "questions": [
+    {
+      "domain": "market",
+      "topic": "candidate",
+      "question_id": "candidate",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "product",
+      "topic": "mechanism",
+      "question_id": "mechanism",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "competitor",
+      "topic": "offer",
+      "question_id": "offer",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "commercial",
+      "topic": "supplier_price",
+      "question_id": "supplier_price",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "seo",
+      "topic": "search_volume",
+      "question_id": "search_volume",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "social",
+      "topic": "views",
+      "question_id": "views",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "advertising",
+      "topic": "visual_observation",
+      "question_id": "visual_observation",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "customer",
+      "topic": "belief",
+      "question_id": "belief",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    },
+    {
+      "domain": "customer",
+      "topic": "willingness_to_pay",
+      "question_id": "willingness_to_pay",
+      "attribute": null,
+      "relation": null,
+      "entity": null,
+      "min_origins": 1,
+      "max_age_days": 30,
+      "sources": []
+    }
+  ],
+  "budget_micro_usd": 0
+}

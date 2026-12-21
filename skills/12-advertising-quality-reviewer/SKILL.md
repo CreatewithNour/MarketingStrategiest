@@ -7,6 +7,9 @@ description: Independently challenge a complete advertising campaign, audit cust
 Follow the [native production guide](../../PRODUCTION.md) for video integration. Review the exact selected catalog combinations, consent, product references and every mixed transition. Reject incomplete production responses and changes to approved content even when the planner exits successfully.
 
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Check every claim and record an independent fingerprint-bound review. Use the v2 plan in place of legacy report instructions below.
+
+Complete the [per-ad worksheet](audit.md) in the private v2 review. Require evidence for each pass and test whether the audience can understand the outcome, proof limits and offer without sound. Challenge the causal explanation and the sample calculation.
+
 # Advertising quality reviewer
 
 Audit the [viewer journey](../../shared-knowledge/advertising-psychology/guide.md). Check attention, retention, connection, persuasion and action. Verify each promised payoff against the actual scene and reject unsupported shifts under hook or proof.

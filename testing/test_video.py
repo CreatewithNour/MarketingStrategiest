@@ -128,6 +128,20 @@ class Video(unittest.TestCase):
             "version": "video.v2",
             "fingerprint": result["fingerprint"],
             "reviewer": "exercise reviewer",
+            "judgments": {
+                key: {
+                    item: {
+                        "verdict": "pass",
+                        "scene": 3 if item == "cta" else 2,
+                        "evidence": ["F-slot", "F-cook", "F-direct"],
+                        "reason": "synthetic branch exercise",
+                    }
+                    for item in criteria
+                }
+                for key, criteria in result["views"]["quality-control-report"][
+                    "review"
+                ]["judgments"].items()
+            },
             "user_decision": dict(
                 result["views"]["quality-control-report"]["review"]["user_decision"],
                 record="exercise",
@@ -138,6 +152,146 @@ class Video(unittest.TestCase):
             "approved": True,
             "checks": dict.fromkeys(CHECKS, "exercise"),
         }
+
+    def test_legacy_plan_needs_reasoning_before_release(self):
+        self.exercise()
+        del self.ad["reasoning"]
+        self.assertIn(
+            "C1 missing behavioral reasoning",
+            self.draft()["views"]["quality-control-report"]["blocks"],
+        )
+
+    def test_contextual_links_and_unsupported_outcomes(self):
+        self.exercise()
+        record = self.ad["reasoning"]
+        result = self.draft()["views"]["framework-selection"]["C1"][
+            "behavioral_reasoning"
+        ]
+        self.assertIn("mental-simulation", result["sources"])
+        self.assertEqual(
+            result["big_idea"], self.p["strategy"]["marketing-angles"][0]["big_idea"]
+        )
+        record["idea"]["evidence"].remove("F-direct")
+        record["outcomes"].append(
+            {
+                "level": "identity",
+                "meaning": "Proud host",
+                "status": "hypothesis",
+                "evidence": ["F-slot"],
+            }
+        )
+        blocks = self.draft()["views"]["quality-control-report"]["blocks"]
+        self.assertIn("C1 link decisions to selected customer evidence", blocks)
+        self.assertIn("C1 supply comparison for differentiation", blocks)
+        record["outcomes"][-1]["evidence"] = ["F-unknown"]
+        with self.assertRaisesRegex(ValueError, "unknown decision evidence"):
+            self.draft()
+
+    def test_principle_requires_scene_evidence_and_limits(self):
+        self.exercise()
+        principle = self.ad["reasoning"]["principles"][0]
+        for field, value, reason in (
+            ("principle", "unknown", "video-plan"),
+            ("limitation", " ", "video-plan"),
+            ("scene", 4, "unknown intervention"),
+            ("evidence", ["F-cook"], "disconnected"),
+        ):
+            with self.subTest(field=field):
+                old = principle[field]
+                principle[field] = value
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.draft()
+                principle[field] = old
+        change = self.ad["reasoning"]["transformation"]
+        change["next_belief"] = change["current_belief"]
+        with self.assertRaisesRegex(ValueError, "belief shift"):
+            self.draft()
+
+    def test_judgment_requires_each_criterion_and_correct_scene(self):
+        review = self.exercise()
+        for criterion, item in review["judgments"]["C1"].items():
+            item["verdict"] = "revise"
+            with self.assertRaisesRegex(ValueError, criterion):
+                self.draft(review)
+            item["verdict"] = "pass"
+        for key, change, reason in [
+            ("proof", {"scene": 1, "evidence": ["F-cook", "F-slot"]}, "approved proof"),
+            ("persuasion", {"reason": "PENDING"}, "explain persuasion"),
+            ("cta", {"scene": 2}, "CTA scene"),
+            ("hook_payoff", {"scene": 3}, "actual hook payoff"),
+            ("customer_relevance", {"evidence": ["F-slot"]}, "selected customer"),
+            ("differentiation", {"evidence": ["F-slot"]}, "alternative"),
+        ]:
+            altered = deepcopy(review)
+            altered["judgments"]["C1"][key].update(change)
+            with self.assertRaisesRegex(ValueError, reason):
+                self.draft(altered)
+        with self.assertRaisesRegex(ValueError, "every creative"):
+            self.draft(dict(review, judgments={}))
+
+    def test_power_and_direction(self):
+        self.exercise()
+        self.p["mode"] = "validate"
+        self.assertIn(
+            "C1 validation needs an explicit sample calculation",
+            self.draft()["views"]["quality-control-report"]["blocks"],
+        )
+        plan = {
+            "design": "two-proportions",
+            "baseline": 0.1,
+            "alternative": 0.12,
+            "alpha": 0.05,
+            "power": 0.8,
+            "per_arm": 3840,
+            "baseline_source": "synthetic control",
+            "unit": "visitor",
+            "horizon": "14 days",
+        }
+        self.ad["reasoning"]["sample"] = plan
+        views = self.draft()["views"]
+        self.assertEqual(
+            views["creative-testing-matrix"]["tests"][0]["minimum_per_arm"], 3841
+        )
+        self.assertIn(
+            "C1 plan at least 3841 independent units per arm",
+            views["quality-control-report"]["blocks"],
+        )
+        plan["per_arm"] = 3841
+        self.assertFalse(
+            any(
+                "per arm" in b
+                for b in self.draft()["views"]["quality-control-report"]["blocks"]
+            )
+        )
+        plan["alternative"] = 0.08
+        with self.assertRaisesRegex(ValueError, "direction"):
+            self.draft()
+        plan["alternative"] = 0.1
+        with self.assertRaisesRegex(ValueError, "effect"):
+            self.draft()
+
+    def test_external_calculation_and_falsifier(self):
+        self.exercise()
+        self.p["mode"] = "validate"
+        record = self.ad["reasoning"]
+        record["sample"] = {
+            "design": "external",
+            "unit": "store",
+            "horizon": "four weeks",
+            "method": "cluster simulation",
+            "assumptions": "synthetic store-level assignment",
+            "per_arm": 25,
+            "calculation_reference": "exercise-ledger",
+        }
+        row = self.draft()["views"]["creative-testing-matrix"]["tests"][0]
+        self.assertIsNone(row["minimum_per_arm"])
+        self.assertEqual(row["sample"]["per_arm"], 25)
+        record["prediction"]["falsifier"] = self.ad["test"]["hypothesis"]
+        with self.assertRaisesRegex(ValueError, "distinct falsifier"):
+            self.draft()
+        del record["sample"]["calculation_reference"]
+        with self.assertRaisesRegex(ValueError, "video-plan"):
+            self.draft()
 
     def test_artifacts(self):
         self.assertEqual(PLAN, read(ROOT / "shared-schemas/video-plan.v2.json"))
@@ -288,13 +442,13 @@ class Video(unittest.TestCase):
         row = read(ROOT / "examples/fold/performance.json")[0]
         for field in ("spend", "net_revenue", "variable_cost"):
             del row[field]
-        packet = dict(
-            version="feedback.v2",
-            project_id=self.p["project_id"],
-            product_id=self.r["product_id"],
-            fingerprint=previous["fingerprint"],
-            results=[dict(id="prior", creative_id="C1", measurement=row)],
-        )
+        packet = {
+            "version": "feedback.v2",
+            "project_id": self.p["project_id"],
+            "product_id": self.r["product_id"],
+            "fingerprint": previous["fingerprint"],
+            "results": [{"id": "prior", "creative_id": "C1", "measurement": row}],
+        }
         self.assertEqual(
             feedback(previous, packet)["prior"]["signals"]["hook_rate"], 0.5
         )

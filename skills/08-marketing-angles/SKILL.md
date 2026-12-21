@@ -5,6 +5,9 @@ description: "Prioritize distinct reasons to buy across motivations, situations 
 
 
 For new video campaigns follow the [v2 role guide](../../VIDEO.md#decisions-by-role) and [framework registry](../../shared-knowledge/frameworks.psv). Develop evidence-backed Big Ideas for distinct buying motives. Use the v2 plan in place of legacy report instructions below.
+
+Build one [behavioral decision](../../shared-knowledge/advertising-psychology/decisions.md) per ad. Compare competing Big Ideas, tie the selected desire to a tension, a tested mechanism, a documented difference and a specific reveal. Keep the chosen proposition in the angle. Select the least intrusive relevant principle from the [source notes](../../shared-knowledge/advertising-psychology/principles.json), cite customer and scene evidence and justify the choice against an alternative. Record limitation, safeguard and falsifying result. Review scene placement with 11.
+
 # Marketing angle matrix
 Use [angle selection](frameworks/angles.md). Start from specific research, bind the persona, pain, desire, objection, benefit, mechanism, position and offer. Cite the motivating customer record. Name one observable failure condition for each reason. Separate variants of the same headline from independent reasons to buy.
 

@@ -14,7 +14,13 @@ Run `python -m unittest discover -s testing -v`. Each assertion specifies a requ
 |Feedback|Synthetic counts and zero orders|Reproduce denominators and undefined CPA|
 |Full campaign|Copy demo, replay, change review packet, unresolved interview, revise 03 then restore, change competitor evidence|All snapshots initially current, stale packet rejected, affected descendants blocked, parallel branch remains current, restored versions verify|
 
+## Video and research integration
+
+Install requirements-research.txt using Python 3.12+ and set REPO3 to the [verified checkout](../PRODUCTION.md) to include both partner suites. Otherwise discovery skips the unavailable partner cases. Use the [exchange instructions](../RESEARCH-EXCHANGE.md) to reproduce them. The integration checks run the actual upstream validators and planner with synthetic inputs. They include changing a research revision, rejecting an altered source mapping and blocking reuse of internal wording. The video tests exercise per-creative decisions, scene citations, proof, missing behavioral reasoning and sample plans.
+
 ## Manual evaluation set
+
+Start with the [video judgment exercises](../evaluation/JUDGMENT.md).
 
 Use the twelve local tests/cases.md files. Record reviewer, input, observed decision, criterion, correction and retest. These checks are not part of the Python pass count.
 

@@ -12,6 +12,8 @@ Turn a product research package, current merchant offer and business objective i
 
 Use the [native Repo 3 handoff](PRODUCTION.md) to discover compatible treatments and run single or mixed ads through the verified production planner. Inspect the [single](examples/fold/requests/single.json) and [mixed](examples/fold/requests/mixed.json) simulation requests.
 
+See the [capability audit](evaluation/STRATEGY-AUDIT.md), [customer decision guide](shared-knowledge/advertising-psychology/decisions.md) and [review exercises](evaluation/JUDGMENT.md). Each video connects a buyer need to a supported outcome, a Big Idea, a scene and a test. Approvals require a separate judgment for every ad. Sales impact requires measured campaign results.
+
 Start with the [video workflow](VIDEO.md). Give the director a research package, current product link, confirmed offer, budget and objective. The 15 skills create one strategy with customer evidence, angles, framework choices, scripts, external copy and a ranked test plan. Inspect the [provisional example](examples/fold/video-plan.v2.json). Missing evidence or unverified production styles hold the handoff.
 
 > Use $00-marketing-strategy-director for video.v2. Show the strongest supported customer need, a competing hypothesis and the proof each requires. Recommend up to three verified Repo 3 treatments and wait for my choice before final scripting. Keep unsupported work provisional.
@@ -63,7 +65,7 @@ Skill numbers select a specialist. **Report numbers stay stable** for existing p
 
 ## Compatibility and limits
 
-[agency.json](agency.json) maps old invocation names to their replacements. Existing report files, project snapshots and the [original report graph](workflow.json) retain their IDs. The research intake remains a proposed partner contract. Video export uses Repo 3's native request schema. No providers, paid requests, publishing, ad account access or automatic spending. [Methodology provenance](shared-knowledge/SOURCES.md) identifies unverified conceptual summaries. Human review remains essential for legal scope, customer rights, commercial authorization and meaning.
+[agency.json](agency.json) maps old invocation names to their replacements. Existing report files, project snapshots and the [original report graph](workflow.json) retain their IDs. The [native research adapter](RESEARCH-EXCHANGE.md) reads Repo 1's product export and targeted answers. The earlier local intake remains available. Video export uses Repo 3's native request schema. No providers, paid requests, publishing, ad account access or automatic spending. [Methodology provenance](shared-knowledge/SOURCES.md) identifies unverified conceptual summaries. Human review remains essential for legal scope, customer rights, commercial authorization and meaning.
 
 ## Hooks and viewer psychology
 

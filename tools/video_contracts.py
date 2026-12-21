@@ -3,6 +3,7 @@
 import json
 
 from agency_contracts import USER_DECISION
+from behavior import JUDGMENTS, REASONING
 from contracts import POS, PSYCHOLOGY, ROOT, TEXT, array, enum, fields, ident, obj, save
 
 DIMENSIONS = [
@@ -222,6 +223,7 @@ ad = obj(
     claims=array(obj(wording=TEXT, proof=ident("F"), limit=TEXT)),
     quotes=array(ident("VOC"), 0),
 )
+ad["properties"]["reasoning"] = REASONING
 PLAN = obj(
     version=enum("video.v2"),
     project_id=TEXT,
@@ -249,6 +251,7 @@ REVIEW = obj(
     version=enum("video.v2"),
     fingerprint=TEXT,
     reviewer=TEXT,
+    judgments=JUDGMENTS,
     user_decision=USER_DECISION,
     verified_cost_record=TEXT,
     approved={"type": "boolean"},

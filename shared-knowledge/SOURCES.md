@@ -1,5 +1,7 @@
 # Knowledge provenance
 
+The [behavioral source notes](advertising-psychology/principles.json) record the exact revision and locator inspected for each narrow proposition. The [application guide](advertising-psychology/decisions.md) translates them into testable editorial choices. OpenStax and Boston College provide teaching material. The present-bias thesis and narrative engagement manuscript describe research in specific contexts. The other project summaries and software documentation support research questions, measurement or coding methods. The sources differ in strength. Direct journal access was restricted during this audit. No independent replication, effect estimate for an advertisement or verification of every original paper is implied. Only the scope field summarizes the linked source. Applications and safeguards are editorial.
+
 The supplied master prompt defines the expert and resource roster. The 25 [expert notes](experts) and 22 [resource notes](books) are original conceptual syntheses from general knowledge. No books, interviews, licensed extracts or live campaign data were supplied. No book, edition, chapter or Copyhackers article was directly verified during this build. Author and policy sites were unavailable from this environment. Treat the concept portions as provisional background, never as quotations, documented quotations by proxy or product evidence. Work titles follow the brief, which is not an exhaustive author or edition bibliography. Joint contributions remain joint.
 
 |Layer|Authority and intended use|

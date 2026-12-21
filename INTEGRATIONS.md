@@ -4,7 +4,7 @@
 
 Repo 1 supplies research and descriptive analysis. Repo 2 interprets evidence, sets strategy and writes creative recommendations. Repo 3 owns styles and production. The user approves final product choices, commercial offers and any financial commitment. Campaign collection, financial reporting, publishing, bidding, budget management and media buying belong to future specialists.
 
-For new video campaigns use the [video strategy workflow](VIDEO.md). The following v1 instructions support existing report projects and non-video assets.
+For new video campaigns use the [video strategy workflow](VIDEO.md) and [native Repo 1 exchange](RESEARCH-EXCHANGE.md). The following v1 instructions support existing report projects and non-video assets.
 
 These legacy v1 interfaces support local projects. See [production integration](PRODUCTION.md) for executable video handoff. No credentials or network calls are needed here.
 
